@@ -1,0 +1,89 @@
+\documentclass[12pt]{article}
+% Main document for the December revision. Compile from the project root.
+\usepackage{adjustbox, amsmath, amssymb, authblk, booktabs, caption, amsthm, bbm, array, chngcntr, graphicx, epsfig, multirow, epstopdf, rotating, pdflscape, setspace, subcaption, ragged2e, import, lmodern, lscape, booktabs, threeparttablex, changepage, eurosym, geometry, lscape, multirow, rotating, tabularx, url}
+\usepackage{ragged2e}
+
+\usepackage{threeparttable}
+
+% --- citations -------------------------------------------------
+\usepackage[round,authoryear]{natbib}   % <- authoryear forces author–date mode
+\bibliographystyle{plainnat}            % or agsm, apalike, abbrvnat, chicago …
+% ---------------------------------------------------------------
+
+\usepackage[colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue]{hyperref}
+\setlength{\parindent}{0pt}
+\usepackage{parskip}
+\usepackage[english]{babel}
+\usepackage{subcaption}
+%\bibliographystyle{authordate1}
+\usepackage{comment}
+% Watermark: “Work in progress – do not cite”
+\usepackage[%
+  scale=0.25,          % overall size of the watermark
+  angle=45,            % text angle
+  color=gray!35,       % lighter = bigger number (e.g., gray!20 is very light)
+  xcoord=0,            % horizontal adjust (0 = centered)
+  ycoord=0             % vertical adjust (0 = centered)
+]{draftwatermark}
+
+\SetWatermarkText{%
+  \parbox{20cm}{\centering\bfseries Work in progress\\Do not cite}%
+}
+
+\title{Labour Market Effects of the COVID Supplement}
+\author{Erin Clarke\thanks{%
+e61 Institute, e-mail: \texttt{erin.clarke@e61.in}}, Matt Nolan\thanks{%
+e61 Institute, e-mail: \texttt{matt.nolan@e61.in}}, Ali Vergili\thanks{%
+University of Technology Sydney, e-mail: \texttt{aliyasin.vergili@uts.edu.au}}}
+\date{\today}
+\onehalfspacing
+\begin{document}
+\maketitle
+\begin{center}
+\vspace{-.5cm}
+    PRELIMINARY AND INCOMPLETE. PLEASE DO NOT CIRCULATE.
+\end{center}
+
+\begin{abstract}
+We study job finding and separation around the announcement of Australia's 2020 JobSeeker Coronavirus Supplement, which nearly doubled the base unemployment benefit. Using linked administrative data, we compare Australian JobSeeker recipients with matched New Zealand citizens living in Australia who were ineligible for JobSeeker. In the selected study sample, the recipient job-finding rate fell by 1.71 percentage points relative to the comparison group, while the separation rate rose by 3.72 points. The corresponding differences among matched non-recipients were small and imprecisely estimated. The recipient separation estimate falls to 2.60 points when we allow a separate differential shift in the first month of JobKeeper. A calibrated search-and-matching model tests what pandemic work-cost changes could account for the gaps with the Supplement switched off. A common increase in work costs can generate a separation gap of the observed size under some calibrations. Reproducing the job-finding gap in the scenarios we examine requires a differential response, whose plausible size the transition data alone cannot establish.
+
+\end{abstract}
+
+
+\justifying
+
+\input{Abstract and Paper drafts/LEW 2025/Introduction}
+
+\input{Abstract and Paper drafts/LEW 2025/Institutional}
+%EC  : copied in, need to restructure & add extra context
+\input{Abstract and Paper drafts/LEW 2025/Data}
+
+\input{Abstract and Paper drafts/LEW 2025/Empirical Methodology}
+% AV: Already in the note
+\input{Abstract and Paper drafts/LEW 2025/Empirical results}
+% AV: just start writing up as we go
+\input{Abstract and Paper drafts/LEW 2025/Robustness Checks}
+
+\input{Abstract and Paper drafts/LEW 2025/Structural_16}
+
+\input{Abstract and Paper drafts/LEW 2025/Conclusion}
+
+\newpage
+
+% \nocite{*}
+\bibliography{references}
+
+\clearpage
+\newpage
+
+
+
+
+\input{Abstract and Paper drafts/LEW 2025/Appendix}
+\input{Abstract and Paper drafts/LEW 2025/Structural_16_Appendix}
+
+
+
+
+\end{document}
+

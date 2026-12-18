@@ -1,0 +1,147 @@
+\mode<presentation>
+
+\setbeamertemplate{frametitle}{%
+  \ifbeamercolorempty[bg]{frametitle}{}{\nointerlineskip}%
+  \@tempdima=0.9\textwidth%
+  \advance\@tempdima by\beamer@leftmargin%
+  \advance\@tempdima by\beamer@rightmargin%
+  \begin{beamercolorbox}[sep=0mm,leftskip=\the\dimexpr\beamer@leftmargin\relax,left,wd=\the\@tempdima]{frametitle}
+    \usebeamerfont{frametitle}%
+    \vbox{}\vskip0.2ex \hspace{0mm}%
+    \if@tempswa\else\csname beamer@fteleft\endcsname\fi%
+    \strut\insertframetitle\strut\par%
+    {%
+      \ifx\insertframesubtitle\@empty%
+      \else%
+      {\hspace{0mm}\usebeamerfont{framesubtitle}\usebeamercolor[fg]{framesubtitle}\insertframesubtitle\strut\par}%
+      \fi \vskip1.5ex
+    }%
+    \vskip-1ex%
+    \if@tempswa\else\vskip-.3cm\fi% set inside beamercolorbox... evil here...
+  \end{beamercolorbox}%
+}
+
+\setbeamertemplate{footline}
+{%
+    \leavevmode%
+    \hbox{%
+        \begin{beamercolorbox}[wd=.5\paperwidth,ht=4.25ex,dp=2ex,left]{date in head/foot}%
+            %\usebeamerfont{title in head/foot}\raggedright
+            %\usebeamercolor[fg]{title in head/foot}\hspace*{4ex}\insertauthor: \usebeamercolor[fg]{shorttitle}\insertshorttitle
+        \end{beamercolorbox}%
+        \begin{beamercolorbox}[wd=.5\paperwidth,ht=4.25ex,dp=2ex,right]{date in head/foot}%
+            \usebeamerfont{date in head/foot}\usebeamercolor{date in head/foot}
+            \insertframenumber{}~~~\raisebox{-0.5pt}{\includegraphics[scale=0.4]{figures/e61_black.pdf}}\hspace*{6.5ex}
+        \end{beamercolorbox}%
+        }%
+
+}
+
+\AtBeginSection{
+\begin{frame}[plain]
+\sectionpage
+\end{frame}}
+
+\setbeamertemplate{section page} {
+    \begingroup
+   \begin{beamercolorbox}[sep=12pt,center]{part title}
+  %
+\begin{tikzpicture}[remember picture,overlay]
+\node[draw=greenE61,line width=1pt,fill=greenE61,rectangle,anchor=north west,outer sep=0pt,
+minimum width=\paperwidth,minimum height=\paperheight](R)at(current page.north west){};
+%
+%\node[anchor=north west,inner sep=0pt,outer sep=0pt](SF)at(current page.north west){section\_figure};
+%
+\node[text width=0.9\textwidth,align=center](SEC)
+at([yshift=0mm,xshift=0mm]current page text area.center){\usebeamercolor[fg]{section title}\usebeamerfont{section title}\insertsection\par};
+%
+%\node[text width=0.6\textwidth,node distance=2mm,below=of SEC.south west,
+%font=\raggedright,anchor=north west](SSEC){\usebeamercolor[fg]{subsection title}\usebeamerfont{subsection title}\insertsubsection\par};
+\end{tikzpicture}
+   \end{beamercolorbox}
+    \endgroup
+}
+
+\tikzset{%
+    sectionnode/.style 2 args={
+        anchor=south,
+        label={[text width=\linewidth/\totvalue{section}, align=center,
+        font=\fontsize{5pt}{6}\selectfont,text=#1]above:\nameref{sec:#2}},
+        }
+}
+
+    \def\pbar@progressbar{} % the progress bar
+    \newcount\pbar@tmpcnta% auxiliary counter
+    \newcount\pbar@tmpcntb% auxiliary counter
+    \newdimen\pbar@pbht %progressbar height
+    \newdimen\pbar@pbwd %progressbar width
+    \newdimen\pbar@tmpdim % auxiliary dimension
+    \pbar@pbwd=\paperwidth%\linewidth
+    \pbar@pbht=4pt
+
+% The progress bar
+\def\pbar@progressbar{%
+    \pbar@tmpcnta=\value{section} % tmpcnta stores the section number
+    \pbar@tmpcntb=\totvalue{section} % tmbcountb sotres the total amount of sections
+   % \advance\pbar@tmpcntb by 1 % tmbcountb is advanced by 1 in order to have the last bar segment after the last node
+    \pbar@tmpdim=\paperwidth%\linewidth
+    \divide\pbar@tmpdim by \pbar@tmpcntb
+
+% Definition of custom tikz styles in order to ease readability
+    \begin{tikzpicture}[very thin]
+%
+\foreach \secnumber in {1,...,\value{section}}{
+\path[fill=mygray] ({(0)*\pbar@tmpdim},{-\pbar@pbht/1.9}) rectangle ({(\paperwidth)},{\pbar@pbht/1.9});
+\path[fill=greenE61] ({(-1+\secnumber)*\pbar@tmpdim},{-\pbar@pbht/2}) rectangle ({(0+\secnumber)*\pbar@tmpdim},{\pbar@pbht/2});
+}
+        % Drawing of the nodes on top of the bars, based on the number of the current section
+        \foreach \secnumber in {1,...,\totvalue{section}}{
+            % Conditional definition of the colors
+            \pgfmathsetmacro{\currcolor}{(\secnumber<\pbar@tmpcnta ? "mygray" : (\secnumber==\pbar@tmpcnta ? "greenE61" : "mygray"))}
+            \node[sectionnode={\currcolor}{\secnumber}] at ({(\secnumber-0.5)*\pbar@tmpdim},0) {};
+%
+        }
+  \end{tikzpicture}%
+}
+
+\addtobeamertemplate{headline}{}
+{%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=10ex,center,dp=1ex]{white}%
+    \pbar@progressbar%
+  \end{beamercolorbox}%
+}
+
+\newcommand\tikzball[1]{%
+    \tikz[baseline=(char.base)]{%
+      \node[circle,ball color=greenE61, shade, color=white,inner sep=1.5pt,font={\bfseries\footnotesize}] (char) {#1};
+    }
+}
+\newcommand\tikzballs[1]{%
+    \tikz[baseline=(char.base)]{%
+      \node[circle,ball color=greenE61, shade, color=white,inner sep=1.0pt,minimum size=4mm,font={\bfseries\footnotesize}] (char) {#1};
+    }
+}
+
+\newcommand{\localtextbulletone}{\textcolor{greenE61}{\raisebox{.3ex}{\rule{.7ex}{.7ex}}}}
+
+
+% create new list for increased depth
+\renewlist{itemize}{itemize}{6}
+\setlist[itemize]{itemsep=6pt,topsep=2pt,label={\small\raise0.5pt\hbox{\color{redE61}\donotcoloroutermaths\localtextbulletone}},
+labelsep=3pt,leftmargin=*,labelindent=0pt}
+
+\setlist[itemize,
+2]{label={\footnotesize\raise0.5pt\hbox{\color{redE61!60}\donotcoloroutermaths\localtextbulletone}},
+labelsep=3pt,itemsep=4pt,leftmargin=1.2em}
+
+\renewlist{enumerate}{enumerate}{6}
+\setlist[enumerate]{itemsep=6pt,topsep=2pt,label={\protect\tikzball{\arabic*}},
+leftmargin=!}
+
+\setlist[enumerate,2]{itemsep=4pt,leftmargin=2.0em,label={\protect\tikzballs{\alph*}}}
+
+%\setcounter{tocdepth}{1}
+%\newcommand\titreI{\@startsection{subsubsection}{6}{\z@}{-2.5ex\@plus -1ex \@minus -.25ex}{1.25ex \@plus .25ex}{\color{EMLYONred}\normalsize\Poppinssb}}
+\newcommand{\titreI}[1]{{\null\color{redE61}\normalsize\Poppinssb #1\par\smallskip}}
+
+\mode<all>

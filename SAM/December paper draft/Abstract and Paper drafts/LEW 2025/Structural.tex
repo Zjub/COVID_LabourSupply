@@ -1,0 +1,356 @@
+\clearpage
+
+\section{Structural model}\label{sec:structure}
+
+In our empirical analysis we compare two groups of individuals, one who is eligible for the JSP and one that is ineligible due to citizenship.
+
+We are interested in understanding the response of the first group to a temporary increase in the JSP rate, and use ineligible individuals as a control group. However, this assumes that these two groups would have reacted in a similar way in the absence of the payment rate increase.
+
+However, absent the payment change the fact that one group would receive income support while another doesn't may generate a bias in two countervailing ways:
+
+\begin{itemize}
+\item Due to the lack of social insurance, the ineligible group will always search more intensely to re-enter employment. As this shock reduces labour demand, this difference in search intensity will translate into a smaller difference in job-finding rates -- leading to a \emph{downward bias} in the estimate of the disincentive effect.
+\item Alternatively, if the eligible group has greater capacity to avoid hazardous work (due to income support), and the pandemic increased the disutility of work, their lower job-finding rate might \emph{upwardly bias} the estimate of the disincentive effect.
+\end{itemize}
+
+To understand the nature of these biases, the mechanisms behind the observed changes in behaviour during COVID, and the generalisability of our estimated labour supply response, we construct a search and matching model. Specifically, we use a stylised Diamond–Mortensen–Pissarides (DMP) search-and-matching framework augmented with \emph{endogenous search effort} and \emph{concave disutility of search effort}.
+
+\subsection{Model Setup}
+
+\subsection{Preferences and Technology}
+
+We consider a discrete-time Diamond--Mortensen--Pissarides (DMP) search-and-matching model with an infinite horizon (weekly periods). There is a unit measure of workers, consisting of two types:
+\begin{itemize}\setlength\itemsep{0em}
+    \item \textbf{UI-eligible workers (type $e$):} Unemployed workers of this type are eligible for unemployment benefits.
+    \item \textbf{UI-ineligible workers (type $i$):} Unemployed workers of this type receive no unemployment benefits.
+\end{itemize}
+
+A fixed fraction $\pi$ of the labour force is type $e$ (and $1-\pi$ is type $i$). Both types participate in a unified labour market: firms treat all workers the same in hiring and pay a common wage. Time is indexed by $t=0,1,2,\dots$ (in weeks).
+
+Each employed worker produces output $y$ per period, and wages are determined via Nash bargaining. Unemployed individuals of type-$j \in \{e, i\}$ receive benefits $b_j(t)$, where $b_i(t) = 0$ and $b_e(t) = r_t \cdot w(t)$ for replacement rate $r_t$.
+
+All agents are risk-neutral, are homogenous in their productivity, and discount the future with factor $\beta \in (0, 1)$. Workers choose their level of search effort $s_j(t) \in [0,1]$ optimally to balance expected job-finding returns against search costs.
+
+The disutility from search effort is given by a convex cost function:
+\[
+\text{Cost}(s) = \kappa \cdot s^\gamma,
+\]
+where $\kappa > 0$ is a scaling parameter and $\gamma > 1$ governs the curvature of disutility. This approach is based on \cite{Shimer2004}, however unlike that approach we rely on the concavity of search costs for a unique solution, rather than in the marginal return to search. 
+
+%[insert worker choice]
+
+\subsection{Firm Choice and Labour Market Frictions}
+
+Jobs end with an exogenous separation probability $s$. Firms post vacancies at cost $c$ per period. Matches are formed using a constant returns to scale matching function:
+\[
+M(t) = \mu(t) \cdot \left[ U_{\text{eff}}(t) \right]^{\eta} \cdot V(t)^{1 - \eta},
+\]
+where $\mu(t)$ is matching efficiency, $\eta \in (0,1)$ is the matching elasticity with respect to searchers, and $U_{\text{eff}}(t)$ is the effective number of job seekers:
+\[
+U_{\text{eff}}(t) = (1 - \pi) \cdot u_i(t) \cdot s_i(t) + \pi \cdot u_e(t) \cdot s_e(t).
+\]
+
+\subsection{Job-Finding, Vacancy-Filling Rates, and Effort}
+
+Let tightness be defined in effective terms as:
+\[
+\tilde{\theta}(t) = \frac{V(t)}{U_{\text{eff}}(t)}.
+\]
+The job-finding and vacancy-filling probabilities are:
+\begin{align}
+f_i(t) &= \mu(t) \cdot \tilde{\theta}(t)^{1 - \eta}, \\
+f_e(t) &= \frac{s_e(t)}{s_i(t)} \cdot f_i(t), \\
+q(t) &= \mu(t) \cdot \tilde{\theta}(t)^{-\eta}.
+\end{align}
+
+Unemployed workers of type $j \in \{e,i\}$ choose effort $s_j(t)$ to maximise utility:
+\[
+U_j(t) = b_j(t) - \kappa \cdot s_j(t)^\gamma + \beta \cdot \left[ f_j(t) \cdot W_j(t+1) + (1 - f_j(t)) \cdot U_j(t+1) \right].
+\]
+
+The first-order condition for optimal effort is:
+\[
+\kappa \cdot \gamma \cdot s_j(t)^{\gamma - 1} = \beta \cdot (W_j(t+1) - U_j(t+1)) \cdot \frac{\partial f_j(t)}{\partial s_j(t)}.
+\]
+
+In equilibrium, given the structure of $f_j(t)$ and Nash-bargained wages, the optimal effort simplifies to:
+\[
+s_j^*(t) = \left( \frac{(1 - \phi) (y - b_j(t))}{\kappa \cdot \phi} \right)^{1/\gamma},
+\]
+where $\phi$ is the worker’s bargaining weight.
+
+\subsection{Wage Determination, Vacancies, and Unemployment}
+
+Wages are set by Nash bargaining:
+\[
+w(t) = \phi \cdot y + (1 - \phi) \cdot \bar{b}(t),
+\]
+where $\bar{b}(t)$ is the average outside option:
+\[
+\bar{b}(t) = \pi \cdot b_e(t) + (1 - \pi) \cdot b_i(t).
+\]
+
+The value of a filled job is:
+\[
+J = \frac{y - w(t)}{1 - \beta(1 - s)}.
+\]
+Free entry implies:
+\[
+c = \beta \cdot q(t) \cdot J.
+\]
+Solving for tightness:
+\[
+\tilde{\theta}(t) = \left( \frac{\beta \cdot \mu(t) \cdot J}{c} \right)^{1 / \eta}.
+\]
+
+The unemployment rates evolve as:
+\begin{align}
+u_e(t+1) &= (1 - f_e(t)) \cdot u_e(t) + s \cdot (1 - u_e(t)), \\
+u_i(t+1) &= (1 - f_i(t)) \cdot u_i(t) + s \cdot (1 - u_i(t)).
+\end{align}
+
+A recursive equilibrium is then a sequence $\{u_j(t), s_j(t), \theta(t), f_j(t), w(t), J(t)\}$ for $j \in \{e,i\}$ satisfying:
+\begin{itemize}
+    \item Worker effort choices solve the individual optimisation problem.
+    \item Wages $w(t)$ satisfy Nash bargaining.
+    \item Tightness $\tilde{\theta}(t)$ satisfies free-entry.
+    \item Matching rates and effort determine $f_j(t)$.
+    \item Unemployment evolves via the above laws of motion.
+\end{itemize}
+
+
+
+
+\begin{comment}
+We consider a discrete-time Diamond--Mortensen--Pissarides (DMP) search-and-matching model with an infinite horizon (weekly periods). There is a unit measure of workers, consisting of two types:
+\begin{itemize}\setlength\itemsep{0em}
+    \item \textbf{UI-eligible workers (type $e$):} Unemployed workers of this type are eligible for unemployment benefits.
+    \item \textbf{UI-ineligible workers (type $i$):} Unemployed workers of this type receive no unemployment benefits.
+\end{itemize}
+
+A fixed fraction $\pi$ of the labour force is type $e$ (and $1-\pi$ is type $i$). Both types participate in a unified labour market: firms treat all workers the same in hiring and pay a common wage. Time is indexed by $t=0,1,2,\dots$ (in weeks).
+
+\paragraph{Preferences and technology.} All agents are risk-neutral and discount future payoffs at factor $\beta\in(0,1)$ per week. In each period, an employed worker produces output $p(t)$ for the firm. We interpret $p(t)$ as aggregate labour productivity, which may vary over time due to shocks. All matches yield the same productivity $p(t)$ regardless of worker type. We assume firms pay a fixed \emph{common wage} $w(t)$ per period to any employed worker (the wage does not depend on worker type). Unemployed type-$e$ workers receive a benefit payment $b_e(t)$, while unemployed type-$i$ workers receive $b_i(t)=0$. The benefit $b_e(t)$ is assumed to be a fixed replacement rate $r_t$ of the current wage, i.e. $b_e(t)=r_t \cdot w(t)$. In the pre-shock baseline, $r_t=0.28$ (28\% replacement rate). In some scenarios $r_t$ may increase (e.g. to 56\%).
+
+Wages are determined by Nash Bargaining.
+
+\paragraph{Labour market frictions.} Jobs can end exogenously: in each period, any filled job separates with probability $s$ (job separation rate), which is identical for both worker types. Upon separation, a worker becomes unemployed and retains her type (eligibility status does not change). Firms can post vacancies at flow cost $c$ per period. Employment and unemployment for each type evolve over time. Let $u_e(t)$ and $u_i(t)$ denote the unemployment rate of type $e$ and $i$ workers at time $t$. The employment rates are $1-u_e(t)$ and $1-u_i(t)$ respectively. The unemployment dynamics are given by the law of motion:
+\begin{equation}\label{eq:unemp}
+\begin{aligned}
+u_e(t+1) &= (1 - f_e(t))\,u_e(t)\;+\;s\,[1 - u_e(t)]~,\\
+u_i(t+1) &= (1 - f_i(t))\,u_i(t)\;+\;s\,[1 - u_i(t)]~,
+\end{aligned}
+\end{equation}
+where $f_e(t)$ and $f_i(t)$ are the job-finding probabilities for unemployed workers of type $e$ and $i$ in period $t$. The first term in each equation represents unemployed workers who remain unemployed (did not find a job), and the second term represents newly separated workers who become unemployed.
+
+\paragraph{Matching function.} Job matches are formed through a constant-returns matching technology. Let $U_e(t)=\pi u_e(t)$ and $U_i(t)=(1-\pi)u_i(t)$ be the measure of unemployed of each type, and let $V(t)$ be the measure of vacancies posted. Effective search effort may differ by type: we denote by $\xi$ the relative search effectiveness of type-$e$ unemployed compared to type $i$. If $\xi<1$, type-$e$ workers search less intensively or are pickier (for instance, due to the unemployment benefit), while $\xi=1$ means both types search equally. We assume $\xi$ is decreasing in the benefit replacement rate. In the baseline, with $r_t=0.28$, search effectiveness is near $\xi=1$ (only a mild disincentive), whereas a higher $r_t$ will lower $\xi$.
+
+Total effective unemployment searching for jobs is $U_{\text{eff}}(t) = U_i(t) + \xi\,U_e(t)$. The aggregate matching function is 
+\[ M(t) = \mu(t)\,[\,U_{\text{eff}}(t)\,]^\eta\,[\,V(t)\,]^{\,1-\eta}~, \] 
+where $\mu(t)$ is aggregate matching efficiency and $\eta\in(0,1)$ is the elasticity of matches with respect to job seekers. Both $\mu(t)$ and $p(t)$ may be subject to shocks (described later). The job-finding probabilities for each type are:
+\begin{equation}\label{eq:jobfind}
+f_i(t) = \frac{M(t)}{U_i(t) + U_e(t)}\cdot \frac{U_i(t)}{U_{\text{eff}}(t)} = \mu(t)\,\Big(\frac{V(t)}{U_{\text{eff}}(t)}\Big)^{\,1-\eta}~,
+\qquad 
+f_e(t) = \xi\,\mu(t)\,\Big(\frac{V(t)}{U_{\text{eff}}(t)}\Big)^{\,1-\eta}~,
+\end{equation}
+i.e. unemployed eligibles find jobs at rate $\xi$ times that of ineligibles (all else equal). Likewise, the vacancy filling probability is 
+\begin{equation}\label{eq:jobfill}
+q(t) = \frac{M(t)}{V(t)} = \mu(t)\,\Big(\frac{U_{\text{eff}}(t)}{V(t)}\Big)^{\eta}~.
+\end{equation}
+We define labour market tightness in effective terms as $\tilde\theta(t) = \frac{V(t)}{U_{\text{eff}}(t)}$. Then $f_i(t) = \mu(t)\,[\tilde\theta(t)]^{\,1-\eta}$ and $q(t) = \mu(t)\,[\tilde\theta(t)]^{-\eta}$. Intuitively, firms cannot distinguish worker types when posting vacancies, so tightness depends on the total effective job seeker pool. A lower search intensity $\xi$ (due to high benefits) effectively reduces matching efficiency, requiring higher $V$ (higher $\tilde\theta$) to maintain match probabilities.
+
+\subsubsection{Search intensity}
+
+[discuss endogenisation of $\xi$ - need to change write up going forward. Shimer 2004 style implementation]
+
+\subsection{Value Functions}
+
+All agents take the aggregate conditions as given. Let $W_j(t)$ denote the expected present value for a type-$j\in\{e,i\}$ worker who is employed at time $t$, and $U_j(t)$ be the value for an unemployed type-$j$ worker at time $t$. These value functions satisfy the Bellman equations:
+\begin{align}
+W_j(t) &= w(t) + \beta\,\mathbb{E}\Big[\, (1 - s)\,W_j(t+1) \;+\; s\,U_j(t+1)\,\Big]~, 
+\label{eq:W}\\[6pt]
+U_j(t) &= b_j(t) + \beta\,\mathbb{E}\Big[\, f_j(t)\,W_j(t+1) \;+\;[1 - f_j(t)]\,U_j(t+1)\,\Big]~,
+\label{eq:U}
+\end{align}
+for $j=e,i$. In words, an employed worker earns wage $w(t)$ this period. Next period, with probability $(1-s)$ the job survives (worker remains employed) and with probability $s$ the job separates and the worker becomes unemployed. An unemployed worker of type $j$ receives benefit $b_j(t)$ (with $b_i(t)=0$, $b_e(t)=r_t\,w(t)$). Next period, she finds a job with probability $f_j(t)$ and remains unemployed with probability $1-f_j(t)$. The expectations in \eqref{eq:W}--\eqref{eq:U} are taken over future aggregate conditions (productivity, matching efficiency, etc.), which may follow some stochastic or deterministic paths as described in the shock scenarios.
+
+Firms are risk-neutral and free to enter the market by posting vacancies. Let $J(t)$ be the present value of a filled job (match) at time $t$, and $V(t)$ the value of a vacant job. Because workers are identical from the firm’s perspective (productivity and wage are the same for any type), $J(t)$ does not depend on worker type. The Bellman equation for a filled job is:
+\begin{equation}\label{eq:J}
+J(t) = p(t) - w(t) + \beta\,\mathbb{E}\Big[\, (1 - s)\,J(t+1)\,\Big]~,
+\end{equation}
+since the firm earns the production $p(t)$ minus wage $w(t)$ this period, and with probability $(1-s)$ the match continues next period (yielding $J(t+1)$), while with probability $s$ the job ends (the continuation value for a terminated job is zero). Vacant jobs yield no output and incur a posting cost $c$, and can meet a worker with probability $q(t)$. Free entry drives the value of an open vacancy to zero in equilibrium:
+\begin{equation}\label{eq:V}
+V(t) = -\,c + \beta\,\mathbb{E}\Big[\, q(t)\,J(t+1) + (1-q(t))\,V(t+1)\,\Big] = 0~.
+\end{equation}
+In each period, firms post vacancies until the condition $V(t)=0$ is satisfied. This free-entry condition can be written as:
+\[ c = \beta\,q(t)\,\mathbb{E}[\,J(t+1)\,]~. \] 
+If shocks are unanticipated and there is no uncertainty going forward (deterministic transitions), the expectation can be dropped. In a steady state (time-invariant) environment, \eqref{eq:V} simplifies to $c = q\,J$, meaning the expected cost of filling a vacancy equals the expected match value.
+
+\subsection{Wage Setting and Free Entry}
+
+Wages are determined by Nash Bargaining over the surplus of a match. Let $\bar{b}$ denote the average outside option across all individuals with $\pi$ is the share of eligible individuals and $1 - \pi$ the share of ineligible:
+
+\[
+\bar{b} = \pi \cdot b_e + (1 - \pi) \cdot b_i = \pi \cdot r \cdot w.
+\]
+
+Under Nash Bargaining the negotiated wage satisfies:
+
+\[
+w = \phi \cdot y + (1 - \phi) \cdot \bar{b},
+\]
+
+where $\phi$ is the worker's bargaining weight. We will assume $\phi = 0.5$, or an equal bargaining assumption. Importantly, this is done (explain how it works with pooling two types of workers with different reservation wages).
+
+Firms enter freely by posting vacancies at cost $c$ per period. The expected value of a filled job is:
+
+\[
+J = \frac{y - w}{1 - \beta (1 - s)}.
+\]
+
+Free entry implies:
+
+\[
+c = \beta \cdot q(\theta) \cdot J,
+\quad \text{where} \quad
+q(\theta) = \mu \cdot \theta^{-\alpha}.
+\]
+
+Solving for tightness:
+
+\[
+\theta = \left( \frac{\beta \cdot \mu \cdot J}{c} \right)^{\frac{1}{\alpha}}.
+\]
+
+\subsection{Equilibrium Conditions}
+
+A recursive equilibrium of this economy is a sequence of values $\{W_j(t), U_j(t), J(t), \tilde\theta(t)\}$ and allocations $\{u_j(t), f_j(t), q(t), V(t)\}$ for $j\in\{e,i\}$ that satisfy, for each $t$: (i) the Bellman equations for workers \eqref{eq:W}--\eqref{eq:U} and firms \eqref{eq:J}--\eqref{eq:V}; (ii) the matching technology relationships \eqref{eq:jobfind}--\eqref{eq:jobfill}; and (iii) the laws of motion for unemployment \eqref{eq:unemp}, given exogenous paths for productivity $p(t)$, matching efficiency $\mu(t)$, and benefit policy $r_t$. 
+
+%Because wages $w(t)$ are assumed exogenous (or determined by institutional factors) and identical for both types, workers do not negotiate individual wages. We assume $w(t)$ moves proportionally with productivity (for example, a constant share of output): a common simplification is $w(t)=\kappa\,p(t)$ for some $0<\kappa<1$. This keeps the firm’s profit margin $p(t)-w(t)$ proportional to $p(t)$. 
+
+In equilibrium, unemployed workers optimally accept any job offer (since $W_j(t)$ exceeds $U_j(t)$ as long as $w(t)>b_j(t)$). The free-entry condition \eqref{eq:V} pins down vacancy creation and hence labour market tightness $\tilde\theta(t)$ each period. Combining \eqref{eq:J} and \eqref{eq:V}, we obtain an equilibrium condition linking tightness to the surplus of a job match:
+\begin{equation}\label{eq:theta}
+c = q(t)\,\beta\,J(t+1) = \beta\,\mu(t)\,[\tilde\theta(t)]^{-\eta}\,\big(p(t+1)-w(t+1) + \beta(1-s)J(t+2)\big)~,
+\end{equation}
+which holds each period. Intuitively, firms post vacancies up to the point where the expected discounted payoff from a fill (RHS) equals the cost $c$. This condition together with \eqref{eq:J} determines $\tilde\theta(t)$ recursively. Given $\tilde\theta(t)$, the job-finding rates $f_i(t)$ and $f_e(t)$ follow from \eqref{eq:jobfind}. Finally, unemployment for each type evolves according to \eqref{eq:unemp} from initial conditions $u_j(0)$ (which we take as the pre-shock steady-state unemployment rates for each type).
+\end{comment}
+
+\subsection{Calibration and solution}
+
+We calibrate the model to match empirical job-finding rate declines observed during the COVID Supplement. Given observed pre- and post-shock differences in job-finding rates for each group, we solve for the values of $\mu$ and $\kappa$ that reproduces the job-finding rate for the two groups in both situations (given the differing benefit rates).
+
+To understand the contribution of changes in matching efficiency and health related disincentives to work, as opposed to the disincentive effects of unemployment benefits, we calibrate the model to match empirical moments before and after the COVID-era policy shock. Given this calibrated model, we can then consider counterfactual scenarios where either the COVID related shock to primitives (i.e. changes in match efficiency, the disutility of work, or the cost/disutility of search effort) or the benefit are change in isolation.
+
+\paragraph{Empirical targets.} We calibrate the model to match the following empirically observed job-finding rates for eligible ($e$) and ineligible ($i$) individuals:
+\begin{itemize}
+    \item Pre-shock: $f_i^{\text{pre}} = 0.10$, $f_e^{\text{pre}} = 0.0866$
+    \item Post-shock: $f_i^{\text{post}} = 0.0821$, $f_e^{\text{post}} = 0.0312$
+\end{itemize}
+
+These rates imply a pre-existing difference in job-finding rates due to eligibility, and a pronounced divergence after the shock, driven by both changes in benefits and macroeconomic conditions.
+
+We calibrate the model separately in the pre- and post-shock scenarios, targeting the two job-finding rates in each. The parameters estimated are:
+\begin{itemize}
+    \item $\mu$: aggregate matching efficiency
+    \item $\kappa$: the marginal disutility of search effort\footnote{Additional scenarios explicitly including separations and the disutility of work will be included at a later date.}
+\end{itemize}
+
+All other model parameters are held constant across scenarios:
+%\[
+%\beta = 0.99, \quad s = 0.1, \quad \alpha = 0.5, \quad y = 1, \quad c = 1, \quad %\phi = 0.5
+%\]
+
+We assume a constant wage-setting rule via Nash bargaining, and that unemployment benefits for eligible workers are proportional to wages.
+
+%\[
+%b_e^{\text{pre}} = 0.28 \cdot w, \qquad b_e^{\text{post}} = 0.56 \cdot w, \qquad %b_i = 0
+%\]
+
+\begin{table}[!h]
+\centering
+\begin{tabular}{lll}
+\toprule
+\textbf{Parameter} & \textbf{Description} & \textbf{Value / Status} \\
+\midrule
+$\beta$   & Discount factor (weekly) & Assumed: $0.99$ \\
+$s$       & Exogenous Job separation rate       & Assumed: $0.10$ \\
+$\alpha$  & Matching elasticity       & Assumed: $0.5$ \\
+$\phi$    & Bargaining weight (worker) & Assumed: $0.5$ \\
+$c$       & Vacancy posting cost      & Assumed: $1.0$ \\
+$y$       & Output per employed worker & Assumed: $1.0$ \\
+$b_e$     & Benefit (eligible workers) & Input: $0.28$ (pre), $0.56$ (post) \\
+$b_i$     & Benefit (ineligible workers) & Assumed: $0.00$ \\
+$\kappa$  & Search cost parameter     & \textbf{Calibrated} \\
+$\mu$     & Matching efficiency        & \textbf{Calibrated} \\
+\bottomrule
+\end{tabular}
+\caption{Model Parameters: Description, Source, and Values}
+\label{tab:model_params}
+\end{table}
+
+
+For each scenario, we solve for $(\mu, \kappa)$ by minimising the squared distance between model-implied and target job-finding rates:
+
+\[
+\min_{\mu, \kappa} \left( f_i^{\text{model}} - f_i^{\text{target}} \right)^2 + \left( f_e^{\text{model}} - f_e^{\text{target}} \right)^2
+\]
+
+We use a bounded nonlinear optimisation algorithm to ensure economic plausibility, with $\mu \in [0.01, 1.0]$ and $\kappa \in [0.01, 20.0]$.
+
+This strategy ensures that calibrated parameters reflect both demand-side and supply-side shifts in job-finding rates, and allows us to isolate the role of UI generosity in shaping search effort and labour market outcomes.
+
+
+\subsection{Simulations}
+
+\begin{comment}
+We will examine three scenarios as experiments within this model. In each case, the economy starts in a steady state at $t=0^{-}$ (just before $t=0$) with constant $p= p_0$, $\mu=\mu_0$, and $r=0.28$, yielding a baseline unemployment $u_e(0^{-})$ and $u_i(0^{-})$. At $t=0$, an unanticipated shock occurs, and we then simulate the dynamic path $\{u_j(t), f_j(t)\}$ for $t=1,2,\dots,T$ (up to $T=156$ weeks) under the new conditions. The scenarios are:
+
+\begin{enumerate}\setlength\itemsep{0em}
+    \item \textbf{Pandemic shock only:} A sudden contraction in economic activity at $t=0$ causes a drop in productivity and matching efficiency. We model this as an immediate drop in $p(t)$ and $\mu(t)$ at $t=0$. In the subsequent weeks, these fundamentals gradually recover toward their baseline values. The unemployment benefit policy remains unchanged ($r_t=0.28$ for all $t$). This scenario captures a pandemic-induced recession without any change in UI policy.
+    \item \textbf{UI policy shock only:} At $t=0$, the unemployment insurance replacement rate is increased from 28\% to 56\% (and remains at 56\% thereafter). This doubles the benefit $b_e(t)$ for eligible unemployed. Productivity $p(t)$ and matching efficiency $\mu(t)$ are assumed to stay at baseline levels (no pandemic shock). This scenario isolates the labour supply effects of more generous UI in a stable economy.
+    \item \textbf{Combined shock:} At $t=0$, both the pandemic shock and the UI policy shock occur: $p(t)$ and $\mu(t)$ drop as in scenario 1, \emph{and} $r_t$ is raised (to a level to be calibrated). In this combined scenario, we choose the new replacement rate $r^*$ such that the model generates approximately a 19\% gap in job-finding rates between eligible and ineligible workers. In other words, we calibrate $\xi$ so that $f_e(t)/f_i(t)\approx 0.81$ (a 19\% lower hazard for UI recipients) at the peak of the crisis. We will solve for the $\xi$ that produces this outcome.
+\end{enumerate}
+
+In each scenario, we assume that agents did not anticipate the shock before $t=0$, and thereafter they correctly anticipate the future path of $p(t)$, $\mu(t)$, and $r_t$ (if changed). The equilibrium conditions outlined above determine the evolution of labour market tightness, job-finding probabilities, and unemployment for each group over time. 
+\end{comment}
+
+To analyse the role of a change in benefits we calibrate our model to the eligible and ineligible individuals job-finding rates before and after the policy change. We match these job-finding rates by calibrating match efficiency ($\mu$) and the search cost of work ($\kappa$) given the benefit rate that held at the time.\footnote{We find similar results if we replace the search cost of work with the disutility of labour, holding this cost constant}
+
+Intuitively, the change in the search cost of work and match efficiency represents the economic shock associated with COVID.
+
+\begin{table}[!h]
+\centering
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Parameter} & \textbf{Pre-Shock} & \textbf{Post-Shock} & \textbf{Change} & \textbf{Target (Pre)} & \textbf{Target (Post)} \\
+\midrule
+$\mu$    & 0.1546 & 0.1585 & $+0.0039$ & --     & --     \\
+$\kappa$ & 0.1925 & 0.5789 & $+0.3864$ & --     & --     \\
+$b_e$    & 0.2800 & 0.5600 & $+0.2800$ & --     & --     \\
+$f_i$    & 0.0933 & 0.0821 & $-0.0112$ & 0.1000 & 0.0821 \\
+$f_e$    & 0.0933 & 0.0312 & $-0.0621$ & 0.0866 & 0.0312 \\
+\bottomrule
+\end{tabular}
+\caption{Calibration Results: Parameters and Target Fit (Pre- and Post-Shock)}
+\label{tab:calib_targets}
+\end{table}
+
+Comparing the pre and post COVID scenarios, the calibrated value for match efficiency is relatively similar. However, the disutility of job search nearly triples.
+
+We then perform a counterfactual exercise where we hold job search costs and match efficiency constant at the pre-reform level, and only increase the benefit rate. Assuming that benefit changes did not directly influence these primitives of our model, this gives us an esimate of what would have happened to the job-finding rate in the absence of the COVID shock.
+
+\begin{figure}[ht]
+\centering
+    \includegraphics[width=\textwidth]{figures/job_finding_rates_eligible.pdf}
+\caption{Steady-State for each scenario}
+\label{fig:structural_ss}
+\end{figure}
+
+This exercise suggests that the job-finding rate would be expected to fall by 1.1ppts due to the increase in the benefit replacement rate from 28\% to 56\% in the absence of the economic and health shocks during COVID.
+
+As in our empricial analysis, the majority of the observed decline in the job finding rate following the introduction of the COVID supplement was due to the change in economic conditions. However, the higher benefit payment did also play a role in reducing job search behaviour. 
+
+The decline in the job-finding rate is smaller than the 1.75ppt rate found in our empirical exercise, and implies a labour supply elasticity of 0.13.
+
+Further work generalising search costs, explicitly including productivity shocks, allowing separations to change endogenously, and thereby allowing the disutility of work to change will be incorporated. This is necessary to understand the sensitivity of the model to varying assumptions, including the appropriate level of replacement rates.
+

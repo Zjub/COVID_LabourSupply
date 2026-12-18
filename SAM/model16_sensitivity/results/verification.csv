@@ -1,0 +1,3 @@
+fit,loss,converged,start_loss_spread,no_shock_max_abs_error,free_directions,rank_before_scale_fix,smallest_normalized_singular_value,condition_number
+free_wedge,1.1555960822024465,true,1.3164564771628307e-8,4.440892098500626e-16,6,6,0.5401082249917462,122.44785411455693
+zero_wedge,1.2805725980349583,true,5.249232604143117e-9,4.3021142204224816e-16,5,5,1.050644876924734,62.98670376374807

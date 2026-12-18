@@ -1,0 +1,45 @@
+\mode<presentation>
+
+% Requirement
+\RequirePackage[default]{opensans}
+%%%%
+\RequirePackage[utf8]{inputenc}
+\RequirePackage[T1]{fontenc}
+\RequirePackage{array}
+\RequirePackage{tabularray}
+\UseTblrLibrary{amsmath,varwidth}
+\RequirePackage{multirow}
+\RequirePackage{colortbl}
+\RequirePackage{enumitem}
+\RequirePackage{tikzpagenodes}
+\RequirePackage{tikz}
+\usetikzlibrary{shapes}
+\usetikzlibrary{positioning}
+\usetikzlibrary{calc}
+
+\RequirePackage{totcount}
+\regtotcounter{section}
+\RequirePackage{nameref}
+%
+\let\oldsection\section
+\renewcommand{\section}[2][\relax]{%
+    \ifx#1\relax
+      \oldsection{#2}%
+    \else
+      \oldsection[#1]{#2}%
+    \fi%
+    \label{sec:\thesection}%
+}
+
+
+\RequirePackage{graphicx}
+\graphicspath{{./figures/}}
+
+% Settings
+\useinnertheme{E61}
+\useoutertheme{E61}
+\usecolortheme{E61}
+\usefonttheme{E61}
+
+\setbeamertemplate{navigation symbols}{}
+\mode<all>

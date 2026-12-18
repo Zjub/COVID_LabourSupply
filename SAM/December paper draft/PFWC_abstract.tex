@@ -1,0 +1,80 @@
+
+\documentclass[10pt,openany,leqno]{e61-micronote}
+
+\usepackage{lipsum} % This is just here to allow the filler text to be generated, remove for real notes
+
+\usepackage{prettyneq} % Fix for neq symbol
+\usepackage{subcaption}
+
+\pagestyle{e61-micronote}
+
+\usepackage{hyperref}
+\hypersetup{
+  pdftitle={Labour Supply effects of the Australian COVID Supplement},
+  pdfauthor={Erin Clarke, Matt Nolan, Ali Vergili},
+  pdfsubject={Optimal Benefits, Australian Economics, JobSeeker, Labour Supply},
+  pdfkeywords={Social Policy, Regression Discontinuity, Labour Supply Elasticity},
+}
+
+\renewcommand*{\bibfont}{\small}
+\addbibresource{references.bib}
+
+\begin{document}
+
+\baselineskip=14pt
+\emergencystretch=5pt
+\sloppy
+
+\title{Labour Supply effects of the Australian COVID Supplement}
+\SubTitle{AWPF Abstract | 18 May 2025}
+\author{Erin Clarke, Matt Nolan, and Ali Vergili}
+
+\maketitle
+
+The COVID-19 pandemic prompted significant expansions in unemployment insurance around the world \parencite{oecd2020bens}. In Australia, the JobSeeker Coronavirus Supplement, introduced in March 2020, nearly doubled the base unemployment benefit by adding a \$550 fortnightly payment \parencite{aph_MO_2020}. This policy aimed to protect households experiencing job loss, but also raised concerns about potential disincentives to work \parencite{klapdor2020bill}. Did this temporary increase in benefit generosity reduce job search effort and slow re-employment?
+
+This paper evaluates the short-term labour market impacts of the Supplement by estimating its effect on job-finding and separation rates. In theory, a higher benefit level increases the present value of remaining on unemployment support, potentially reducing search intensity and lowering job-finding rates. However, the Supplement was introduced in the context of an escalating COVID outbreak and widespread lockdowns, which simultaneously reduced labour demand and increased health-related barriers to work. Furthermore, a variety of other policies were introduced that had varying eligiliby criteria and significant labour market effects \parencite{sainsbury2022covid}. As such, identifying the causal impact of the Supplement itself requires a comparison group that was exposed to the same economic and public health shocks but did not receive the benefit.
+
+We exploit a unique feature of the Australian policy environment: New Zealand citizens residing in Australia were ineligible for the Supplement but remained subject to the same labour market conditions, COVID-related restrictions, and had access to other public supports such as JobKeeper wage subsidies and healthcare services. This institutional distinction provides a natural comparison group for isolating the effects of the benefit expansion.
+
+Our empirical strategy proceeds in two stages. First, we use weekly administrative Single Touch Payroll data from the Australian Bureau of Statistics (ABS) PLIDA panel to identify individuals who either lost employment or became re-employed during 2020. We use propensity score matching to pair each New Zealand citizen with a similar Australian. Matching is based on detailed characteristics from the prior financial year, including income, occupation, industry, spousal status, geographic location, and age (for both the individual and their spouse).
+
+Second, we estimate a two-by-two difference-in-differences (DiD) model to identify the change in relative job-finding and separation rates after the announcement of the Supplement in March 2020. The treated group comprises Australian’s who receive the JSP during 2020, and the control group comprises matched New Zealanders. We examine both job-finding and separation rates to capture extensive-margin labour supply responses.
+
+\begin{figure}[h]
+    \centering
+    \begin{subfigure}[t]{0.35\textwidth}
+        \caption{Job-Finding Rates*}
+        \centering
+        \includegraphics[width=\linewidth]{figures/JFR_level_diff.pdf}
+        \label{fig:JFR}
+    \end{subfigure}
+    \begin{subfigure}[t]{0.35\textwidth}
+        \caption{Separation Rates*}
+        \centering
+        \includegraphics[width=\linewidth]{figures/SR_level_diff.pdf}
+        \label{fig:SR}
+    \end{subfigure}
+    \label{fig:JFR_SR_combined}
+\end{figure}
+
+\clearpage
+
+We find that the probability of job-finding among Supplement recipients declined by approximately 19 percent relative to the control group, while job separations increased by 64 percent. These results suggest that the policy may have dampened short-term labour market attachment. Importantly, we find no evidence that Supplement recipients had higher earnings in subsequent years, suggesting limited longer-term earnings benefits from the temporary income support.
+
+The labour supply responses were relatively similar between States and family types, but were relatively larger for low income individuals and those who lived in urban areas.
+
+To assess whether these effects were driven by increased payments or relaxed job search requirements, we exploit a secondary policy change: the first extension of the Supplement announced in July 2020. During this period, mutual obligation requirements for job search were reintroduced in most states, but not in Victoria due to ongoing lockdowns. We find no differential response in job-finding between Victoria and other states, indicating that the initial behavioural response was likely due to the higher payment rate rather than the suspension of job search requirements.
+
+Finally, interpreting our estimates in terms of labour supply elasticities, we find an implied elasticity of approximately –0.21 with respect to the benefit increase. This estimate is somewhat higher than recent figures for the United States during the COVID period \parencite{ganong2024spending}, but lies at the lower end of general labour market responses to benefit changes internationally \parencite{cohen2024disemployment}. These results suggest that temporary increases in benefit generosity can meaningfully influence short-run labour market behaviour, even in a pandemic context.
+
+%More broadly, our study makes several novel contributions to the literature on unemployment insurance and labour supply. First, we provide rare causal evidence on the effects of a sharp, temporary increase in benefit generosity in Australia -- a setting with limited prior estimates. Second, we exploit a unique institutional feature by using New Zealanders in Australia as a natural comparison group to isolate the role of policy from other pandemic-induced labour market shocks. Third, our analysis offers new insights into job separation dynamics, an under-researched margin of response to benefit changes \parencite{Handbook2024}. Finally, our findings have policy relevance beyond the pandemic, highlighting the potential trade-offs between income support adequacy and labour market incentives \parencite{Chetty2008}.
+
+To understand the generalisability of these results we also develop a search-and-matching model with endogenous search effort and concave job search costs. This model captures how unemployed individuals trade off the value of re-employment against the cost of exerting effort, and allows benefit generosity to reduce job-finding rates through both income effects and effort responses. We calibrate the model separately for the pre- and post-Supplement periods to match observed job-finding rates among eligible and ineligible groups, with the change in these calibrated parameters for match efficiency and job search costs representing labour market shocks associated with COVID. We then simulate a counterfactual scenario where the calibrated parameters remain at their pre-COVID level when the benefit changes to isolate the effect of benefit changes. 
+
+Our findings suggest that a sharp increase in job-search costs was the primary reason for lower job-finding rates for Supplement recipients. However, the payment still led to at least a 1.1ppt decline job-finding rates (compared to a 1.7ppt decline in our difference-in-difference model)  -- equivalent to an elasticity of -0.13\%.
+
+
+\printbibliography[heading=subbibliography, title={References}]
+
+\end{document} 

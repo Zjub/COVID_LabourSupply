@@ -1,0 +1,85 @@
+\section{Interpreting the transition estimates}
+\label{sec:structure}
+
+The empirical estimates describe how job finding and separation changed among matched workers around the policy announcement. A change in the value of non-employment, a deterioration in labour-market conditions, and differences in how workers respond to the pandemic can all affect those estimates. We use a calibrated weekly search-and-matching model to ask whether these forces can reproduce the observed transition patterns and how much the implied benefit counterfactual depends on the model's restrictions.
+
+\subsection{Workers, policy and the pandemic environment}
+
+The model has three representative worker groups, all in Australia. Group $R$ represents Australian JobSeeker recipients, group $A$ represents Australian non-recipients, and group $N$ represents the New Zealand citizens in the comparison samples. Workers share preferences, wages and transition technologies. Group $R$ receives the baseline benefit and the Supplement during the policy episode. Groups $A$ and $N$ receive neither in the model. A separate pandemic-period work-cost wedge can shift the value of employment for group $N$. This wedge represents a difference in response within Australia and can capture several unobserved influences, including health concerns and family circumstances.
+
+Write $w$ for the wage, $b_{gt}$ for benefits and $\ell$ for the common flow value of non-employment apart from benefits. The flow surplus of employment is $x_{gt}=w-d_{gt}-(b_{gt}+\ell)$, where $d_{gt}$ is the work-cost wedge. We normalise the baseline benefit to $0.28w$ and double it during the high-Supplement episode. These values define the model experiment. The empirical policy environment also included changes to eligibility rules and mutual obligations.
+
+A shared matching shifter $\mu_t$ and a shared background separation hazard $\lambda_t$ represent pandemic labour-market conditions. The contact rate per unit of search is $q_t=\mu_t\theta_t^{1-\alpha}$, where $\theta_t$ is market tightness. With fixed productivity $y$, wage $w$, vacancy cost $c_v$ and firm discounting, the vacancy free-entry condition gives $\theta_t=(\beta\mu_t J/c_v)^{1/\alpha}$, with $J=(y-w)/[1-\beta(1-\delta_f)]$ and $\delta_f$ the firm's exogenous match termination hazard. Thus $q_t$ varies with the common matching shifter and is held fixed when we vary the benefit within a given pandemic environment. Worker search and continuation decisions generate no feedback to vacancy creation in this experiment.
+
+\subsection{Weekly transitions}
+
+Let $\Lambda$ denote the logistic function. A non-employed worker who exerts search effort $s$ receives an offer with probability $1-\exp(-q_t s)$. The acceptance probability takes the reduced-form specification $a(x)=\Lambda((x-\bar x_a)/\sigma_a)$, so the weekly job-finding probability is $f_{gt}(s)=[1-\exp(-q_t s)]a(x_{gt})$. The search cost is $k(s)=\kappa s^{1+\eta}/(1+\eta)$. The weekly separation probability combines the background hazard and a surplus-sensitive component,
+\begin{equation}
+  p_{gt}=1-(1-\lambda_t)\bigl[1-p_0-p_1\Lambda((\bar x_p-x_{gt})/\sigma_p)\bigr].
+  \label{eq:v16-separation}
+\end{equation}
+Probabilities are bounded in the numerical implementation. Equation~\eqref{eq:v16-separation} allows higher benefits to increase separations through a lower flow surplus. The empirical payroll transitions combine several kinds of employment exit and provide limited information on which party initiates separation.
+
+Let $W_{gt}$ and $U_{gt}$ denote the values of employment and non-employment. Flow utility is linear over the relevant range, with a small positive floor in the implementation. Writing $u$ for this flow utility, the recursions are
+\begin{align}
+ W_{gt} &= u(w-d_{gt})+\beta[(1-p_{gt})W_{g,t+1}+p_{gt}U_{g,t+1}],\\
+ U_{gt} &= u(b_{gt}+\ell)+\max_{s\geq 0}\left\{-k(s)+
+ \beta[f_{gt}(s)W_{g,t+1}+(1-f_{gt}(s))U_{g,t+1}]\right\}.
+\end{align}
+The weekly discount factor is $0.96^{1/52}$. Workers start from a pre-period steady state. At the start of a 25-week episode they face the new environment and anticipate a return to the pre-period environment at its end. We compare pre-period steady-state rates and average weekly rates during the episode. This timing summarises the main empirical window and sets aside the later Supplement reductions.
+
+\subsection{Calibration and the role of the non-recipient comparison}
+
+We fit the coefficients from the recipient and non-recipient difference-in-differences regressions for both outcomes (Tables~\ref{table:did_jfr}, \ref{table:did_sr} and \ref{tab:reg_placebo}, Panel B). The two matched New Zealand samples are separate measurements of one structural group. For each outcome, the model adds a time-invariant intercept offset to each panel, equal to the panel's empirical New Zealand intercept minus the inverse-variance-weighted mean of the two intercepts. The model imposes the same change across the two New Zealand panels. Their different observed changes are therefore informative about the adequacy of this restriction and supply no separate structural shock.
+
+The criterion is the sum of squared coefficient residuals divided by their reported variances. We use it as a fit diagnostic given the short series and the absence of a joint covariance matrix. The pre-period levels discipline the baseline transitions. The Australian non-recipient and New Zealand post-period movements inform the shared pandemic conditions. The non-recipient DiDs inform the differential work-cost wedge. The recipient separation movement also disciplines $p_1$, the amplitude of the surplus-sensitive separation response. These roles describe a joint calibration, so the fit to recipient separation provides limited independent evidence about how much of that gap operates through benefits.
+
+Search effort is latent. At the combined calibration, the moment Jacobian has a numerically null direction that trades the scale of search costs against the levels of pre- and post-period matching efficiency. Fixing $\kappa=1$ reproduces the fitted transitions and removes that local redundancy. We take zero differential work cost as the reference restriction and allow the wedge to vary as a sensitivity exercise. The loss rises only from 1.156 to 1.281 when the wedge is fixed at zero. This difference is descriptive. The placebo estimates have wide standard errors and provide limited information about the magnitude or sign of a differential pandemic response.
+
+\subsection{Fit and the benefit counterfactual}
+
+Table~\ref{tab:v16fit} compares the empirical DiDs with the model. The calibrated specifications reproduce the large recipient separation gap and generate a smaller fall in recipient job finding relative to the matched controls. The fitted placebo gaps are small. All four DiDs inform calibration.
+
+\begin{table}[htbp]
+\centering
+\caption{Empirical and calibrated transition contrasts}
+\label{tab:v16fit}
+\begin{tabular}{lrrr}
+\toprule
+DiD (percentage points) & Data & Zero wedge & Free wedge \\
+\midrule
+Recipient job finding & $-1.71$ & $-1.38$ & $-1.58$ \\
+Non-recipient job finding & $-0.11$ & $0.00$ & $-0.33$ \\
+Recipient separation & $3.72$ & $3.75$ & $3.73$ \\
+Non-recipient separation & $-0.36$ & $0.00$ & $0.00$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The policy counterfactual compares recipient transition rates under the raised benefit with rates under the baseline benefit in the same pandemic environment. In this model the other groups' rates are unchanged by that benefit comparison, so the increment to the recipient DiD equals the increment to the recipient's own post-period rate. Table~\ref{tab:v16policy} reports this counterfactual for both calibrations. These changes differ from the full recipient pre--post changes, which also incorporate the shared pandemic shock.
+
+\begin{table}[htbp]
+\centering
+\caption{Recipient transition rates under alternative benefit schedules}
+\label{tab:v16policy}
+\begin{tabular}{llrrr}
+\toprule
+Specification & Weekly outcome & Baseline (\%) & Raised (\%) & Change (pp) \\
+\midrule
+Zero wedge & Job finding & 6.77 & 5.12 & $-1.65$ \\
+ & Separation & 5.52 & 9.27 & $3.75$ \\
+Free wedge & Job finding & 6.46 & 4.89 & $-1.58$ \\
+ & Separation & 5.52 & 9.25 & $3.73$ \\
+\bottomrule
+\end{tabular}
+\caption*{\footnotesize Notes: Rates are averaged over the model's pandemic episode. Within each specification, the shared shocks and the differential wedge are held fixed when the benefit schedule changes. Changes are calculated before rounding.}
+\end{table}
+
+Even a shared change in market conditions can affect the matched gap because recipients and non-recipients have different outside options and transition probabilities are nonlinear. For example, under the free-wedge calibration with the Supplement and the NZ wedge both switched off, the shared shocks lower job finding by 1.66 points for recipients and 1.99 points for the New Zealand group, contributing $+0.33$ points to the recipient DiD in that scenario. The shared environment worsens job finding for both groups. Its effect on the gap depends on which other changes are in place.
+
+\subsection{What the calibration adds}
+
+The model shows how the increase in non-employment income could contribute to both observed transition gaps. In the combined specification the job-finding interpretation is similar when we set the NZ wedge to zero. The data are less informative about the relative roles of search effort and offer acceptance. In separate calibrations of the original specification, the model with fixed search and variable acceptance achieves a lower diagonal-weighted loss than the combined model, while the search-only model generates a smaller job-finding DiD. Those comparisons reflect the restrictions on each mechanism and the choice of moments. Direct observations of offers, acceptances or search behaviour would help distinguish the channels.
+
+The separation attribution is especially sensitive to the specification. The earlier calibration inferred a large differential work-cost shock from the recipient separation movement. Here the non-recipient comparison disciplines the differential wedge and the recipient separation movement informs the surplus-sensitive separation response. The change in attribution across these models illustrates how the restrictions determine the mechanism assigned to the same empirical gap. The calendar-based JobKeeper sensitivity and the study's cohort selection remain relevant to interpreting that gap. We view the model as a way to organise the empirical evidence on the selected workers. The calibration does not identify a distinct health shock, recover economy-wide employment effects, or establish the welfare consequences of the Supplement.
+

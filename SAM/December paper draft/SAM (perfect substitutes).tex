@@ -1,0 +1,99 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{setspace}
+\setstretch{1.2}
+\begin{document}
+
+\title{A Dynamic Two-Type DMP Search-and-Matching Model}
+\author{}
+\date{}
+\maketitle
+
+\section{Model Setup}
+
+We consider a discrete-time Diamond--Mortensen--Pissarides (DMP) search-and-matching model with an infinite horizon (weekly periods). There is a unit measure of workers, consisting of two types:
+\begin{itemize}\setlength\itemsep{0em}
+    \item \textbf{UI-eligible workers (type $e$):} Unemployed workers of this type are eligible for unemployment benefits.
+    \item \textbf{UI-ineligible workers (type $i$):} Unemployed workers of this type receive no unemployment benefits.
+\end{itemize}
+
+A fixed fraction $\pi$ of the labor force is type $e$ (and $1-\pi$ is type $i$). Both types participate in a unified labor market: firms treat all workers the same in hiring and pay a common wage. Time is indexed by $t=0,1,2,\dots$ (in weeks).
+
+\paragraph{Preferences and technology.} All agents are risk-neutral and discount future payoffs at factor $\beta\in(0,1)$ per week. In each period, an employed worker produces output $p(t)$ for the firm. We interpret $p(t)$ as aggregate labor productivity, which may vary over time due to shocks. All matches yield the same productivity $p(t)$ regardless of worker type. We assume firms pay a fixed \emph{common wage} $w(t)$ per period to any employed worker (the wage does not depend on worker type). Unemployed type-$e$ workers receive a benefit payment $b_e(t)$, while unemployed type-$i$ workers receive $b_i(t)=0$. The benefit $b_e(t)$ is assumed to be a fixed replacement rate $r_t$ of the current wage, i.e. $b_e(t)=r_t \cdot w(t)$. In the pre-shock baseline, $r_t=0.28$ (28\% replacement rate). In some scenarios $r_t$ may increase (e.g. to 56\%).
+
+\paragraph{Labor market frictions.} Jobs can end exogenously: in each period, any filled job separates with probability $s$ (job separation rate), which is identical for both worker types. Upon separation, a worker becomes unemployed and retains her type (eligibility status does not change). Firms can post vacancies at flow cost $c$ per period. Employment and unemployment for each type evolve over time. Let $u_e(t)$ and $u_i(t)$ denote the unemployment rate of type $e$ and $i$ workers at time $t$. The employment rates are $1-u_e(t)$ and $1-u_i(t)$ respectively. The unemployment dynamics are given by the law of motion:
+\begin{equation}\label{eq:unemp}
+\begin{aligned}
+u_e(t+1) &= (1 - f_e(t))\,u_e(t)\;+\;s\,[1 - u_e(t)]~,\\
+u_i(t+1) &= (1 - f_i(t))\,u_i(t)\;+\;s\,[1 - u_i(t)]~,
+\end{aligned}
+\end{equation}
+where $f_e(t)$ and $f_i(t)$ are the job-finding probabilities for unemployed workers of type $e$ and $i$ in period $t$. The first term in each equation represents unemployed workers who remain unemployed (did not find a job), and the second term represents newly separated workers who become unemployed.
+
+\paragraph{Matching function.} Job matches are formed through a constant-returns matching technology. Let $U_e(t)=\pi u_e(t)$ and $U_i(t)=(1-\pi)u_i(t)$ be the measure of unemployed of each type, and let $V(t)$ be the measure of vacancies posted. Effective search effort may differ by type: we denote by $\xi$ the relative search effectiveness of type-$e$ unemployed compared to type $i$. If $\xi<1$, type-$e$ workers search less intensively or are pickier (for instance, due to the unemployment benefit), while $\xi=1$ means both types search equally. We assume $\xi$ is decreasing in the benefit replacement rate. In the baseline, with $r_t=0.28$, search effectiveness is near $\xi=1$ (only a mild disincentive), whereas a higher $r_t$ will lower $\xi$.
+
+Total effective unemployment searching for jobs is $U_{\text{eff}}(t) = U_i(t) + \xi\,U_e(t)$. The aggregate matching function is 
+\[ M(t) = \mu(t)\,[\,U_{\text{eff}}(t)\,]^\eta\,[\,V(t)\,]^{\,1-\eta}~, \] 
+where $\mu(t)$ is aggregate matching efficiency and $\eta\in(0,1)$ is the elasticity of matches with respect to job seekers. Both $\mu(t)$ and $p(t)$ may be subject to shocks (described later). The job-finding probabilities for each type are:
+\begin{equation}\label{eq:jobfind}
+f_i(t) = \frac{M(t)}{U_i(t) + U_e(t)}\cdot \frac{U_i(t)}{U_{\text{eff}}(t)} = \mu(t)\,\Big(\frac{V(t)}{U_{\text{eff}}(t)}\Big)^{\,1-\eta}~,
+\qquad 
+f_e(t) = \xi\,\mu(t)\,\Big(\frac{V(t)}{U_{\text{eff}}(t)}\Big)^{\,1-\eta}~,
+\end{equation}
+i.e. unemployed eligibles find jobs at rate $\xi$ times that of ineligibles (all else equal). Likewise, the vacancy filling probability is 
+\begin{equation}\label{eq:jobfill}
+q(t) = \frac{M(t)}{V(t)} = \mu(t)\,\Big(\frac{U_{\text{eff}}(t)}{V(t)}\Big)^{\eta}~.
+\end{equation}
+We define labor market tightness in effective terms as $\tilde\theta(t) = \frac{V(t)}{U_{\text{eff}}(t)}$. Then $f_i(t) = \mu(t)\,[\tilde\theta(t)]^{\,1-\eta}$ and $q(t) = \mu(t)\,[\tilde\theta(t)]^{-\eta}$. Intuitively, firms cannot distinguish worker types when posting vacancies, so tightness depends on the total effective job seeker pool. A lower search intensity $\xi$ (due to high benefits) effectively reduces matching efficiency, requiring higher $V$ (higher $\tilde\theta$) to maintain match probabilities.
+
+\section{Value Functions}
+
+All agents take the aggregate conditions as given. Let $W_j(t)$ denote the expected present value for a type-$j\in\{e,i\}$ worker who is employed at time $t$, and $U_j(t)$ be the value for an unemployed type-$j$ worker at time $t$. These value functions satisfy the Bellman equations:
+\begin{align}
+W_j(t) &= w(t) + \beta\,\mathbb{E}\Big[\, (1 - s)\,W_j(t+1) \;+\; s\,U_j(t+1)\,\Big]~, 
+\label{eq:W}\\[6pt]
+U_j(t) &= b_j(t) + \beta\,\mathbb{E}\Big[\, f_j(t)\,W_j(t+1) \;+\;[1 - f_j(t)]\,U_j(t+1)\,\Big]~,
+\label{eq:U}
+\end{align}
+for $j=e,i$. In words, an employed worker earns wage $w(t)$ this period. Next period, with probability $(1-s)$ the job survives (worker remains employed) and with probability $s$ the job separates and the worker becomes unemployed. An unemployed worker of type $j$ receives benefit $b_j(t)$ (with $b_i(t)=0$, $b_e(t)=r_t\,w(t)$). Next period, she finds a job with probability $f_j(t)$ and remains unemployed with probability $1-f_j(t)$. The expectations in \eqref{eq:W}--\eqref{eq:U} are taken over future aggregate conditions (productivity, matching efficiency, etc.), which may follow some stochastic or deterministic paths as described in the shock scenarios.
+
+Firms are risk-neutral and free to enter the market by posting vacancies. Let $J(t)$ be the present value of a filled job (match) at time $t$, and $V(t)$ the value of a vacant job. Because workers are identical from the firm’s perspective (productivity and wage are the same for any type), $J(t)$ does not depend on worker type. The Bellman equation for a filled job is:
+\begin{equation}\label{eq:J}
+J(t) = p(t) - w(t) + \beta\,\mathbb{E}\Big[\, (1 - s)\,J(t+1)\,\Big]~,
+\end{equation}
+since the firm earns the production $p(t)$ minus wage $w(t)$ this period, and with probability $(1-s)$ the match continues next period (yielding $J(t+1)$), while with probability $s$ the job ends (the continuation value for a terminated job is zero). Vacant jobs yield no output and incur a posting cost $c$, and can meet a worker with probability $q(t)$. Free entry drives the value of an open vacancy to zero in equilibrium:
+\begin{equation}\label{eq:V}
+V(t) = -\,c + \beta\,\mathbb{E}\Big[\, q(t)\,J(t+1) + (1-q(t))\,V(t+1)\,\Big] = 0~.
+\end{equation}
+In each period, firms post vacancies until the condition $V(t)=0$ is satisfied. This free-entry condition can be written as:
+\[ c = \beta\,q(t)\,\mathbb{E}[\,J(t+1)\,]~. \] 
+If shocks are unanticipated and there is no uncertainty going forward (deterministic transitions), the expectation can be dropped. In a steady state (time-invariant) environment, \eqref{eq:V} simplifies to $c = q\,J$, meaning the expected cost of filling a vacancy equals the expected match value.
+
+\section{Equilibrium Conditions}
+
+A recursive equilibrium of this economy is a sequence of values $\{W_j(t), U_j(t), J(t), \tilde\theta(t)\}$ and allocations $\{u_j(t), f_j(t), q(t), V(t)\}$ for $j\in\{e,i\}$ that satisfy, for each $t$: (i) the Bellman equations for workers \eqref{eq:W}--\eqref{eq:U} and firms \eqref{eq:J}--\eqref{eq:V}; (ii) the matching technology relationships \eqref{eq:jobfind}--\eqref{eq:jobfill}; and (iii) the laws of motion for unemployment \eqref{eq:unemp}, given exogenous paths for productivity $p(t)$, matching efficiency $\mu(t)$, and benefit policy $r_t$. 
+
+Because wages $w(t)$ are assumed exogenous (or determined by institutional factors) and identical for both types, workers do not negotiate individual wages. We assume $w(t)$ moves proportionally with productivity (for example, a constant share of output): a common simplification is $w(t)=\kappa\,p(t)$ for some $0<\kappa<1$. This keeps the firm’s profit margin $p(t)-w(t)$ proportional to $p(t)$. 
+
+In equilibrium, unemployed workers optimally accept any job offer (since $W_j(t)$ exceeds $U_j(t)$ as long as $w(t)>b_j(t)$). The free-entry condition \eqref{eq:V} pins down vacancy creation and hence labor market tightness $\tilde\theta(t)$ each period. Combining \eqref{eq:J} and \eqref{eq:V}, we obtain an equilibrium condition linking tightness to the surplus of a job match:
+\begin{equation}\label{eq:theta}
+c = q(t)\,\beta\,J(t+1) = \beta\,\mu(t)\,[\tilde\theta(t)]^{-\eta}\,\big(p(t+1)-w(t+1) + \beta(1-s)J(t+2)\big)~,
+\end{equation}
+which holds each period. Intuitively, firms post vacancies up to the point where the expected discounted payoff from a fill (RHS) equals the cost $c$. This condition together with \eqref{eq:J} determines $\tilde\theta(t)$ recursively. Given $\tilde\theta(t)$, the job-finding rates $f_i(t)$ and $f_e(t)$ follow from \eqref{eq:jobfind}. Finally, unemployment for each type evolves according to \eqref{eq:unemp} from initial conditions $u_j(0)$ (which we take as the pre-shock steady-state unemployment rates for each type).
+
+\section{Shock Scenarios}
+
+We will examine three scenarios as experiments within this model. In each case, the economy starts in a steady state at $t=0^{-}$ (just before $t=0$) with constant $p= p_0$, $\mu=\mu_0$, and $r=0.28$, yielding a baseline unemployment $u_e(0^{-})$ and $u_i(0^{-})$. At $t=0$, an unanticipated shock occurs, and we then simulate the dynamic path $\{u_j(t), f_j(t)\}$ for $t=1,2,\dots,T$ (up to $T=156$ weeks) under the new conditions. The scenarios are:
+
+\begin{enumerate}\setlength\itemsep{0em}
+    \item \textbf{Pandemic shock only:} A sudden contraction in economic activity at $t=0$ causes a drop in productivity and matching efficiency. We model this as an immediate drop in $p(t)$ and $\mu(t)$ at $t=0$. In the subsequent weeks, these fundamentals gradually recover toward their baseline values. The unemployment benefit policy remains unchanged ($r_t=0.28$ for all $t$). This scenario captures a pandemic-induced recession without any change in UI policy.
+    \item \textbf{UI policy shock only:} At $t=0$, the unemployment insurance replacement rate is increased from 28\% to 56\% (and remains at 56\% thereafter). This doubles the benefit $b_e(t)$ for eligible unemployed. Productivity $p(t)$ and matching efficiency $\mu(t)$ are assumed to stay at baseline levels (no pandemic shock). This scenario isolates the labor supply effects of more generous UI in a stable economy.
+    \item \textbf{Combined shock:} At $t=0$, both the pandemic shock and the UI policy shock occur: $p(t)$ and $\mu(t)$ drop as in scenario 1, \emph{and} $r_t$ is raised (to a level to be calibrated). In this combined scenario, we choose the new replacement rate $r^*$ such that the model generates approximately a 19\% gap in job-finding rates between eligible and ineligible workers. In other words, we calibrate $r^*$ so that $f_e(t)/f_i(t)\approx 0.81$ (a 19\% lower hazard for UI recipients) at the peak of the crisis. We will solve for the $r^*$ that produces this outcome.
+\end{enumerate}
+
+In each scenario, we assume that agents did not anticipate the shock before $t=0$, and thereafter they correctly anticipate the future path of $p(t)$, $\mu(t)$, and $r_t$ (if changed). The equilibrium conditions outlined above determine the evolution of labor market tightness, job-finding probabilities, and unemployment for each group over time. 
+
+%\vspace{1em}
+%\noindent (The formal solution and simulation of these scenarios are provided in an accompanying Julia script.)
+\end{document}

@@ -1,0 +1,42 @@
+\mode<presentation>
+
+% Title page
+\defbeamertemplate*{title page}{texsx}[1][]
+{\setbeamertemplate{footline}{}
+   \vskip1cm%
+    \begin{beamercolorbox}[wd=\paperwidth,ht=1.2cm, #1]{title page header}
+\begin{tikzpicture}[remember picture,overlay,inner xsep=0pt,]
+%
+\node[draw=greenE61,fill=greenE61,rectangle,minimum width=160mm,minimum height=\paperheight,anchor=north west](UB)
+at(current page.north west){};
+%
+%%logo
+\node[anchor= south east](L) at
+([xshift=0mm,yshift=0mm]current page text area.south east)
+{\includegraphics[scale=0.5]{figures/e61_white.pdf}};
+%
+\ifx\insertsubtitle\@empty%
+\node[anchor= west,
+text width=111mm](T)at([yshift=20mm]current page text area.west)
+{\raggedright\usebeamercolor[fg]{title}\usebeamerfont{title}\inserttitle\par};%
+\else
+\node[anchor= west,
+text width=111mm](T)at([yshift=20mm]current page text area.west)
+{\raggedright\usebeamercolor[fg]{title}\usebeamerfont{title}\inserttitle\par};%
+\node[anchor= north west,
+text width=111mm,align=left] at ([yshift=-1mm]T.south west){\raggedright\usebeamercolor[fg]{title}\usebeamerfont{subtitle}\insertsubtitle\par};%
+\fi
+%
+%author
+\node[anchor= west,
+text width=90mm](AU)at([yshift=15mm]current page text area.south west)
+{\raggedright\usebeamercolor[fg]{author}\usebeamerfont{author}\insertauthor\par};%
+%date
+\node[anchor=north west,
+text width=90mm](DA)at ([yshift=-1mm]AU.south west)
+{\raggedright\usebeamercolor[fg]{date}\usebeamerfont{date}\insertdate\par};%
+\end{tikzpicture}
+\end{beamercolorbox}
+}
+
+\mode<all>

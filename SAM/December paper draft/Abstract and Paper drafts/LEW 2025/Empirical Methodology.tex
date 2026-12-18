@@ -1,0 +1,55 @@
+\section{Empirical Methodology} \label{sec:empmeth}
+
+We compare Australian JobSeeker recipients with matched New Zealand citizens on Special Category Visas who lived in Australia and were ineligible for JobSeeker. The Coronavirus Supplement, announced on 22 March 2020, increased the JobSeeker payment by AU\$550 per fortnight during its initial phase.
+
+The comparison exploits variation in access to the Supplement within Australia during a common national policy episode. Workers may nevertheless have experienced the pandemic differently through their employment arrangements, household circumstances or local labour markets.
+
+We match on observable characteristics including location, age, industry, occupation, partnership status and income. The main specification compares changes in job finding and separation. We also examine changes around the announcement date using a difference-in-discontinuities specification.
+
+\subsection{Matching Procedure}
+
+Despite our natural experiment setting, New Zealanders and Australians may differ on observable characteristics that could influence labour market outcomes. To address this potential confounding, we implement a nearest-neighbour propensity score matching procedure to create comparable treatment and control groups.
+We match individuals based on characteristics relevant to both JSP eligibility and labour market outcomes, including:
+
+\begin{itemize}
+\item Geographic location (Statistical Area Level 4 and State)
+\item Age (in 10-year bins)
+\item Industry (1-digit ANZSIC code)
+\item Occupation (1- and 2-digit ANZSCO codes)
+\item Partnership status
+\item Income ventile
+\item Partner's income ventile (where applicable)
+\end{itemize}
+
+The matching model employs a probit specification to estimate the propensity of being a New Zealand citizen based on these observable characteristics. Specifically, we estimate:
+\begin{equation}
+\begin{aligned}
+P(NZ_i = 1|X_i) = \Phi(&\beta_0 + \beta_1\text{Location}_i + \beta_2\text{Age}_i + \beta_3\text{Industry}_i + \beta_4\text{Occupation}_i  \\ + & \beta_5\text{Partnership}_i + \beta_6\text{Income}_i + \beta_7\text{PartnerIncome}_i)
+\end{aligned}
+\end{equation}
+
+where $\Phi$ is the cumulative distribution function of the standard normal distribution, and $NZ_i$ is an indicator for New Zealand citizenship. We then match each New Zealander with the most similar Australian based on propensity scores using a 1:1 nearest-neighbour approach without replacement. This procedure yields our matched sample used in the DiD analysis in Section \ref{ssec:did}. 
+
+We evaluate the quality of matches through balance tests across all covariates, as illustrated in Figures in Appendix Section \ref{app:balance}, which demonstrate that our matched samples are generally well-balanced on key characteristics including age, industry, occupation, and geographic distribution. However, due to the large disparity in sample sizes between New Zealanders (80,005) and Australians (3,252,076) in our initial dataset and our use of one-to-one matching, our final analytical sample is more representative of the New Zealand population in Australia than the broader Australian population. This results in certain regions being over-represented in our matched sample compared to the overall Australian population -- for instance, Queensland and Western Australia have higher representation while New South Wales, South Australia, Tasmania, and the ACT have lower representation (as shown in Figure A.10). While this approach prioritises internal validity for our causal estimates over representativeness, it ensures our comparison groups are similar on observable characteristics that might influence labour market outcomes.
+ 
+\subsection{Difference-in-Differences} \label{ssec:did}
+Our primary empirical approach employs a difference-in-differences (DiD) framework to estimate the causal effect of the Coronavirus Supplement on labour market outcomes. Let $Y_{gt}$ represent the outcome of interest (job-finding rate or separation rate) for group $g \in {AUS, NZ}$ at time $t \in {Pre, Post}$. The DiD specification is given by:
+\begin{equation} \label{did_eq}
+Y_{gt} = \alpha + \beta_1 D_g + \beta_2 T_t + \beta_3 (D_g \times T_t) + \varepsilon_{gt}
+\end{equation}
+where:
+\begin{itemize}
+\item $D_g$ is an indicator equal to 1 for Australians and 0 for New Zealanders
+\item $T_t$ is an indicator equal to 1 for the post-announcement period and 0 for the pre-announcement period
+\item $\beta_3$ captures the DiD estimate of interest -- the differential change in outcomes for Australians relative to New Zealanders following the policy announcement
+\item $\varepsilon_{gt}$ is the error term
+\end{itemize}
+The coefficient $\beta_3$ identifies the causal effect of the Coronavirus Supplement under the parallel trends assumption, which posits that in the absence of the policy intervention, the change in outcomes over time would have been the same for Australians and New Zealanders.
+
+We define the treatment date as 22 March 2020, when the Coronavirus Supplement was announced, rather than its implementation date (27 April 2020). This choice reflects the forward-looking nature of job search decisions, whereby individuals adjust their behaviour based on expected future benefit levels as soon as policy changes are announced.
+
+The parallel-trends assumption requires that the matched groups would have experienced similar changes in the absence of the Supplement. Figures~\ref{fig:JFR} and~\ref{fig:SR} show the pre-announcement paths. These paths inform the plausibility of the assumption, which also concerns how the groups would have responded to the pandemic without the policy.
+
+In order to assume that any differential change in outcomes between the two groups following the policy announcement can be attributed to the policy itself, we also need to assume that no other concurrent shocks differentially affected the two groups.
+
+Matching helps account for observable differences. The announcement coincided with the onset of restrictions and heightened health concerns. An untreated comparison among non-recipients helps assess differential movements, and Section~\ref{sec:structure} illustrates how such movements can affect the interpretation.

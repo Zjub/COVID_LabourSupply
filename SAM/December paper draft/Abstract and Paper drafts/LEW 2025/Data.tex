@@ -1,0 +1,66 @@
+\section{Data} \label{sec:data}
+\subsection{Data Sources}
+Our analysis draws on administrative microdata from several Australian government sources, integrated through the Australian Bureau of Statistics (ABS) Multi-Agency Data Integration Project (MADIP) and Business Longitudinal Analysis Data Environment (BLADE).\footnote{In 2023 the Australian Statistician announced that the Multi-Agency Data Integration Project (MADIP) would be renamed the \textit{Person Level Integrated Data Asset} (PLIDA). Earlier documents and projects therefore still refer to the resource as ``MADIP.”}
+The core of our dataset comes from Single Touch Payroll (STP) records, which provide weekly employment and wage information for individuals employed by STP-participating enterprises throughout 2020. We link these records with:
+\begin{itemize}
+\item Home Affairs Visa data to identify New Zealand citizens on Special Category visas (subclass 444)
+\item Department of Social Services' Data Over Multiple Individual Occurrences (DOMINO) to identify JobSeeker Payment recipients
+\item Australian Taxation Office (ATO) Personal Income Tax records for demographic information, family status, and occupational data
+\item Business tax return information (BLADE) to identify industry classifications
+\end{itemize}
+\subsection{Sample Construction}
+From this integrated dataset, we identify two primary groups:
+\begin{enumerate}
+\item \textbf{Treatment group}: Australian citizens who received the JobSeeker Payment at any point during 2020
+\item \textbf{Control group}: New Zealand citizens on Special Category visas (subclass 444) who had been in Australia for less than 10 years (to ensure ineligibility for JSP) and remained in Australia throughout 2020
+\end{enumerate}
+
+To focus our analysis on individuals with comparable labour market attachment, we restrict our sample to those who experienced at least four consecutive weeks out of work during 2020. We further exclude individuals who transitioned to businesses that only appeared in the STP data after June 2020 to avoid compositional changes in our sample due to the progressive adoption of STP reporting.
+
+The qualifying spell and JobSeeker receipt may occur after the announcement. As a result, inclusion and group assignment can depend on labour-market outcomes during the pandemic. In particular, a separation after the announcement can generate the spell that qualifies a worker for the sample. The estimates describe transitions within the resulting matched sample and may reflect changes in who enters it. The separation outcome records exits from observed payroll employment and does not identify whether a worker or an employer initiated the exit.
+
+Our initial dataset includes 3,252,076 Australians and 80,005 New Zealanders who experienced time out of work during 2020. After implementing our matching procedure (described in Section \ref{sec:empmeth}), our final analytical sample consists of 22,873 Australian JSP recipients matched with 22,859 comparable New Zealand citizens (See Table \ref{tab:sample}).
+
+\begin{table}[h!]
+\centering
+\caption{Sample Composition: Australians and New Zealanders}
+\label{tab:sample}
+\begin{tabularx}{\textwidth}{|l|X|X|X|X|}
+\hline
+\textbf{} & \centering Matched (JSP) & \centering Matched (non-JSP) & \centering Matched (total) & \centering Initial individuals \tabularnewline
+\hline
+Australians & \centering 22,873 & \centering 57,132 & \centering 80,005 & \centering 3,252,076 \tabularnewline
+New Zealanders & \centering 22,859 & \centering 57,146 & \centering 80,005 & \centering 80,005 \tabularnewline
+\hline
+\end{tabularx}
+\caption*{\footnotesize Source: Authors' calculations using ABS PLIDA and BLADE data. The initial sample includes Australians and New Zealanders who experienced time out of work during 2020.}
+\end{table}
+
+\subsection{Outcome Measures}
+We focus on two primary labour market outcomes to assess the impact of the Coronavirus Supplement:
+\subsubsection{Job-Finding Rate}
+The job-finding rate (JFR) captures the probability that an individual who is out of work in a given week finds employment in the following week. Formally, for week $t$:
+\begin{equation} \label{eq:jfr}
+JFR_t = \frac{E_t^{\text{new}}}{U_{t-1}},
+\end{equation}
+
+\noindent where:
+\begin{itemize}
+  \item $E_t^{\text{new}}$ is the number of individuals who are employed in week $t$ but were not employed in week $t{-}1$;
+  \item $U_{t-1}$ is the number of individuals not employed in week $t{-}1$.
+\end{itemize}
+
+For our analysis, we classify individuals as out of work if they have no employment income recorded in the STP data for at least four consecutive weeks. This approach allows us to focus on more substantive labour market transitions rather than short-term fluctuations in employment status.
+\subsubsection{Separation Rate}
+The separation rate (SR) measures the probability that an employed individual exits employment in a given week. For our sample of individuals who experience at least one spell out of work during 2020, the separation rate for week $t$ is defined as:
+\begin{equation} \label{eq:jsr}
+\text{SR}_t = \frac{U_t^{\text{new}}}{E_{t-1}},
+\end{equation}
+
+\noindent where:
+\begin{itemize}
+  \item $U_t^{\text{new}}$ is the number of individuals who are unemployed in week $t$ but were employed in week $t{-}1$;
+  \item $E_{t-1}$ is the number of individuals employed in week $t{-}1$.
+\end{itemize}
+
+It is important to note that our separation rate differs from standard aggregate measures as we restrict our analysis to individuals who experience unemployment at some point during 2020, excluding those continuously employed throughout the year. While this approach yields higher absolute separation rates than population-wide measures, it provides a more relevant comparison for our research question by focusing on individuals with potentially fragile labour market attachment.

@@ -1,0 +1,101 @@
+\documentclass[12pt]{article}
+\usepackage{amsmath}
+\usepackage{amssymb}
+
+\begin{document}
+
+\section*{Solution to the Problem and Proposition 1}
+
+Let $V(b, \tau)$ denote the solution to this problem for a given unemployment benefit $b$ and UI tax $\tau$. The benevolent social planner’s problem is to choose the benefit rate and UI tax pair $\{b, \tau\}$ that maximizes the agent’s indirect utility subject to the balanced-budget constraint for the UI system (taxes collected equal benefits paid in expectation):
+
+\begin{align*}
+\max_{b, \tau} &\ V(b, \tau) \\
+\text{s.t.} \ & (1 - p)\tau = pbD
+\end{align*}
+
+The following proposition gives two approximate solutions to this problem. Note that this and subsequent results about the optimal benefit rate characterize $b^*$ when it is positive. When this condition has a positive solution, that solution is a global maximum. When there is no solution to the equation that defines $b^*$ at an interior optimum, it follows that $b^* = 0$ under the regularity conditions used to ensure strict concavity of $V(b)$.
+
+\subsection*{Proposition 1}
+
+If the third and higher-order terms of $u(c)$ are small ($u'''(c) \approx 0$), the optimal benefit rate $b^*$ is implicitly defined by:
+
+\begin{equation}
+\frac{\gamma \Delta c}{C}(b^*) \approx \epsilon_{D,b}
+\end{equation}
+
+If the fourth and higher-order terms of $u(c)$ are small ($u(c) \approx 0$), $b^*$ is defined by:
+
+\begin{equation}
+\frac{\gamma \Delta c}{C}(b^*) \left[1 + \frac{1}{2}\rho \frac{\Delta c}{C}(b^*)\right] \approx \epsilon_{D,b}
+\end{equation}
+
+where:
+\begin{itemize}
+    \item $\frac{\Delta c}{C} = \frac{c_e - c_u}{c_e}$ = consumption drop due to unemployment,
+    \item $\gamma = -\frac{u''(c_e)}{u'(c_e)}$ = coefficient of relative risk aversion,
+    \item $\rho = -\frac{u'''(c_e)}{u''(c_e)}$ = coefficient of relative prudence,
+    \item $\epsilon_{D,b} = \frac{\partial \log D}{\partial \log b}$ = elasticity of duration with respect to benefits.
+\end{itemize}
+
+\subsection*{Envelope Theorem and Optimality Condition}
+
+Where $\frac{dV}{db}$ denotes the total derivative of $V$ with respect to $b$, recognizing that $\tau$ is a function of $b$ determined by the government's budget constraint. To calculate $\frac{dV}{db}$, note first that $V(b)$ can be written as:
+
+\begin{align*}
+V(b) &= \max_{c_e, c_u, D, \lambda_e, \lambda_u} (1 - p)u(c_e) + p\{u(c_u) + \psi(D)\} + \lambda_e[A_0 + (w - \tau) - c_e] \\
+& \quad + \lambda_u[A_0 + bD + w(1 - D) - c_u]
+\end{align*}
+
+where $\lambda_e$ and $\lambda_u$ are the Lagrange multipliers that give the marginal value of relaxing the budget constraint while employed and unemployed. Since this function has already been optimized over $\{c_e, c_u, D, \lambda_e, \lambda_u\}$, changes in these variables do not have first-order effects on $V$ (an application of the Envelope Theorem). Hence,
+
+\begin{align}
+\frac{dV}{db}(b^*) &= -\lambda_e \frac{d\tau}{dD} + \lambda_u D = 0 \\
+\Rightarrow \lambda_e \frac{d\tau}{db} &= \lambda_u D
+\end{align}
+
+Agent optimization implies that the multipliers are equal to the marginal utility of consumption in each state:
+
+\begin{align}
+\lambda_e &= (1 - p)u'(c_e) \\
+\lambda_u &= pu'(c_u)
+\end{align}
+
+The government's UI budget constraint implies:
+
+\begin{align}
+\frac{d\tau}{db} &= \frac{p}{1 - p} \left[D + b \frac{dD}{db}\right]
+\end{align}
+
+and plugging these expressions into (3) and simplifying yields:
+
+\begin{align}
+u'(c_e) \left[1 + \frac{b}{D} \frac{dD}{db}\right] &= u'(c_u)
+\end{align}
+
+Rearranging (7) gives:
+
+\begin{align}
+\frac{u'(c_e) - u'(c_u)}{u'(c_e)} &= \frac{b}{D} \frac{dD}{db}
+\end{align}
+
+This equation provides an exact definition for the optimal benefit rate, and can be solved for $b^*$ by choosing a function form for $u$. An approximate solution can be obtained by simplifying the left-hand side of this expression using a Taylor expansion to write:
+
+\begin{align}
+\frac{u'(c_e) - u'(c_u)}{u'(c_e)} &\approx \gamma \frac{\Delta c}{C} + \frac{1}{2}\rho u'''(c_e)(c_e - c_u)^2
+\end{align}
+
+Using the definitions of $\gamma$ and $\rho$, we obtain:
+
+\begin{align}
+\frac{u'(c_e) - u'(c_u)}{u'(c_e)} &= \frac{\Delta c}{C} + \frac{1}{2}\rho \left(\frac{\Delta c}{C}\right)^2
+\end{align}
+
+Plugging this expression into the left-hand side of (8) and factoring yields the formula given in (2). Note that $u''' = 0$ and $\rho = 0$, in which case (2) reduces to (1).
+
+To prove that $b^*$ is a global maximum, one can show that $\frac{d^2V}{db^2} < 0$. This condition is established under certain regularity conditions for the general case below.
+
+The first approximate solution for $b^*$ given in Proposition 1 is the same as Baily's (1978) formula. He ignores third-order terms of $u$ in his derivation, effectively assuming that precautionary savings motives are small, in which case utility is well approximated by a quadratic function. Unfortunately, the approximation error induced by ignoring the third-order terms in this case is sometimes large. In particular, using power (CRRA) utility with $\gamma$ ranging from 1 to 5, the $\psi'(b)$ function as given by Gruber's (1997) estimates, and $\epsilon_{D,b} = 0.5$, Baily's approximate solution sometimes underestimates the exact $b^*$ by more than 30\%. To obtain a more precise solution, the effects of third-order terms in $u$ must be taken into account. This yields the formula in (2), which has an additional coefficient of relative prudence term. This formula, which assumes that the fourth and higher-order terms of $u$ are small, is a much more successful approximation: the difference between the exact and approximate $b^*$ is always less than 4\% for the calibration exercises described above. Hence, using an estimate of the reduced-form relationship between $\epsilon_{D,b}$ and $b$, one can obtain a reasonably good estimate of the optimal $b^*$ by solving (2) for $b^*$.
+
+It is helpful to remark on the mechanism underlying Proposition 1 since it carries over to the general case. At a mathematical level, the basic idea is to exploit the envelope condition, which permits us to write the marginal value of raising $b$ purely in terms of the multipliers $\lambda_e$ and $\lambda_u$. Agent optimization then allows us to express $\lambda_e$ and $\lambda_u$ in terms of the marginal utilities of consumption in each state, as in (5) and (6). Intuitively, the results arise because the agent has already equated all marginal utilities within each state at the optimum. Therefore, we can assume that extra benefits are spent solely on $c_u$ and that higher taxes are financed solely by reducing $c_e$.
+
+\end{document}

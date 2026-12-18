@@ -1,0 +1,268 @@
+\documentclass[10pt,aspectratio=169]{beamer}
+
+%Check HILDA to see transition between benefits. check pr. of getting jsp.
+\usepackage{lipsum}
+\usepackage{booktabs} 
+\usepackage{adjustbox}
+\usepackage{caption}
+\usepackage[table]{xcolor}
+\usepackage{xcolor}
+\usepackage{tcolorbox}
+%\usepackage{ragged2e}
+%\usepackage{tabularx}
+\makeatletter
+\def\input@path{{./themes/}}
+\makeatother
+
+% Make sure that E61 theme exists in ./themes/E61{.sty} or { .beamertheme } etc.
+\usetheme{E61}
+
+\title[COVID Supplement]{\LARGE Did the Coronavirus Supplement delay the return to work?}
+\subtitle{}
+\author{Erin Clarke, Matt Nolan and Ali Vergili}
+% \date{October 2, 2024}
+
+\begin{document}
+
+\begin{frame}[plain]
+\titlepage
+\end{frame}
+
+\begin{frame}[plain, c]
+\frametitle{Contents}
+\small
+\tableofcontents[hidesubsections]
+\end{frame}
+
+\section{Introduction}
+
+% Slide 1: Motivation - COVID-19 and JobSeeker Payments
+\begin{frame}{Motivation: COVID-19 and JobSeeker Payments}
+\textbf{Context:} COVID-19 Pandemic and Economic Disruption
+\begin{itemize}
+\item March 2020: Australian Government introduced the \textbf{Coronavirus Supplement} to JobSeeker Payment (JSP).
+\item Benefit rates nearly \textbf{doubled} \textbf{(+\$550/fortnight)} to support households during lockdowns.
+\item Eligibility expanded, \textbf{mutual obligations suspended}.
+\end{itemize}
+\vspace{0.4cm}
+\textbf{Key Question:} Did the increase in JSP reduce \textbf{incentives to work}?
+\vspace{0.4cm}
+\textbf{Evidence Needed:} Investigate how job search intensity and labor market responses were affected.
+\end{frame}
+
+% Slide 2: Initial Observations and Borland's Argument
+\begin{frame}{Initial Observations}
+\begin{columns}
+% Left Column for the Figure
+\column{0.45\textwidth}
+\begin{figure}
+\centering
+\includegraphics[width=\linewidth]{figures/agg_JFR.pdf}
+\caption{Job-Finding Rates Before and After COVID}
+\end{figure}
+
+% Right Column for Key Insights
+\column{0.6\textwidth}
+\begin{itemize}
+\item \textbf{Borland (2020)}: Claimed that the increase in JSP had little effect on behavior due to COVID lockdowns and low job availability.
+\item Suggests stable job-finding rates similar to pre-pandemic levels.
+\end{itemize}
+\textbf{Key Insight:} 
+\begin{itemize}
+\item Existing analysis may overlook the impact of \textbf{policy announcements}.
+\item We investigate timing effects related to \textbf{announcement dates}.
+\end{itemize}
+\end{columns}
+\end{frame}
+
+% Slide 3: Research Focus
+\begin{frame}{Research Focus: Testing the Impact of Announcements}
+\textbf{Our Approach:}
+\begin{itemize}
+\item Focus on the \textbf{announcement dates} of JSP changes.
+\item Examine how announcements influenced \textbf{job-finding rates (JFR)}.
+\item Investigate whether \textbf{search intensity} was affected by expectations of benefits.
+\end{itemize}
+\vspace{0.4cm}
+\textbf{Why Announcements Matter:}
+\begin{itemize}
+\item Announcements influence \textbf{search effort} based on expectations about benefits.
+\item They shift \textbf{perceived returns} to job search, altering behavior immediately.
+\end{itemize}
+\end{frame}
+
+% Slide 4: Announcement Timeline
+\begin{frame}{Timeline of Announcements}
+\textbf{Key Announcement Dates:}
+\begin{itemize}
+\item \textbf{22 March 2020:} Announcement of \$550/fortnight supplement.
+\item \textbf{27 April 2020:} Payments begin.
+\item \textbf{21 July 2020:} Announcement of extension at reduced rates.
+\item \textbf{25 September 2020:} Reduced payments take effect.
+\end{itemize}
+\vspace{0.4cm}
+\textbf{Why Focus on Announcements?}
+\begin{itemize}
+\item Expectations formed at announcement, impacting \textbf{job search decisions}.
+\item Investigating \textbf{timing effects} helps isolate behavioral changes.
+\end{itemize}
+\end{frame}
+
+% Slide 5: Theory and Hypotheses
+\begin{frame}{Theory: Search Effort and Job-Finding Rates}
+\textbf{Economic Theory:}
+\begin{itemize}
+\item Job search effort depends on \textbf{costs} (time, resources) and \textbf{expected benefits}.
+\item Higher benefits \textbf{reduce the urgency} to find a job by lowering the cost of staying unemployed.
+\end{itemize}
+\vspace{0.4cm}
+\textbf{Hypotheses:}
+\begin{itemize}
+\item Higher benefits \textbf{decrease search intensity}, leading to lower \textbf{job-finding rates (JFR)}.
+\item Announcements alter expectations, causing \textbf{immediate behavioral changes}.
+\end{itemize}
+\end{frame}
+
+% Slide 6: Key Questions Moving Forward
+\begin{frame}{Key Questions}
+\vspace{0.3cm}
+\begin{enumerate}
+    \item Does the increase in benefits reduce job search intensity and job-finding rates (JFR)?
+    \vspace{0.3cm}
+    \item Are changes in JFR driven by the announcements or lockdown effects?
+    \vspace{0.3cm}
+    \item Did the supplement encourage more voluntary job separations?
+    \vspace{0.3cm}
+    \item Did higher benefits allow individuals to take more time and find better job matches?
+\end{enumerate}
+
+\vspace{0.3cm}
+\textbf{ Next Steps}
+\begin{itemize}
+ \item Use \textbf{Difference-in-Differences (DiD)} and \textbf{Regression Discontinuity Design (RDD)} to isolate effects, comparing Australians (\textbf{treated}) to New Zealanders (\textbf{control}).
+\end{itemize}
+\end{frame}
+
+% Slide 1: Research Question
+\begin{frame}{Research Question}
+\textbf{Key Question:} Did the increase in JobSeeker benefits during COVID-19 reduce incentives to work?
+\vspace{0.4cm}
+\begin{itemize}
+\item Pandemic Effects:
+\begin{itemize}
+\item Economic slowdown reduced job opportunities.
+\item Health concerns prevented active job searching.
+\item Increase in JobSeeker benefits potentially reduced search effort.
+\end{itemize}
+\item Our Goal:
+\begin{itemize}
+\item Isolate the effect of higher benefits on labor supply.
+\end{itemize}
+\end{itemize}
+\vspace{0.4cm}
+\textbf{Approach:}\ Identify a control group - New Zealanders (NZers) in Australia:
+\begin{itemize}
+\item Experienced economic slowdown and health risks.
+\item Did not receive the increased benefits.
+\end{itemize}
+\end{frame}
+
+\section{Methodology}
+
+% Slide 2: Methodology Overview
+\begin{frame}{Methodology}
+\textbf{Steps:}
+\begin{enumerate}
+\item Select Comparison Group:
+\begin{itemize}
+\item Use New Zealanders in Australia as controls.
+\item NZers faced similar labor market and health shocks but were ineligible for benefits.
+\end{itemize}
+\item Matching:
+\begin{itemize}
+\item Matched Australians and NZers based on:
+\begin{itemize}
+\item Age, location, industry, occupation.
+\item Prior income, marital status, spousal income.
+\end{itemize}
+\end{itemize}
+\item Evaluation Framework:
+\begin{itemize}
+\item DiD: Pre- and post-policy effects.
+\item RDD: Focused on the announcement date.
+\end{itemize}
+\end{enumerate}
+\end{frame}
+
+% Slide 3: Matching Approach
+\begin{frame}{Matching: Ensuring Comparability}
+\textbf{Key Matching Criteria:}
+\only<1->{
+\begin{itemize}
+    \item \textbf{Region:} Same Statistical Area Level 4 (SA4).
+    \item \textbf{Demographics:} Age range, industry, occupation.
+    \item \textbf{Income:} Prior income levels, spousal income.
+\end{itemize}
+}
+
+\vspace{0.3cm}
+\textbf{Propensity Score Matching:}
+\begin{enumerate}
+\only<2->{
+    \item \textbf{Calculate Propensity Scores}
+    \begin{itemize}
+        \item Estimate the probability of being a New Zealander using a \textbf{probit model}.
+        \item Output: \textbf{Propensity score} for each individual.
+    \end{itemize}
+}
+\only<3->{
+    \item \textbf{Nearest-Neighbor Matching}
+    \begin{itemize}
+        \item Match each Australian with the \textbf{closest New Zealander} based on propensity scores.
+        \item Use \textbf{1:1 matching} to ensure pairs are highly similar.
+    \end{itemize}
+}
+\only<4->{
+    \item \textbf{Balance Tests} \textit{\textcolor{red}{[add hyperlink to the figures]}}
+    \begin{itemize}
+        \item Test whether groups are \textbf{statistically similar} across variables after matching.
+        \item Verify differences in outcomes are \textbf{due to treatment}, not pre-existing differences.
+    \end{itemize}
+}
+\end{enumerate}
+\end{frame}
+
+
+% Slide 4: Estimation Methods
+\begin{frame}{Estimation Methods}
+\textbf{DiD:}
+\begin{itemize}
+\item Compares trends for Australians (treated) and NZers (control).
+\item Captures differential effects of benefit changes.
+\end{itemize}
+\vspace{0.4cm}
+\textbf{RDD:}
+\begin{itemize}
+\item Exploits policy announcement date as discontinuity.
+\item Estimates causal impact on job-finding and separation rates.
+\end{itemize}
+\vspace{0.4cm}
+\textbf{Findings:}
+\begin{itemize}
+\item 19\% decline in job-finding rates.
+\item 64\% increase in separations.
+\end{itemize}
+\end{frame}
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}
