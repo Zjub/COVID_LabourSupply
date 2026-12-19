@@ -1,0 +1,185 @@
+\section{Robustness Checks} \label{sec:robustness}
+
+We examine the timing of the main results, placebo comparisons, sensitivity to the first month of JobKeeper, and migration-related changes in the composition of the comparison sample.
+
+\subsection{Regression Discontinuity Approaches}
+To complement our DiD analysis, we implement a regression discontinuity design (RDD) that focuses on the sharp change in policy at the announcement date. A standard RDD approach models the outcome as:
+\begin{equation}
+Y_{gt} = \alpha + \tau D_t + \beta_1 (X_t) + \beta_2 (X_t \times D_t) + \varepsilon_{gt}
+\end{equation}
+where $D_t$ is an indicator for the post-policy period, $X_t$ represents time relative to the policy announcement, and we allow for differential linear trends before and after the announcement by including the interaction term $(X_t \times D_t)$.
+The Supplement announcement coincided with other changes, including rising COVID-19 uncertainty and restrictions. We estimate a difference in discontinuities that allows for a common break at the announcement. Attribution to the Supplement requires that other events did not create a differential break between the matched groups.
+We therefore extend our analysis to a regression discontinuity difference-in-differences (RD-DiD) framework, which estimates the difference in discontinuities between Australians and New Zealanders at the policy announcement date:
+\begin{align}
+Y_{gt} = &\alpha + \beta_1 D_g + \beta_2 D_t + \beta_3 (X_t) + \beta_4 (X_t \times D_t) + \\
+&\beta_5 (D_g \times D_t) + \beta_6 (D_g \times X_t) + \beta_7 (D_g \times X_t \times D_t) + \varepsilon_{gt}
+\end{align}
+This specification offers several advantages over our baseline DiD approach. First, it allows for differential time trends between the two groups, accounting for potentially divergent trajectories. Second, it permits these trends to differ before and after the policy change, which is particularly important given the temporary nature of the Coronavirus Supplement. Since the present value of remaining on benefits would decline as the expected end date approached, we would anticipate the treatment effect to attenuate over time -- a dynamic that our RD-DiD specification can capture through the three-way interaction term $\beta_7$. In this model, $\beta_5$ captures the immediate discontinuous effect at the announcement date, providing an alternative estimate of the treatment effect that is robust to differential trends.
+Figure \ref{fig:rdd_jfr} presents the RD-DiD results for job-finding rates, showing the difference between Australians and New Zealanders around the policy announcement date. The negative jump at the threshold indicates a substantial reduction in job-finding rates for Australians relative to New Zealanders immediately following the announcement. This pattern is evident both in the full RDD sample (Panel A) and when excluding observations in the fortnight immediately following the announcement (Panel B) to account for potential anticipation effects or implementation lags. Similarly, Figure \ref{fig:rdd_separation} displays the RD-DiD results for separation rates, with a noticeable positive jump in the difference at the threshold, suggesting increased separations among Australians at the policy announcement.
+
+\begin{figure}[ht]
+\centering
+\begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    % \includegraphics[width=\textwidth]{figures/JFR1.png}
+    \includegraphics[width=\textwidth]{figures/JFR1_new.png}
+    \caption{Full RDD specification}
+    \label{fig:jfr_full}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    % \includegraphics[width=\textwidth]{figures/JFR12period_drop.png}
+    \includegraphics[width=\textwidth]{figures/JFR12period_drop_new.png}
+    \caption{Excluding fortnight post-announcement}
+    \label{fig:jfr_trimmed}
+\end{subfigure}
+\caption{RDD Estimates of Job-Finding Rates around the First Announcement}
+\label{fig:rdd_jfr}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    % \includegraphics[width=\textwidth]{figures/SR1.png}
+    \includegraphics[width=\textwidth]{figures/SR1_new.png}
+    \caption{Full RDD specification}
+    \label{fig:sr_full}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    % \includegraphics[width=\textwidth]{figures/SR1_2period_drop.png}
+    \includegraphics[width=\textwidth]{figures/SR1_2period_drop_new.png}
+    \caption{Excluding fortnight post-announcement}
+    \label{fig:sr_trimmed}
+\end{subfigure}
+\caption{RDD Estimates of Separation Rates around the First Announcement}
+\label{fig:rdd_separation}
+\end{figure}
+
+
+\subsection{Placebo Tests}
+
+We use two placebo comparisons to assess seasonal patterns and differential movements by nationality.
+
+\subsubsection{2022 Placebo}
+
+We repeat the comparison for the corresponding calendar period in 2022. Figure~\ref{fig:placebo_2022} shows similar job-finding movements, and the estimates in Table~\ref{tab:reg_placebo}, Panel A, are small relative to the reported standard errors.
+
+\begin{figure}[ht]
+\centering
+\begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    % \includegraphics[width=\textwidth]{figures/JFR_2022.pdf}
+    \includegraphics[width=\textwidth]{figures/JFR_2022_new.pdf}
+    \caption{Job-Finding Rate}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    % \includegraphics[width=\textwidth]{figures/SR_2022.pdf}
+    \includegraphics[width=\textwidth]{figures/SR_2022_new.pdf}
+    \caption{Separation Rate}
+\end{subfigure}
+\caption{Placebo Test Using 2022 Data}
+\label{fig:placebo_2022}
+\end{figure}
+
+
+\input{tables/placebo/tab_placebo}
+
+\subsubsection{Non-JSP Recipients}
+
+The second placebo compares Australian non-recipients with their matched New Zealand counterparts. The interaction estimates are $-0.11$ percentage points for job finding and $-0.36$ points for separation (Table~\ref{tab:reg_placebo}, Panel B). Figure~\ref{fig:placebo_nonjsp} shows the weekly paths. The estimates are imprecise, so the exercise provides limited evidence about the magnitude of differential pandemic responses.
+
+\begin{figure}[ht]
+\centering
+\begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    % \includegraphics[width=\textwidth]{figures/JFR_level_diffnoJSP.png}
+    \includegraphics[width=\textwidth]{figures/JFR_level_diffnoJSP_new.png}
+    \caption{Job-Finding Rate}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.48\textwidth}
+    \centering
+    % \includegraphics[width=\textwidth]{figures/SR_level_diffnoJSP.png}
+    \includegraphics[width=\textwidth]{figures/SR_level_diffnoJSP_new.png}
+    \caption{Separation Rate}
+\end{subfigure}
+\caption{Placebo Test Using non-JSP Recipients}
+\label{fig:placebo_nonjsp}
+\end{figure}
+
+\subsection{Accounting for JobKeeper}
+
+A key challenge in isolating the causal effect of the Coronavirus Supplement is disentangling its impact from other concurrent policy interventions. Most notably, the JobKeeper wage subsidy program was introduced shortly after the Supplement announcement (on March 30, 2020) and may have influenced observed separation rates. While both Australians and New Zealanders had access to JobKeeper, its interaction with the Coronavirus Supplement for Australians may have produced compound effects on labour market decisions.
+
+To address this potential confounding, we augment our baseline specification by including a dummy variable ($JK_{month}$) for the first month of the JobKeeper program, when its labour market effects were most pronounced \citep{BradshawDeutscherVass2023}. We also include an interaction between this variable and Australian citizenship to capture differential responses to JobKeeper between the two groups. The augmented model is:
+
+\begin{equation}
+Y_{gt} = \alpha + \beta_1 D_g + \beta_2 T_t + \beta_3 JK_{month} + \beta_4 (D_g \times T_t) + \beta_5 (D_g \times JK_{month}) + \varepsilon_{gt}
+\end{equation}
+
+Table~\ref{table:reg_JS_JK} reports the separation regression. The first-month indicator allows an additional calendar shift, and its interaction with Australian citizenship allows that shift to differ between groups.
+
+Allowing a separate nationality-specific shift in the first month of JobKeeper reduces the recipient separation DiD from 3.72 to 2.60 percentage points.
+
+\begin{table}[htbp]
+\centering
+\caption{Impact of Coronavirus Supplement on Separation Rates Controlling for JobKeeper}
+\label{table:reg_JS_JK}
+\begin{tabular}{l@{\hspace{0.5cm}}r@{\hspace{0.5cm}}r@{\hspace{0.5cm}}r@{\hspace{0.5cm}}l}
+\toprule
+\textbf{Variable} & \textbf{Estimate} & \textbf{Std. Error} & \textbf{t value} & \textbf{p-value} \\
+\midrule
+Intercept         & 0.0480$^{***}$ & 0.0049 & 9.87 & $1.64 \times 10^{-12}$ \\
+Australian        & 0.0004 & 0.0069 & 0.06 & 0.9541 \\
+Post period       & $-$0.0039 & 0.0071 & $-$0.56 & 0.5808 \\
+JK month          & 0.0306$^{***}$ & 0.0086 & 3.56 & 0.0009 \\
+Aus $\times$ Post & 0.0260$^{**}$ & 0.0100 & 2.60 & 0.0128 \\
+Aus $\times$ JK   & 0.0314$^{**}$ & 0.0121 & 2.59 & 0.0132 \\
+\midrule
+Observations      & \multicolumn{4}{c}{48} \\
+\bottomrule
+\end{tabular}
+\caption*{\footnotesize \textit{Notes:} Dependent variable is the weekly separation rate. Significance levels: $^{***}$ 0.001, $^{**}$ 0.01, $^{*}$ 0.05. Standard errors are IID. "Post period" indicates observations after the Coronavirus Supplement announcement. "JK month" indicates the first month of JobKeeper program implementation.}
+\end{table}
+
+The adjusted estimate remains positive. Since the first-month indicator can pick up other changes in the same weeks, we interpret the difference across specifications as sensitivity to the early pandemic period.
+
+This analysis demonstrates the importance of accounting for policy interaction effects when evaluating labour market responses during the pandemic, particularly when multiple interventions were implemented in close succession. Our findings suggest that while the Coronavirus Supplement had significant effects on separation decisions, these effects were somewhat attenuated when controlling for complementary policy measures.
+
+\subsection{Addressing Selection Concerns}
+
+A potential threat to our identification strategy is selection bias related to New Zealanders' migration decisions during the pandemic. If New Zealanders with particular labour market characteristics disproportionately left Australia during our study period, this could create compositional changes in our control group that bias our estimates. To address this concern, we examine the distribution of arrival dates for New Zealanders in our sample and analyse aggregate departure patterns during 2020.
+
+Figure \ref{fig:nz_arrivals} displays the distribution of arrival dates for New Zealanders in our sample, showing a relatively stable pattern of arrivals prior to the pandemic with no evidence of sudden compositional shifts. More importantly, Figure \ref{fig:nz_departures} presents data on aggregate departures of New Zealanders to New Zealand during our study period. We observe that departures remained at very low levels throughout 2020, with only minimal outflows even after the policy announcement. This pattern is unsurprising given the severe travel restrictions, limited flights, and mandatory quarantine requirements that made returning to New Zealand exceptionally difficult during this period.
+
+\begin{figure}[ht]
+\centering
+\begin{subfigure}[b]{0.465\textwidth}
+    \centering
+    % \includegraphics[width=\textwidth]{figures/NZ_arr_date.pdf}
+    \includegraphics[width=\textwidth]{figures/NZ_arr_date_new.pdf}
+    \caption{Arrival date distribution of New Zealanders}
+    \label{fig:nz_arrivals}
+\end{subfigure}
+\hfill
+\begin{subfigure}[b]{0.495\textwidth}
+    \centering
+    % \includegraphics[width=\textwidth]{figures/NZ_leaving.pdf}
+    \includegraphics[width=\textwidth]{figures/NZ_leaving_new.pdf}
+    \caption{Departures to New Zealand\textasteriskcentered}
+    \label{fig:nz_departures}
+\end{subfigure}
+\caption{Migration patterns of New Zealanders in Australia}
+\label{fig:nz_migration_patterns}
+\end{figure}
+
+
+The minimal outmigration during our study period strongly suggests that selection bias due to differential migration patterns is unlikely to substantially affect our estimates. This, combined with our matched sample approach and placebo tests, provides further confidence in the robustness of our findings.
+
+These exercises provide evidence on timing, seasonal patterns, and sensitivity to early pandemic conditions. The migration check addresses departures from Australia. Selection through the qualifying employment spell and JobSeeker receipt window remains a separate concern.

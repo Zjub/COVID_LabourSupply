@@ -1,0 +1,86 @@
+\section{Can differential pandemic responses explain the estimated gaps?}
+\label{sec:structure}
+
+The recipient difference-in-differences estimates are $-1.71$ percentage points for job finding and $3.72$ points for separation. They compare changes for Australian JobSeeker recipients with changes for matched New Zealand citizens living in Australia. A benefit interpretation requires that, with the Supplement held at zero and the pre-existing JobSeeker payment kept in place, the matched groups would have experienced the same change in each transition rate. In particular, facing the same pandemic does not ensure that the groups would have responded in the same way. We use a weekly search-and-matching model to ask how much of each gap could arise with the Supplement off, how large a difference in pandemic response would be required to reproduce the gap, and what that difference would imply for the non-recipient comparison.
+
+\subsection{What the model tests}
+
+Let $\Delta y_g(b,C)$ denote the post-minus-pre change in a weekly transition rate for group $g$. The argument $b$ switches the Supplement on or off and $C$ denotes the pandemic environment. In the model, we decompose the change in recipients’ outcomes relative to the comparison group into two components. The first is the effect of the Supplement on recipients under pandemic conditions. The second is the gap that would have arisen even without the Supplement, with the pre-existing JobSeeker payment kept in place.
+
+\begin{equation}
+\underbrace{\Delta y_R(1,C)-\Delta y_N(0,C)}_{\text{recipient DiD}}
+=
+\underbrace{\Delta y_R(1,C)-\Delta y_R(0,C)}_{\text{benefit effect during COVID}}
++
+\underbrace{\Delta y_R(0,C)-\Delta y_N(0,C)}_{\text{gap with Supplement off}}.
+\label{eq:v16-did}
+\end{equation}
+
+The New Zealand comparison group's transition does not depend on the Supplement in the model because the contact rate has no feedback from recipient behaviour. The first term can depend on pandemic conditions. The second term is the threat to the policy interpretation. A no-Supplement gap equal to the empirical DiD would account for that estimate in full. We examine this benchmark separately for each outcome and ask whether one specification can account for both outcomes together.
+
+There are three representative groups, all in resident in Australia. Group $R$ represents Australian JobSeeker recipients, group $A$ represents Australian non-recipients, and group $N$ represents the New Zealand citizens in the two matched samples. One structural group $N$ generates the changes for both NZ samples. Panel-specific constant offsets allow their observed pre-period levels to differ. Workers share wages, preferences and transition technologies. Recipients have a baseline benefit equal to $0.28$ of the model wage. The policy experiment raises it to $0.56$ during the Supplement episode. The other two groups receive neither payment in the model.
+
+The pandemic can shift job contacts and the background separation hazard for everyone. It can also raise the common cost of working, denoted $d_C$. We consider an additional work-cost shift $d_N$ shared across the two NZ comparisons or an additional shift $d_R$ specific to recipients. These enter the employment payoff as $w-d_C-d_g$, with $d_A=0$ and the applicable group-specific shift varied one at a time. A positive cost lowers the payoff to work. It can represent differences in perceived exposure, risk aversion, family support or caring responsibilities in response to the same health risk. The model expresses these influences in units of the weekly wage. The transition data provide no separate mapping from this composite cost to risk preferences or health risk.
+
+A common work-cost increase can affect recipients differently because their baseline benefit changes the surplus of employment. In the model, that surplus affects acceptance and match continuation. Search effort also responds to the expected value of finding work. For example, a common increase in work cost can move recipients into a range where separation is more sensitive to a further loss of surplus. Appendix~\ref{app:v16} sets out the transition equations and calibration.
+
+Workers out of employment choose how intensively to search. They receive offers at a rate that depends on their effort and labour-market conditions, and the probability of accepting an offer depends on the payoff from working relative to remaining out of work. Existing jobs can end through a background separation shock or when the surplus from continuing the match is low. This structure links job finding and separation to a common set of payoffs. We can therefore ask whether a work-cost change large enough to explain one transition gap also produces movements in the other outcome and in the non-recipient comparison that are consistent with the data.
+
+\subsection{Tipping points with the Supplement switched off}
+
+We impose common work-cost increases from zero to 30 percent of the weekly wage. At each value we refit matching conditions and background separation to pre-period and untreated moments, keeping the two recipient post-period DiDs out of this fit. Then we vary the extra recipient cost or the extra NZ cost and ask when the predicted no-Supplement gaps reach the empirical DiDs. The non-recipient comparison helps discipline an NZ-specific response shared across its two matched samples. It offers less direct leverage against a response specific to recipients. The reference separation amplitude comes from the full fit, which uses the recipient separation moment. We therefore repeat the exercise with a lower amplitude and document additional sensitivity checks in Appendix~\ref{app:v16}.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{figures/model16_common_work_cost.pdf}
+\caption{Common pandemic work costs and the recipient DiD with the Supplement switched off}
+\label{fig:v16-common}
+\caption*{\footnotesize The left panel uses a common work-cost increase with zero additional group-specific cost. Dotted horizontal lines mark the observed recipient DiDs. The right panel shows the additional recipient work cost required to match each outcome separately. Negative values indicate lower work cost for recipients relative to the other groups. The reference and lower separation amplitudes are approximately 0.379 and 0.150.}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{Work-cost shifts required to reproduce the recipient gaps}
+\label{tab:v16-main-tipping}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{rrrrrr}
+\toprule
+& \multicolumn{2}{c}{DiD with shared shocks only (pp)}
+& \multicolumn{3}{c}{Additional recipient cost (\% of wage)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-6}
+Common cost (\% of wage) & Finding & Separation & Finding & Separation & Separation (JK) \\
+\midrule
+0  & $+0.28$ & $0.00$ & 32.7 & 27.9 & 25.2 \\
+10 & $+0.13$ & $+0.26$ & 26.1 & 17.9 & 15.2 \\
+20 & $-0.07$ & $+1.25$ & 19.7 & 8.0 & 5.2 \\
+25 & $-0.21$ & $+2.49$ & 16.5 & 3.1 & 0.3 \\
+30 & $-0.39$ & $+4.70$ & 13.4 & $-1.8$ & $-4.5$ \\
+\bottomrule
+\end{tabular}
+\caption*{\footnotesize Reference separation specification. The targets are $-1.71$ pp for job finding and $+3.72$ pp for separation. The last column uses the $+2.60$ pp separation estimate from the first-month JobKeeper sensitivity. Each column targets one outcome.}
+\end{table}
+
+Figure~\ref{fig:v16-common} and Table~\ref{tab:v16-main-tipping} show that the separation result is more sensitive to the shared work cost. A common cost of 20 percent of wages produces a separation gap of 1.25 points and requires an additional recipient cost of about 8 percent of wages to match the observed gap. At 30 percent, the reference specification generates a separation gap of 4.70 points from the shared shocks alone. With the lower separation amplitude, the same common cost generates 1.86 points. The untreated moments fit closely across this range, leaving the size of the common work cost and its implications for separation weakly disciplined by the available evidence.
+
+Job finding is harder to reproduce through shared shocks. At the 30 percent common-cost grid point, the predicted gap is $-0.39$ points in the reference, compared with $-1.71$ in the data. At a 20 percent common cost, matching the job-finding gap requires a further recipient-specific cost of 19.7 percent of wages, and this predicts a separation gap of 13.46 points. One shift need not match both transitions at a given separation amplitude. As a feasibility check, with zero common work cost and the separation amplitude allowed to adjust, an additional recipient cost of 34.6 percent of wages reproduces both headline point estimates. This construction uses the separation target to choose the amplitude. The non-recipient contrast is unchanged by a recipient-only shift.
+
+When we instead vary a differential shared across both NZ comparisons, matching the job-finding point estimate on the reference grid requires a negative NZ offset larger than the common increase. At a common cost of 30 percent of wages, a NZ offset of about $-38.8$ percent produces the observed job-finding gap and a separation gap of 4.81 points. It also predicts a non-recipient job-finding gap of $-1.76$ points, which lies inside the descriptive interval based on the reported IID standard error. Restricting the evaluated grid to a nonnegative total NZ work cost gives a most negative job-finding DiD of $-1.49$ points in the reference. The placebo and the assumption that work became more costly for both groups therefore provide different forms of discipline.
+
+\subsection{How plausible are work-cost shifts of this size?}
+\label{sec:v16-plausibility}
+
+Australia's early pandemic provides a different risk environment from places with sustained, widespread community transmission. Most infections in Australia's March--April 2020 wave were acquired overseas, while the later June--September wave, dominated by community transmission, was concentrated in Victoria \citep{AIHW2021FirstYearCOVID}. Low realised transmission can coexist with substantial perceived risk. In the April 2020 ANUpoll, 39.5 percent of respondents described infection over the next six months as likely or very likely \citep{BiddleEtAl2020InitialCOVID}. That response concerns infection from any source. The object relevant to the model is the additional cost of being in work relative to non-employment. Other burdens could contribute to that comparison. In late May, for example, 22 percent of Australian parents reported reducing or changing their working hours to care for children \citep{ABS2020MeasuringCOVID}.
+
+Australian evidence on labour supply places some discipline on an interpretation based on infection fears alone. \citet{AgarwalBishop2022COVID} compare Victorians with and without underlying medical conditions during the 2020 second wave. The estimated difference in the decline in participation is about one-third of a percentage point and is statistically indistinguishable from zero. They also find no discernible employment or hours response around the age threshold for vaccine eligibility during the 2021 Delta outbreak. These comparisons measure different outcomes and populations from our matched sample. They provide limited support for a large pervasive labour-supply response to health risk, while leaving room for effects in particular jobs or households.
+
+Overseas studies give a sense of scale using different measures. In US wage data, \citet{CramerGentryViscusi2024OccupationalRisks} estimate premiums of about US\$0.41 per hour for high-contact occupations and US\$0.50 for high-contact essential workers. The first premium is roughly 1.6 percent of the paper's 2019 mean hourly wage for high-contact jobs (US\$25.77). These are wage differences among observed workers. In the UK, \citet{BraakmannEberthWildman2022OccupationalRisk} find that workers left higher-mortality occupations in 2020, particularly when clinically vulnerable, with little evidence of a wage adjustment. Stated job choices can imply larger amounts. In an experiment on US meatpacking jobs, \citet{LucksteadNaygaSnell2022Meatpacking} estimate that an eight percentage point increase in the stated exposure risk, one step in their design, would require about US\$1.77 more per hour. That is about 8.5 percent of the respondents' mean hourly wage. This comparison uses a hypothetical job in a high-exposure industry during a period of high US transmission.
+
+Taken together, these benchmarks make a sustained work-cost increase of 20--30 percent of wages for the entire matched sample a demanding explanation based on infection risk alone. The upper end of our grid shows what a large composite disruption could generate under the model. The overseas comparisons price job or occupation exposure, whereas explaining the DiD may require a difference in valuation between matched groups facing the same local conditions. The Australian evidence supplies neither a wage-equivalent estimate for the common work cost nor a bound on that differential. The smaller additional separation threshold at higher common costs is therefore informative about how the mechanisms interact. It does not establish that those common costs prevailed.
+
+\subsection{Implications for the empirical interpretation}
+
+The job-finding estimate is harder to explain through a common work-cost increase in the cases we examine. A recipient-specific response remains a viable explanation that the placebo cannot directly test. In fact, the model's linear payoff structure makes an increase in benefits observationally equivalent in the weekly transition paths to an equally sized additional recipient cost of working with the same timing. This identifies a limit of what transition data can say about the mechanism. The size and plausibility of such a recipient-specific response require evidence beyond these rates.
+
+The separation estimate admits a wider range of explanations even with no group-specific cost. Its interpretation depends on both the common work cost and the sensitivity of match continuation to surplus. The JobKeeper timing sensitivity and selection into the matched cohort provide additional reasons to qualify the policy interpretation. These exercises apply to the weekly transitions in the selected study population. They provide a sensitivity analysis for the two empirical DiDs and their attribution to the Supplement.
+

@@ -1,0 +1,38 @@
+figure,replacement,source,provenance
+JFR_level_diff,JFR_level_diff_new.pdf,JFR_by_group 1 .csv,source data
+SR_level_diff,SR_level_diff_new.pdf,SR_by_group 1 .csv,source data
+JFR_level_diffnoJSP,JFR_level_diffnoJSP_new.png,JFR_noJSP_by_group 1 .csv,source data
+SR_level_diffnoJSP,SR_level_diffnoJSP_new.png,SR_noJSP_by_group 1 .csv,source data
+JFR_2022,JFR_2022_new.pdf,2022/JFR_by_group 1_placebo.csv,source data
+SR_2022,SR_2022_new.pdf,2022/SR_by_group 1_placebo.csv,source data
+Victoria_JFR,Victoria_JFR_new.pdf,VIC/VIC_July_JFR.csv; VIC/nonVIC_July_JFR.csv,source data
+JFR_panel_depn_nodepn,JFR_panel_depn_nodepn_new.pdf,Original manuscript figure JFR_panel_depn_nodepn.pdf,original PDF vectors (rounded)
+JFR_panel_couple_single,JFR_panel_couple_single_new.pdf,Original manuscript figure JFR_panel_couple_single.pdf,original PDF vectors (rounded)
+JFR_panel_age,JFR_panel_age_new.pdf,Original manuscript figure JFR_panel_age.pdf,original PDF vectors (rounded)
+JFR_panel_income,JFR_panel_income_new.pdf,Original manuscript figure JFR_panel_income.pdf,original PDF vectors (rounded)
+JFR_panel_region,JFR_panel_region_new.pdf,Original manuscript figure JFR_panel_region.pdf,original PDF vectors (rounded)
+JFR_panel_states,JFR_panel_states_new.pdf,Original manuscript figure JFR_panel_states.pdf,original PDF vectors (rounded)
+JFR1,JFR1_new.png,JFR_by_group 1 .csv (full),source data
+JFR12period_drop,JFR12period_drop_new.png,JFR_by_group 1 .csv (first two post weeks excluded),source data
+SR1,SR1_new.png,SR_by_group 1 .csv (full),source data
+SR1_2period_drop,SR1_2period_drop_new.png,SR_by_group 1 .csv (first two post weeks excluded),source data
+Age,Age_new.pdf,age_balance.csv result_data,source data
+Age_full,Age_full_new.pdf,age_balance.csv matched_data,source data
+Age_prop,Age_prop_new.pdf,age_balance.csv pooled counts normalised within sample,source data
+Industry,Industry_new.pdf,ind_balance.csv result_data,source data
+Industry_full,Industry_full_new.pdf,ind_balance.csv matched_data,source data
+Industry_share,Industry_share_new.pdf,ind_balance.csv pooled counts normalised within sample,source data
+Occupation,Occupation_new.pdf,occ_balance.csv result_data,source data
+Occupation_full,Occupation_full_new.pdf,occ_balance.csv matched_data,source data
+Occupation_share,Occupation_share_new.pdf,occ_balance.csv pooled counts normalised within sample,source data
+Region,Region_new.pdf,region_balance.csv result_data,source data
+Region_full,Region_full_new.pdf,region_balance.csv matched_data,source data
+Region_share,Region_share_new.pdf,region_balance.csv pooled counts normalised within sample,source data
+Incomedist,Incomedist_new.pdf,ventile_pre_balance.csv result_data,source data
+Incomedist_full,Incomedist_full_new.pdf,ventile_pre_balance.csv matched_data,source data
+Incomespouse,Incomespouse_new.pdf,ventile_spouse_pre_balance.csv result_data,source data
+Incomespouse_full,Incomespouse_full_new.pdf,ventile_spouse_pre_balance.csv matched_data,source data
+NZ_arr_date,NZ_arr_date_new.pdf,NZ_Arrival_dist.csv,source data
+NZ_leaving,NZ_leaving_new.pdf,Arrivals_NZ.csv; seasonal::seas on the supplied series,source data
+model16_common_work_cost,model16_common_work_cost_new.pdf,common_cost_baseline.csv; common_cost_tipping_points.csv,source data
+model16_differential_profiles,model16_differential_profiles_new.pdf,profiles.csv; observed contrasts and marginal IID standard errors,source data

@@ -1,0 +1,260 @@
+\section{Empirical Results} \label{sec:results}
+
+This section presents the results of our analysis. We begin by outlining the main findings on the effect of the Supplement on job-finding rates and separation rates in Sections \ref{results:JFR} and \ref{results:SR}, respectively. Next, in Section \ref{results:MOs} we describe our approach to disentangling the labour supply effects of relaxed mutual obligations requirements from those of the Supplement. Finally, we present heterogeneity analyses in section \ref{results:Het} to assess whether certain groups were more or less responsive to the Supplement. 
+
+\subsection{Job Finding Rate} \label{results:JFR}
+
+Table \ref{table:did_jfr} below presents the regression results for the difference-in-difference analysis, using Equation \ref{did_eq} with job-finding rates as the outcome variable. The intercept captures the average job-finding rate for New Zealanders in Australia prior to the March policy announcement. The coefficient on \emph{Australian} indicates the baseline difference, showing that Australians had a lower job-finding rate than New Zealanders before the announcement. The \emph{Post period} coefficient estimates the change in job-finding rates for New Zealanders following the announcement, while the combined effect of \emph{Post period} and the interaction term \emph{Aus $\times$ Post} reflects how much lower the job-finding rate for Australians was.
+
+The interaction estimate is $-1.71$ percentage points. This is the change for recipients relative to the matched comparison group. Recipients' own rate fell by 3.50 points, from 8.68 to 5.18 percent. Table~\ref{table:did_jfr} reports IID standard errors for the weekly observations, so its inference depends on the treatment of serial and contemporaneous dependence.
+
+\begin{table}[htbp]
+\centering
+\caption{Effect of COVID Supplement on Job-Finding Rate}
+\label{table:did_jfr}
+\begin{tabular}{l@{\hspace{0.5cm}}r@{\hspace{0.5cm}}r@{\hspace{0.5cm}}r@{\hspace{0.5cm}}l}
+\toprule
+\textbf{Variable} & \textbf{Estimate} & \textbf{Std. Error} & \textbf{t value} & \textbf{p-value} \\
+\midrule
+Intercept       & 0.1002$^{***}$ & 0.0044 & 22.67 & $< 2.2 \times 10^{-16}$ \\
+Australian      & $-$0.0134$^{**}$ & 0.0063 & $-$2.14 & 0.0380 \\
+Post period     & $-$0.0179$^{***}$ & 0.0058 & $-$3.09 & 0.0035 \\
+Aus $\times$ Post & $-$0.0171$^{**}$ & 0.0082 & $-$2.08 & 0.0430 \\
+\midrule
+Observations    & \multicolumn{4}{c}{48} \\
+RMSE            & \multicolumn{4}{c}{0.0134} \\
+Adj. R$^2$      & \multicolumn{4}{c}{0.619} \\
+\bottomrule
+\end{tabular}
+
+\caption*{\footnotesize \textit{Notes:} Significance levels: $^{***}$ 0.01, $^{**}$ 0.05, $^{*}$ 0.1. Standard errors are IID.}
+\end{table}
+
+
+Figure \ref{fig:JFR} below provides a graphical representation of these findings, illustrating the weekly job-finding rates for New Zealanders (light blue solid line) and Australians (teal solid line) in the months surrounding the policy announcement. The dotted lines indicate each group’s average job-finding rate during the pre-announcement period, while the dashed lines represent the post-announcement averages. 
+
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.55\textwidth]{figures/JFR_level_diff.pdf}
+    \caption{Job-finding rates*}
+    \label{fig:JFR}
+\end{figure}
+
+New Zealand citizens generally had higher job-finding rates before the announcement. The gap widened after the announcement and persisted over the study window.
+
+
+\subsection{Separation Rate}\label{results:SR}
+
+Table \ref{table:did_sr} represents the results from the same difference-in-differences specification (Equation \ref{did_eq}), this time with separation rates as the outcome variable. The intercept captures the average separation rate for New Zealanders in Australia prior to the announcement, while the \emph{Australian} coefficient reflects the baseline difference for Australians. The \emph{Post period} term estimates the change in separation rates for New Zealanders following the announcement, and the interaction term \emph{Aus $\times$ Post} captures the additional change experienced by Australians.
+
+\begin{table}[htbp]
+\centering
+\caption{Effect of COVID Supplement on Separation Rate}
+\label{table:did_sr}
+\begin{tabular}{l@{\hspace{0.5cm}}r@{\hspace{0.5cm}}r@{\hspace{0.5cm}}r@{\hspace{0.5cm}}l}
+\toprule
+\textbf{Variable} & \textbf{Estimate} & \textbf{Std. Error} & \textbf{t value} & \textbf{p-value} \\
+\midrule
+Intercept       & 0.0480$^{***}$ & 0.0076 & 6.33 & $1.09 \times 10^{-7}$ \\
+Australian      & 0.0004 & 0.0107 & 0.04 & 0.9705 \\
+Post period     & 0.0070 & 0.0099 & 0.70 & 0.4852 \\
+Aus $\times$ Post & 0.0372$^{**}$ & 0.0140 & 2.65 & 0.0111 \\
+\midrule
+Observations    & \multicolumn{4}{c}{48} \\
+RMSE            & \multicolumn{4}{c}{0.0230} \\
+Adj. R$^2$      & \multicolumn{4}{c}{0.369} \\
+\bottomrule
+\end{tabular}
+
+\caption*{\footnotesize \textit{Notes:} Significance levels: $^{***}$ 0.01, $^{**}$ 0.05, $^{*}$ 0.1. Standard errors are IID.}
+\end{table}
+
+The relative increase in the separation rate is 3.72 percentage points. The recipient rate rose by 4.42 points, from 4.84 to 9.26 percent. In Section~\ref{sec:robustness}, allowing a separate shift in the first JobKeeper month reduces the relative increase to 2.60 points.
+
+\begin{figure}[h!]
+    \centering
+    \includegraphics[width=0.55\textwidth]{figures/SR_level_diff.pdf}
+    \caption{Separation rates*}
+    \label{fig:SR}
+\end{figure}
+
+
+Figure~\ref{fig:SR} shows similar pre-announcement separation levels. After the announcement, separation rates rose in both groups and the increase was larger and more sustained among recipients.
+
+
+\subsection{Sensitivity to defining cohorts before the announcement}
+\label{results:predefined-cohorts}
+
+The estimates above describe weekly transitions in a sample selected on a spell out of work during 2020. Australian recipient status in that sample also uses JobSeeker receipt at any time during the year. We propose a complementary comparison in which cohort membership and exposure are defined before follow-up. For job finding, the risk set comprises workers already out of work at baseline. For separation, it comprises workers employed at baseline, including those who remain employed throughout follow-up. Appendix~\ref{app:empirical-cohorts} describes the construction of these cohorts and the estimator.
+
+For each transition, the broad comparison uses citizenship and visa status as a measure of potential policy access. The more exposed job-finding comparison uses actual pre-announcement receipt among Australians, matched to New Zealand citizens who were also out of work. The corresponding separation comparison uses a predetermined profile of likely access if employment ends. Receipt after separation enters neither the cohort definition nor the exposure classification. Each row compares the Australian--New Zealand gap in cumulative transition probabilities across pre-policy and announcement cohorts with identical follow-up lengths.
+
+\begin{table}[htbp]
+\centering
+\caption{Planned sensitivity checks using predetermined cohorts}
+\label{tab:predetermined-cohorts}
+\small
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule
+& Pre-policy gap & \multicolumn{2}{c}{DiD (pp) and 95\% interval}\\
+\cmidrule(lr){3-4}
+Baseline cohort & at 8 weeks (pp) & 4 weeks & 8 weeks\\
+\midrule
+\multicolumn{4}{@{}l}{\textit{Panel A. Employment entry}}\\
+Out of work at baseline & XXX & XXX & XXX\\
+Pre-announcement JobSeeker recipients and matched NZ workers & XXX & XXX & XXX\\
+\addlinespace
+\multicolumn{4}{@{}l}{\textit{Panel B. Sustained payroll exit}}\\
+Employed at baseline & XXX & XXX & XXX\\
+Consistently employed before baseline & XXX & XXX & XXX\\
+Predetermined high-exposure employed cohort & XXX & XXX & XXX\\
+\bottomrule
+\end{tabularx}
+\caption*{\footnotesize Notes: XXX denotes a pending result. Each gap is the Australian rate minus the corresponding matched NZ rate. The DiD subtracts the pre-policy gap from the announcement-cohort gap at the same horizon. Panels A and B describe distinct baseline risk sets.}
+\end{table}
+
+[Report the direction, magnitude and uncertainty of each cohort contrast. For job finding, discuss the result for Australians already receiving JobSeeker. For separation, discuss whether the gap is present among initially employed workers, including in the higher-exposure comparison if feasible. Explain how differences in exposure, baseline rates and sample construction affect comparison with the headline weekly estimates.]
+
+\subsection{Disentangling Benefit Rates from Mutual Obligations}\label{results:MOs}
+
+The phased return of mutual obligations provides a comparison between Victoria and the rest of Australia. Prior research finds that these requirements can affect time on income support \citep{BorlandTseng2007, Breunigetal2003}.
+
+Following the announcement of the Coronavirus Supplement extension on July 21, 2020 (at a reduced rate of \$250 per fortnight), mutual obligation requirements were reimposed in all states except Victoria, which remained under lockdown due to a COVID-19 outbreak.
+We compare Victoria with the rest of Australia around the mid-year policy changes. Victoria also experienced a distinct lockdown and labour-market trajectory. We estimate the following specifications separately for the two regions.
+\begin{equation}
+Y_{gt}^{VIC} = \alpha^{VIC} + \beta_1^{VIC} D_g + \beta_2^{VIC} T_t + \beta_3^{VIC} (D_g \times T_t) + \varepsilon_{gt}^{VIC}
+\end{equation}
+\begin{equation}
+Y_{gt}^{oth} = \alpha^{oth} + \beta_1^{oth} D_g + \beta_2^{oth} T_t + \beta_3^{oth} (D_g \times T_t) + \varepsilon_{gt}^{oth}
+\end{equation}
+A difference between the estimates could reflect mutual obligations or other regional differences during this period.
+
+
+Table~\ref{tab:jfr_vic_combined} shows small, imprecise estimates in both regions. The 21 July extension announcement and the 25 June lockdown timing cited for this exercise are distinct events. Pending verification of the regression cutoff, we interpret the estimates as descriptive comparisons around the mid-year policy changes.
+
+
+\begin{figure}[h!]
+\caption{Job-Finding Rates*}
+\label{fig:dist_coefs}
+\includegraphics[scale=0.8]{figures/Victoria_JFR.pdf}\centering
+\end{figure}
+
+\begin{table}[h!]
+\centering
+\caption{Impact of July Announcements on Job Finding Rate}
+\label{tab:jfr_vic_combined}
+\begin{tabular}{lcc}
+\toprule
+& \multicolumn{1}{c}{\textbf{Victoria}} & \multicolumn{1}{c}{\textbf{Non-Victoria}} \\
+\midrule
+Intercept       & 0.0928$^{***}$ & 0.0797$^{***}$ \\
+                & (0.0049) & (0.0037) \\
+Australian      & $-$0.0361$^{***}$ & $-$0.0307$^{***}$ \\
+                & (0.0069) & (0.0052) \\
+Post period     & $-$0.0045 & 0.0172$^{***}$ \\
+                & (0.0061) & (0.0047) \\
+Aus $\times$ Post & 0.0006 & $-$0.0017 \\
+                & (0.0087) & (0.0066) \\
+\midrule
+Observations    & \multicolumn{1}{c}{70} & \multicolumn{1}{c}{70} \\
+RMSE            & \multicolumn{1}{c}{0.0171} & \multicolumn{1}{c}{0.0130} \\
+Adj. R$^2$      & \multicolumn{1}{c}{0.505} & \multicolumn{1}{c}{0.637} \\
+\bottomrule
+\end{tabular}
+
+\begin{minipage}{8.5cm}
+\footnotesize
+\textit{Notes:} Significance levels: $^{***}$ 0.001, $^{**}$ 0.01, $^{*}$ 0.05. Standard errors in parentheses are IID.
+\end{minipage}
+\end{table}
+
+The estimated post-period change for NZ workers is close to zero in Victoria and is 1.72 percentage points in the rest of Australia. The within-region Australian--NZ interaction estimates are small relative to their standard errors.
+
+
+The two regressions leave uncertainty about the difference between regions and about the role of mutual obligations.
+
+
+
+\subsection{Heterogeneity} \label{results:Het}
+
+To deepen our understanding of the labour market response to the Coronavirus Supplement, we examine heterogeneous effects across various demographic and geographic dimensions. This analysis helps identify which subgroups were most responsive to the benefit increase, providing insights into the distributional impacts of the policy and the mechanisms driving our main findings.
+
+\subsubsection{Family Structure and Dependency Status}
+
+\input{tables/heterogeneity/het_family}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/JFR_panel_depn_nodepn.pdf}
+    \caption{Job-finding rates by dependent status}
+    \label{fig:jfr_dependent}
+\end{figure}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/JFR_panel_couple_single.pdf}
+    \caption{Job-finding rates by marital status}
+    \label{fig:jfr_marital}
+\end{figure}
+
+Table \ref{tab:het_family} presents estimates of the effect of the Coronavirus Supplement on job-finding rates by family status. The interaction coefficient (Aus × Post), which captures the differential effect of the Supplement on Australians relative to New Zealanders, shows statistically significant negative effects across all groups. The point estimates are remarkably consistent, ranging from -1.6 to -2.3 percentage points, suggesting that the disincentive effects of higher benefits were broadly similar across family structures.
+
+Notably, individuals with dependents exhibit a somewhat larger response compared to those without dependents. This pattern is consistent with Figure \ref{fig:jfr_dependent}, which shows a more pronounced divergence in job-finding rates for individuals with dependents following the policy announcement. This heightened sensitivity may reflect the greater relative value of benefit income for households with dependents, especially during a period of heightened health concerns when the risks of workplace exposure may have been particularly salient for parents. 
+
+No substantial differences emerge between couples and singles, as also depicted in Figure \ref{fig:jfr_marital}, suggesting that partnership status per se did not significantly moderate the labour supply response to the benefit increase.
+
+\subsubsection{Age and Income}
+
+
+\input{tables/heterogeneity/het_ageinc}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/JFR_panel_age.pdf}
+    \caption{Job-finding rates by age groups}
+    \label{fig:jfr_agegr}
+\end{figure}
+
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/JFR_panel_income.pdf}
+    \caption{Job-finding rates by income groups}
+    \label{fig:jfr_income}
+\end{figure}
+
+Table \ref{tab:het_ageinc} reveals important heterogeneity in the response to the Coronavirus Supplement across age groups and income levels. The effect is statistically significant across all age categories, with point estimates suggesting a slightly larger effect for older workers (-2 percentage point) compared to young (-1.7 percentage point) and middle-aged workers (-1.7 percentage point). This is consistent with findings by \citet{michelacci2015optimal}, who argue that younger workers are less responsive to unemployment benefits than older workers because they are motivated to find jobs to accumulate valuable human capital regardless of benefit levels. However, we note that as Figure \ref{fig:jfr_agegr} pre-trends are slightly different between age groups for the older sample, suggesting some caution in interpreting these results. The somewhat stronger response among older workers may also reflect the unique health considerations during the pandemic, which posed greater risks to older individuals.
+
+The estimated job-finding DiDs are $-2.37$, $-4.25$ and $-6.04$ percentage points for the low-, middle- and high-household-income groups, respectively. Figure~\ref{fig:jfr_income} shows considerable pre-announcement volatility in the high-income group. These comparisons may reflect differences in pre-trends and exposure to the pandemic.
+
+Several mechanisms may explain the observed responses across income groups, particularly the robust effect for low-income workers. Low-income households typically have limited savings and restricted access to credit, making them more reliant on immediate employment income or government support. When unemployment benefits increased substantially through the Coronavirus Supplement, this group faced a more meaningful change in their relative returns to employment versus unemployment. Additionally, low-income workers were more likely to be employed in service occupations with limited remote work options, creating a starker choice between in-person work with health risks or unemployment with enhanced benefits. The temporarily relaxed asset tests associated with the Supplement may have also expanded eligibility among this group, who might otherwise have been disqualified even with modest assets. These factors collectively contribute to the clearer, more pronounced response observed in the low-income group.
+
+\subsubsection{Geographic Variation}
+
+\input{tables/heterogeneity/het_resid}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/JFR_panel_region.pdf}
+    \caption{Job-finding rates by residence}
+    \label{fig:jfr_residence}
+\end{figure}
+
+\begin{figure}[ht]
+    \centering
+    \includegraphics[width=0.8\textwidth]{figures/JFR_panel_states.pdf}
+    \caption{Job-finding rates by state groups}
+    \label{fig:jfr_states}
+\end{figure}
+
+Table \ref{tab:het_resid} examines geographic heterogeneity in the response to the Coronavirus Supplement. We find a statistically significant negative effect in urban areas, while the effect in rural areas is smaller and not statistically significant. This urban-rural divide, also apparent in Figure \ref{fig:jfr_residence}, may reflect differences in labour market conditions, with urban areas experiencing more severe disruptions due to lockdown measures and concentration of service industries particularly affected by the pandemic.
+
+Looking at state-level variation, we observe the largest effects in Victoria (-2.9 percentage points) and New South Wales (-2.3 percentage points), Australia's most populous states containing the major cities of Melbourne and Sydney, respectively. These regions implemented some of the strictest lockdown measures during the pandemic, particularly Victoria, which experienced a severe second wave of COVID-19 infections. The effect is smaller and not statistically significant in Queensland, while other states and territories show an intermediate effect.
+
+Regional differences may reflect differences in lockdowns, industry exposure and local job opportunities.
+
+\subsubsection{Implications of Heterogeneous Effects}
+
+The subgroup estimates are descriptive. Their interpretation depends on how the matched groups would have evolved within each subgroup in the absence of the policy.
+
