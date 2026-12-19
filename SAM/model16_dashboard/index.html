@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Model 16 · Search and matching lab</title>
+<style>
+:root{--ink:#173136;--muted:#476268;--teal:#087c75;--ochre:#a54b06;--line:#ccdddc;--paper:#f2f7f6;font:16px/1.5 system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box} body{max-width:1250px;margin:auto;padding:clamp(16px,4vw,48px)} h1,h2,p{margin:0} p+p{margin-top:.7em}
+header{border-top:5px solid var(--teal);padding:1.2rem 0 1.5rem} h1{font-size:clamp(2rem,4.5vw,3.3rem);letter-spacing:-.045em;line-height:1.12;margin:.3rem 0 .55rem} h2{font-size:1.22rem;margin-bottom:.55rem}
+.eyebrow{font-size:.81rem;letter-spacing:.13em;text-transform:uppercase;font-weight:750;color:var(--teal)} .sub{color:var(--muted);max-width:65ch}
+main{display:grid;grid-template-columns:minmax(240px,1fr) minmax(0,2.75fr);gap:1.2rem;align-items:start} .stack{display:grid;gap:1.2rem}
+section,aside{background:white;border:1px solid var(--line);border-radius:12px;padding:clamp(12px,2.2vw,24px);min-width:0} aside{display:grid;gap:.9rem}
+label{display:block;font-weight:640;font-size:.92rem} select,button{font:inherit;color:inherit;background:white;border:1px solid #8ba9a7;border-radius:7px;padding:.5rem .65rem;min-height:42px}
+select{display:block;width:100%;margin-top:.3rem} input[type=range]{display:block;width:100%;accent-color:var(--teal);margin:.6rem 0} button{background:#e6f3f1;cursor:pointer} button:hover{background:#d9eeeb}
+output{font-variant-numeric:tabular-nums;color:var(--teal)} small{font-size:.85rem;color:var(--muted)} details{margin-top:.9rem} summary{cursor:pointer;font-weight:630} details p{margin-top:.6rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.5rem;margin:1rem 0 .6rem} .stats div{border-top:2px solid var(--line);padding-top:.35rem} .stats strong{display:block;font-size:clamp(1.05rem,2.8vw,1.65rem);font-variant-numeric:tabular-nums}
+.stats .main{border-color:var(--ochre)} .stats .placebo{border-color:var(--teal)} svg{display:block;width:100%;height:280px;margin:.5rem 0} .notice{margin-top:.5rem;background:#faf2e6;padding:.65rem .8rem;border-left:3px solid var(--ochre)}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:.9rem} th,td{padding:.45rem .25rem;border-bottom:1px solid var(--line);text-align:right} th:first-child,td:first-child{text-align:left}
+.tip-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem} .tip-grid p{border-top:1px solid var(--line);padding-top:.45rem} .tip-grid strong{display:block}
+.live{margin-bottom:1.2rem;border-top:3px solid var(--teal)} .live-actions,.live-inputs{display:flex;flex-wrap:wrap;gap:.65rem 1rem;align-items:end}
+.live-actions{margin-top:1rem} .live-inputs{margin:.65rem 0}
+.live-actions .primary{background:var(--teal);color:white;border-color:var(--teal);font-weight:700}
+.live-actions .primary:not(:disabled):hover{background:#066760}
+.live-actions button:disabled{opacity:.65;cursor:wait}
+.live-launch{margin-top:.65rem}
+.live-launch a{color:var(--teal);font-weight:650}
+#live-status:not(:empty){margin-top:.65rem;color:var(--muted)}
+.live-inputs label{flex:1 1 150px;min-width:0}
+.live-inputs input{display:block;margin-top:.3rem;width:100%;font:inherit;color:inherit;border:1px solid #8ba9a7;border-radius:7px;padding:.45rem;background:white}
+.live small{display:block;margin-top:.4rem}
+.split{margin:.9rem 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.85rem}
+.split-card{border:1px solid var(--line);border-radius:9px;padding:1rem;background:#f9fcfb}
+.split-card h3{font-size:1.05rem;margin:0 0 .65rem}
+.split-card dl{margin:0;display:grid;gap:.5rem}
+.split-row{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:.05rem .5rem}
+.split-row dt,.split-row dd{margin:0}
+.split-row dd,.split-total strong{font-variant-numeric:tabular-nums;white-space:nowrap}
+.split-row dd{font-weight:740}
+.split-row.work dd{color:var(--ochre)} .split-row.supplement dd{color:var(--teal)}
+.split-row.background{color:var(--muted);font-size:.875rem}
+.split-track{grid-column:1/-1;position:relative;height:.42rem;background:#e9f0ef;border-radius:2px}
+.split-track::after{content:"";position:absolute;left:50%;width:1px;height:100%;background:#71918e}
+.split-track span{position:absolute;left:var(--start);width:var(--length);height:100%;background:#627e83}
+.work .split-track span{background:var(--ochre)} .supplement .split-track span{background:var(--teal)}
+.split-total{margin-top:.8rem;padding-top:.65rem;border-top:1px solid var(--line);display:flex;justify-content:space-between;align-items:baseline;gap:.55rem}
+.split-total strong{font-size:1.3rem}
+.split-card .split-observed{margin-top:.15rem}
+@media(max-width:540px){.split{grid-template-columns:1fr}}
+:focus-visible{outline:3px solid #1479a2;outline-offset:2px} [hidden]{display:none!important}
+@media(max-width:760px){main{grid-template-columns:1fr}.tip-grid{grid-template-columns:1fr} svg{height:255px}}
+</style>
+<header>
+  <div class="eyebrow">Australia &amp; New Zealand · Model 16</div>
+  <h1>Search and matching lab</h1>
+  <p class="sub">How different would the pandemic response have to be to reproduce the recipient DiD without the Coronavirus Supplement?</p>
+</header>
+<section class="live" aria-labelledby="live-title">
+  <div class="eyebrow">Model-implied effects</div>
+  <h2 id="live-title">Contribution split</h2>
+  <p class="sub">How much each mechanism contributes to the predicted recipient DiD, in percentage points.</p>
+  <div class="live-actions">
+    <button type="submit" form="live-controls" class="primary" id="live-update">Update model</button>
+  </div>
+  <p id="live-status" role="status"></p>
+  <div id="live-launch" class="live-launch">
+    <small>Live updates require Julia. Double-click <code>Start live dashboard.cmd</code> in the dashboard folder, then use Update model in the tab it opens.</small>
+    <small>Already started Julia? <a href="http://127.0.0.1:8616/">Open the live dashboard</a>.</small>
+  </div>
+  <div id="contribution-split" class="split"></div>
+  <small id="split-context"></small>
+  <div id="live-results" hidden>
+    <details><summary>Scenario, placebo and fit diagnostics</summary>
+      <p id="live-scenario"></p><p id="live-placebo"></p>
+      <p id="live-split"></p><p id="live-fit"></p>
+    </details>
+  </div>
+  <form id="live-controls" hidden>
+    <details open><summary>Live scenario assumptions</summary>
+      <div class="live-inputs">
+        <label>Common cost (% of wage)<input id="live-common" type="number" min="0" max="30" step="any" value="20" required></label>
+        <label>Recipient offset (% of wage)<input id="live-recipient" type="number" min="-60" max="60" step="any" value="0" required></label>
+        <label>NZ offset (% of wage)<input id="live-nz" type="number" min="-60" max="60" step="any" value="0" required></label>
+        <label>Supplement increase (% of wage)<input id="live-supplement" type="number" min="0" max="60" step="any" value="28" required></label>
+        <label>Separation response<select id="live-amplitude"><option value="reference">Reference amplitude</option><option value="lower">Lower amplitude</option></select></label>
+        <label>Saved calibration anchor<select id="live-anchor"><option>0%</option><option>5%</option><option>10%</option><option>15%</option><option selected>20%</option><option>25%</option><option>30%</option></select></label>
+      </div>
+      <div class="live-actions">
+        <button type="submit" id="live-apply">Apply assumptions</button>
+        <label>Update method<select id="live-method"><option value="fixed">Keep calibration fixed</option><option value="refit">Refit without recipient DiDs</option></select></label>
+        <button type="button" id="live-copy">Use saved-grid selection below</button>
+      </div>
+      <small>Change the assumptions, then select Update model to rerun Julia and refresh the contribution split above.</small>
+    </details>
+  </form>
+  <details><summary>How the contributions are defined</summary>
+    <p>Start from no pandemic changes. Add the shared changes in matching efficiency and the background separation hazard. Next add all the selected work costs with the Supplement off. Finally turn on the Supplement with those work costs still in place. The pre-existing benefit is retained throughout.</p>
+    <p>Each contribution is the difference between two consecutive scenarios. Parameters are held fixed across all counterfactuals, even after a refit. Work costs enter before the Supplement, so any interaction between them is included in the Supplement contribution. These are conditional model predictions, not separately identified causal estimates.</p>
+  </details>
+</section>
+<main>
+  <aside aria-label="Scenario controls">
+    <h2>Saved sensitivity grid</h2>
+    <label for="common">Common work cost
+      <select id="common"><option>0%</option><option>5%</option><option>10%</option><option>15%</option><option selected>20%</option><option>25%</option><option>30%</option></select>
+      <small>Change in work cost for all three groups, as a share of weekly model wages.</small>
+    </label>
+    <label for="amplitude">Separation response
+      <select id="amplitude"><option value="reference">Reference amplitude</option><option value="lower">Lower amplitude</option></select>
+    </label>
+    <label for="mode">Who faces an additional cost?
+      <select id="mode"><option value="recipient">Australian recipients</option><option value="NZ">New Zealand comparators</option></select>
+    </label>
+    <label for="wedge">Additional work cost: <output id="wedge-number" for="wedge"></output>
+      <input id="wedge" type="range" min="-60" max="60" value="0" step="5">
+      <small>Negative values reduce the cost of work. The slider selects the regular grid; exact crossing estimates are shown below.</small>
+    </label>
+    <label for="outcome">Show outcome
+      <select id="outcome"><option value="finding">Job finding</option><option value="separation">Separation</option></select>
+    </label>
+    <label for="target">Separation benchmark
+      <select id="target"><option value="">Main estimate (+3.72 pp)</option><option value="_JK">JobKeeper sensitivity (+2.60 pp)</option></select>
+    </label>
+    <button id="reference" type="button">Return to zero differential</button>
+    <small>This section shows exact saved runs only. It is separate from the live solver above.</small>
+  </aside>
+  <div class="stack">
+    <section aria-labelledby="prediction">
+      <h2 id="prediction">Predicted DiDs with the Supplement off</h2>
+      <p class="sub">The baseline benefit stays in place. The dashed line is the empirical recipient estimate; the vertical marker is the selected cost.</p>
+      <div id="stats" class="stats" aria-live="polite"></div>
+      <svg id="chart" role="img" aria-label="Predicted recipient and placebo DiDs by the additional work cost"></svg>
+      <small id="placebo-note"></small>
+      <p id="notice" class="notice" hidden></p>
+    </section>
+    <section aria-labelledby="tipping">
+      <h2 id="tipping">How large a differential would match the data?</h2>
+      <div id="tips" class="tip-grid"></div>
+      <p class="sub"><small>Crossings are the nearest to zero found on the scanned grid. The closest joint point minimises distance scaled by the two marginal standard errors; this is descriptive, not a joint test.</small></p>
+    </section>
+    <section aria-labelledby="levels-heading">
+      <h2 id="levels-heading">Weekly transition rates behind the contrasts</h2>
+      <table>
+        <thead><tr><th scope="col">Model group</th><th scope="col">Pre</th><th scope="col">Post</th><th scope="col">Change</th></tr></thead>
+        <tbody id="levels"></tbody>
+      </table>
+      <details><summary>Compare with the baseline and the Supplement</summary><p id="policy"></p></details>
+      <details><summary>What is held fixed? How well did the model fit?</summary>
+        <p id="fit"></p>
+        <p>The two matched NZ samples are separate measurements of one model group. Both recipient post-period DiDs are held out of the sensitivity fits. The reference separation amplitude is from the full fit and therefore indirectly uses those outcomes.</p>
+        <p>A common work cost can move the recipient DiD even with no differential because the recipient group starts with a different baseline benefit. A recipient-specific work cost and an equal benefit increase produce the same transition paths in this linear-payoff model when timing and other inputs agree. Neither the chart nor the placebo can identify which of those two mechanisms is operating.</p>
+      </details>
+    </section>
+  </div>
+</main>
+<script src="model16-data.js"></script>
+<script src="dashboard.js"></script>
+<script src="live.js"></script>
+</html>

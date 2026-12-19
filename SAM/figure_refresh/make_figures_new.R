@@ -22,13 +22,14 @@ colours <- c(Australia = "#0D8982", "New Zealand" = "#66CED6")
 palette_samples <- c("Matched recipients" = "#0D8982", "All matched" = "#66CED6",
                      "Initial sample" = "#ED7F00")
 pct <- scales::label_percent(accuracy = 1)
-theme_paper <- function() {
-  theme_e61(legend = "bottom", aspect_ratio = NULL) +
-    theme(legend.direction = "horizontal", panel.grid.minor = element_blank(),
-          axis.text = element_text(size = 9), axis.title = element_text(size = 10),
-          legend.text = element_text(size = 9), plot.caption = element_text(size = 8),
-          plot.title = element_text(size = 11, face = "bold"),
-          plot.margin = margin(6, 9, 6, 9), strip.text = element_text(size = 10, face = "bold"))
+theme_paper <- function() theme_e61(legend = "none", aspect_ratio = NULL)
+
+# Put names inside each panel, above the data, using the package's labels.
+label_series <- function(plot, colours, x, top, spacing, panel = NULL, size = 3.5) {
+  labs <- data.table(label = names(colours), x = rep(x, length(colours)),
+                     y = top - spacing * (seq_along(colours) - 1))
+  plot + theme61::plab(labs$label, x = labs$x, y = labs$y, colour = unname(colours),
+                      panel = panel, size = size, auto_position = FALSE)
 }
 save_chart <- function(name, plot, data, source, width = 5.2, height = 3.25,
                        ext = "pdf", provenance = "source data") {
@@ -38,8 +39,12 @@ save_chart <- function(name, plot, data, source, width = 5.2, height = 3.25,
   if (ext == "pdf") {
     ggplot2::ggsave(path, plot, device = cairo_pdf, width = width, height = height, bg = "white")
   } else {
-    ggplot2::ggsave(path, plot, device = ragg::agg_png, width = width, height = height,
-           dpi = 320, bg = "white")
+    # Render from a vector canvas so PNG text uses the same physical sizing as PDF.
+    svg <- tempfile(fileext = ".svg")
+    on.exit(unlink(svg), add = TRUE)
+    ggplot2::ggsave(svg, plot, device = svglite::svglite, width = width, height = height,
+                   bg = "white")
+    rsvg::rsvg_png(svg, file = path, width = round(width * 320), height = round(height * 320))
   }
   records[[name]] <<- data.table(figure = name, provenance = provenance, data)
   catalogue[[name]] <<- data.table(figure = name, replacement = file,
@@ -97,6 +102,12 @@ rate_chart <- function(name, z, source, outcome = "Job-finding rate", ext = "pdf
            ". ", if (pre_style == "dotted") "Dotted: pre-period mean. Dashed: post-period mean."
            else "Dashed horizontal lines: period means.", "\nSource: ABS and e61.")) + theme_paper()
   if (count > 1) plot <- plot + facet_wrap(~panel, ncol = 2)
+  top <- max(c(z$value, means$value), na.rm = TRUE)
+  x <- min(z$date) + round(as.numeric(max(z$date) - min(z$date)) * .09)
+  for (panel_name in levels(z$panel)) {
+    plot <- label_series(plot, colours, x, top * 1.30, top * .15,
+                         if (count > 1) list(panel = panel_name) else NULL)
+  }
   dat <- rbindlist(list(z[, .(panel, group, date, value, kind)], means, marker_data),
                    use.names = TRUE, fill = TRUE)
   save_chart(name, plot, dat, source, width = if (count > 1) 8 else 5.2,
@@ -135,11 +146,12 @@ for (id in unique(subgroups$figure)) {
              from_pdf = TRUE, marker = "Announcement week")
 }
 
-# Original difference-in-discontinuities display: full source window,
-# cutoff three days after the 19 March reference and linear fits on each side.
+# Original March estimation window and separate linear fits at 22 March
+# (event day 3 relative to the weekly date reference, 19 March).
 for (prefix in c("JFR","SR")) {
   input <- paste0(prefix, "_by_group 1 .csv")
   d <- dcast(read_rates(input), date + event_time ~ group, value.var = "value")
+  d <- d[date >= as.Date("2020-01-16") & date <= as.Date("2020-06-23")]
   d[, gap := Australia - get("New Zealand")]
   for (drop in c(0,2)) {
     z <- if (drop) d[event_time <= 0 | event_time > 14] else copy(d)
@@ -155,6 +167,14 @@ for (prefix in c("JFR","SR")) {
       lines[, side := ifelse(x < 3, "pre", "post")]
     }
     lines[, kind := "fit"]
+    limits <- lines[x == 3][match(c("pre", "post"), side), value]
+    stopifnot(length(limits) == 2L, all(is.finite(limits)))
+    jump <- diff(limits)
+    baseline <- mean(z[event_time < 3, Australia])
+    effect_label <- sprintf("Estimated jump: %+.1f pp (%+.0f%%)", 100 * jump, 100 * jump / baseline)
+    y_range <- range(c(bins$value, lines$value))
+    label_x <- 3 + .035 * diff(range(lines$x))
+    label_y <- y_range[1] - .12 * diff(y_range)
     avg <- mean(z$gap)
     label <- if (prefix == "SR") "Separation-rate gap (pp)" else "Job-finding-rate gap (pp)"
     plot <- ggplot(bins, aes(x, value)) +
@@ -164,14 +184,19 @@ for (prefix in c("JFR","SR")) {
       geom_point(colour = colours[1], size = 1.55) +
       scale_y_continuous(labels = function(x) scales::label_number(accuracy = 1)(100*x)) +
       ggplot2::labs(x = "Days relative to 19 March 2020", y = label,
-           caption = "Points: bin means. Lines: fitted trends.\nSource: ABS and e61.") +
-      theme_paper()
+           caption = paste0("Points: bin means. Lines: fitted trends.\n",
+                            "% relative to the pre-cutoff Australian rate. Source: ABS and e61.")) +
+      theme_paper() +
+      theme61::plab(effect_label, x = label_x, y = label_y,
+                    colour = unname(colours[1]), auto_position = FALSE)
     suffix <- if (!drop) "" else if (prefix == "SR") "_2period_drop" else "2period_drop"
     save_chart(paste0(prefix,"1",suffix), plot,
       rbindlist(list(bins, lines, z[, .(date, x = event_time, value = gap, kind = "weekly input")],
                      data.table(x = 3, kind = "cutoff"),
+                     data.table(x = 3, value = jump, kind = "RDD jump (rate units)"),
+                     data.table(value = baseline, kind = "pre-cutoff Australian rate"),
                      data.table(value = avg, kind = "sample average")), fill = TRUE),
-      paste(input, if (drop) "(first two post weeks excluded)" else "(full)"),
+      paste(input, "16 Jan to 23 Jun 2020", if (drop) "(first two post weeks excluded)" else "(full)"),
       ext = "png")
   }
 }
@@ -196,8 +221,9 @@ for (spec in balances) {
     plot <- ggplot(z, aes(category,value,fill=group)) +
       geom_col(position = "dodge") + scale_fill_manual(values=colours) +
       scale_y_continuous(labels=scales::label_comma()) +
-      ggplot2::labs(x=spec[4], y="People", fill=NULL,caption="Source: ABS and e61.") + theme_paper() +
-      theme(axis.text.x = element_text(size = 8))
+      ggplot2::labs(x=spec[4], y="People", fill=NULL,caption="Source: ABS and e61.") + theme_paper()
+    plot <- label_series(plot, colours, levels(z$category)[1], max(z$value)*1.30,
+                         max(z$value)*.15)
     save_chart(id, plot, z, paste(spec[2], field))
   }
   if (length(spec) == 5) {
@@ -212,7 +238,9 @@ for (spec in balances) {
       geom_col(position="dodge") + scale_fill_manual(values=palette_samples) +
       scale_y_continuous(labels=pct) + ggplot2::labs(x=spec[4],y="Share of sample",fill=NULL,
           caption="Source: ABS and e61.") +
-      theme_paper() + theme(axis.text.x=element_text(size=8))
+      theme_paper()
+    plot <- label_series(plot, palette_samples, levels(z$category)[1],
+                         max(z$value)*1.47, max(z$value)*.15)
     save_chart(spec[5], plot, z, paste(spec[2], "pooled counts normalised within sample"),
                width=6.4)
   }
@@ -263,18 +291,22 @@ for (z in list(left,right))
   z[, response := ifelse(sep_amplitude > .2,"Reference amplitude","Lower amplitude")]
 targets <- data.table(outcome=c("Job finding","Separation"),value=c(-1.71,3.72))
 make_model_plot <- function(z,y,title) {
-  ggplot(z,aes(common_pct_wage,value,colour=outcome,linetype=response)) +
+  model_colours <- c("Job finding"="#0D8982",Separation="#ED7F00")
+  p <- ggplot(z,aes(common_pct_wage,value,colour=outcome,linetype=response)) +
     geom_line(linewidth=.75) + geom_point(size=1.7) +
-    scale_colour_manual(values=c("Job finding"="#0D8982",Separation="#ED7F00")) +
+    scale_colour_manual(values=model_colours) +
     scale_linetype_manual(values=c("Reference amplitude"="solid","Lower amplitude"="dashed")) +
     scale_x_continuous(breaks=seq(0,30,5)) +
-    ggplot2::labs(x="Common work cost (% of wage)",y=y,title=title,colour=NULL,linetype=NULL) + theme_paper()
+    scale_y_continuous(expand = expansion(mult = c(.05, .12))) +
+    ggplot2::labs(x="Common work cost (% of wage)",y=y,title=title,
+      caption="Solid: reference amplitude. Dashed: lower amplitude.") + theme_paper()
+  span <- diff(range(z$value))
+  label_series(p,model_colours,1,max(z$value)+.32*span,.15*span)
 }
 p1 <- make_model_plot(left,"Predicted recipient DiD (pp)","Shared work cost alone") +
   geom_hline(data=targets,aes(yintercept=value,colour=outcome),linetype="dotted",show.legend=FALSE)
 p2 <- make_model_plot(right,"Additional recipient cost (% of wage)","Recipient-specific tipping points")
-save_chart("model16_common_work_cost", (p1+p2+plot_layout(guides="collect")) &
-  theme(legend.position="bottom"), rbindlist(list(
+save_chart("model16_common_work_cost", p1+p2, rbindlist(list(
     left[,kind:="shared shock"],right[,kind:="recipient tipping point"],
     targets[,kind:="observed recipient DiD"]),fill=TRUE),
   "common_cost_baseline.csv; common_cost_tipping_points.csv",width=9.0,height=4.0)
@@ -296,8 +328,20 @@ plot <- ggplot(z,aes(wedge_pct_wage,value,colour=group)) +
   geom_vline(data=bound,aes(xintercept=x),colour="grey50",linetype="dotted") +
   geom_line(linewidth=.75) +
   facet_grid(panel~outcome,scales="free_y") +
+  scale_y_continuous(expand = expansion(mult = c(.05, .12))) +
   scale_colour_manual(values=c("Recipient DiD"="#ED7F00","Placebo DiD"="#0D8982")) +
-  ggplot2::labs(x="Additional work cost (% of wage)",y="Predicted DiD (pp)",colour=NULL) + theme_paper()
+  ggplot2::labs(x="Additional work cost (% of wage)",y="Predicted DiD (pp)",
+    caption="Dashed: observed recipient DiD. Shading: placebo estimate +/- 1.96 IID standard errors.") +
+  theme_paper()
+for (panel_name in unique(z$panel)) {
+  for (outcome_name in unique(z$outcome)) {
+    # facet_grid shares y ranges across the columns in each row.
+    span <- diff(range(z[panel == panel_name, value]))
+    plot <- label_series(plot, c("Recipient DiD"="#ED7F00","Placebo DiD"="#0D8982"),
+                         -59, max(z[panel == panel_name,value])+.3*span,.15*span,
+                         list(panel=panel_name,outcome=outcome_name))
+  }
+}
 save_chart("model16_differential_profiles",plot,rbindlist(list(
   z[,kind:="model profile"],targets[,kind:="data and placebo band"],
   bound[,kind:="original NZ bound"]),fill=TRUE),

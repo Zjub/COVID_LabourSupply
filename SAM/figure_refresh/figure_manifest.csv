@@ -12,10 +12,10 @@ JFR_panel_age,JFR_panel_age_new.pdf,Original manuscript figure JFR_panel_age.pdf
 JFR_panel_income,JFR_panel_income_new.pdf,Original manuscript figure JFR_panel_income.pdf,original PDF vectors (rounded)
 JFR_panel_region,JFR_panel_region_new.pdf,Original manuscript figure JFR_panel_region.pdf,original PDF vectors (rounded)
 JFR_panel_states,JFR_panel_states_new.pdf,Original manuscript figure JFR_panel_states.pdf,original PDF vectors (rounded)
-JFR1,JFR1_new.png,JFR_by_group 1 .csv (full),source data
-JFR12period_drop,JFR12period_drop_new.png,JFR_by_group 1 .csv (first two post weeks excluded),source data
-SR1,SR1_new.png,SR_by_group 1 .csv (full),source data
-SR1_2period_drop,SR1_2period_drop_new.png,SR_by_group 1 .csv (first two post weeks excluded),source data
+JFR1,JFR1_new.png,JFR_by_group 1 .csv 16 Jan to 23 Jun 2020 (full),source data
+JFR12period_drop,JFR12period_drop_new.png,JFR_by_group 1 .csv 16 Jan to 23 Jun 2020 (first two post weeks excluded),source data
+SR1,SR1_new.png,SR_by_group 1 .csv 16 Jan to 23 Jun 2020 (full),source data
+SR1_2period_drop,SR1_2period_drop_new.png,SR_by_group 1 .csv 16 Jan to 23 Jun 2020 (first two post weeks excluded),source data
 Age,Age_new.pdf,age_balance.csv result_data,source data
 Age_full,Age_full_new.pdf,age_balance.csv matched_data,source data
 Age_prop,Age_prop_new.pdf,age_balance.csv pooled counts normalised within sample,source data
