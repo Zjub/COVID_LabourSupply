@@ -1,0 +1,90 @@
+\documentclass[12pt]{article}
+% Main document for the December revision. Compile from the project root.
+\usepackage{adjustbox, amsmath, amssymb, authblk, booktabs, caption, amsthm, bbm, array, chngcntr, graphicx, epsfig, multirow, epstopdf, rotating, pdflscape, setspace, subcaption, ragged2e, import, lmodern, lscape, booktabs, threeparttablex, changepage, eurosym, geometry, lscape, multirow, rotating, tabularx, url}
+\usepackage{ragged2e}
+
+\usepackage{threeparttable}
+
+% --- citations -------------------------------------------------
+\usepackage[round,authoryear]{natbib}   % <- authoryear forces author–date mode
+\bibliographystyle{plainnat}            % or agsm, apalike, abbrvnat, chicago …
+% ---------------------------------------------------------------
+
+\usepackage[colorlinks=true, linkcolor=blue, citecolor=blue, urlcolor=blue]{hyperref}
+\setlength{\parindent}{0pt}
+\usepackage{parskip}
+\usepackage[english]{babel}
+\usepackage{subcaption}
+%\bibliographystyle{authordate1}
+\usepackage{comment}
+% Watermark: “Work in progress – do not cite”
+\usepackage[%
+  scale=0.25,          % overall size of the watermark
+  angle=45,            % text angle
+  color=gray!35,       % lighter = bigger number (e.g., gray!20 is very light)
+  xcoord=0,            % horizontal adjust (0 = centered)
+  ycoord=0             % vertical adjust (0 = centered)
+]{draftwatermark}
+
+\SetWatermarkText{%
+  \parbox{20cm}{\centering\bfseries Work in progress\\Do not cite}%
+}
+
+\title{Labour Market Effects of the COVID Supplement}
+\author{Erin Clarke\thanks{%
+e61 Institute, e-mail: \texttt{erin.clarke@e61.in}}, Matt Nolan\thanks{%
+e61 Institute, Corresponding author -- e-mail: \texttt{matt.nolan@e61.in}}, Ali Vergili\thanks{%
+University of Technology Sydney, e-mail: \texttt{aliyasin.vergili@uts.edu.au}}}
+\date{\today}
+\onehalfspacing
+\begin{document}
+\maketitle
+\begin{center}
+\vspace{-.5cm}
+    PRELIMINARY AND INCOMPLETE. PLEASE DO NOT CIRCULATE.
+\end{center}
+
+\begin{abstract}
+We study job finding and separation around the announcement of Australia's 2020 JobSeeker Coronavirus Supplement, which nearly doubled the base unemployment benefit. Using linked administrative data, we compare Australian JobSeeker recipients with matched New Zealand citizens living in Australia who were ineligible for JobSeeker. In the selected study sample, weekly job finding fell by 1.71 percentage points relative to the comparison group, similar to the 1.69-point discontinuity estimated at the announcement. Separation rose by 3.72 points, but the estimate falls to 2.60 points when we allow the groups to respond differently in the first month of JobKeeper. Estimates for matched non-recipients are small and imprecise. In a calibrated search-and-matching model, a shared increase in pandemic work costs can reproduce the separation gap under some assumptions but is less able to account for the job-finding decline. A sufficiently large recipient-specific increase in work costs can nevertheless mimic the effect of the Supplement. The evidence is therefore stronger for a relative decline in job finding than for the size or cause of the increase in separation.
+
+\end{abstract}
+
+
+\justifying
+
+\input{December paper draft/Abstract and Paper drafts/LEW 2025/Introduction}
+
+\input{December paper draft/Abstract and Paper drafts/LEW 2025/Institutional}
+%EC  : copied in, need to restructure & add extra context
+\input{December paper draft/Abstract and Paper drafts/LEW 2025/Data}
+
+\input{December paper draft/Abstract and Paper drafts/LEW 2025/Empirical Methodology}
+% AV: Already in the note
+\input{December paper draft/Abstract and Paper drafts/LEW 2025/Empirical results}
+% AV: just start writing up as we go
+\input{December paper draft/Abstract and Paper drafts/LEW 2025/Robustness Checks}
+
+\input{December paper draft/Abstract and Paper drafts/LEW 2025/Structural_16}
+
+\input{December paper draft/Abstract and Paper drafts/LEW 2025/Conclusion}
+
+\newpage
+
+% \nocite{*}
+\bibliography{references}
+
+\clearpage
+\newpage
+
+
+
+
+\input{December paper draft/Abstract and Paper drafts/LEW 2025/Appendix}
+\input{December paper draft/Abstract and Paper drafts/LEW 2025/Empirical_Cohort_Appendix}
+\input{December paper draft/Abstract and Paper drafts/LEW 2025/Structural_16_Appendix}
+
+
+
+
+\end{document}
+

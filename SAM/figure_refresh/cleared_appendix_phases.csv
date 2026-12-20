@@ -1,0 +1,9 @@
+outcome,phase,change,weeks
+Job finding,Pre-announcement,-6.66133814775094e-17,10
+Job finding,First post week,-1.27085155313188,1
+Job finding,First JobKeeper month,-1.68176853763273,5
+Job finding,Subsequent weeks,-1.77522470787836,8
+Separation,Pre-announcement,4.44089209850063e-17,10
+Separation,First post week,1.6436418471772,1
+Separation,First JobKeeper month,5.74224771899122,5
+Separation,Subsequent weeks,2.72054620487837,8

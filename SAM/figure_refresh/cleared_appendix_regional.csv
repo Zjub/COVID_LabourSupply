@@ -1,0 +1,9 @@
+region,outcome,sample,june,july
+VIC,Job finding,Recipients,0.0604970598367332,0.375705035140795
+VIC,Job finding,Non-recipients,-1.0179806776429,-1.22706245689233
+VIC,Separation,Recipients,-1.91573889825231,-1.90090046438606
+VIC,Separation,Non-recipients,-0.0606491388752643,-0.125507119982933
+nonVIC,Job finding,Recipients,-0.167408905988154,0.258619311115055
+nonVIC,Job finding,Non-recipients,-1.00939300412954,-1.06663507803671
+nonVIC,Separation,Recipients,-2.29948376499545,-2.24725447706329
+nonVIC,Separation,Non-recipients,0.300700890217552,0.217996224735467

@@ -1,0 +1,5 @@
+panel,outcome,weeks,estimate,iid_se
+Recipient panel,Job finding,24,-0.226614993218447,0.805241921138912
+Recipient panel,Separation,24,-0.756678784774727,0.551493481482378
+Non-recipient panel,Job finding,24,-0.732614947388329,1.04909856031629
+Non-recipient panel,Separation,24,0.0687693938134004,0.57220448795721

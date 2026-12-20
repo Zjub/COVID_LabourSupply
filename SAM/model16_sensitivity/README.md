@@ -23,3 +23,9 @@ Model 16 uses linear flow utility over the relevant payoff range. Raising the no
 ## Reproduce
 
 Run Julia with `run_sensitivity.jl`. The optional first argument points to `16_three_agent_toy_model.jl`, and the second specifies the output directory. Run `plot_profiles.py` with Python and matplotlib to render the results in the default output directory.
+
+## Held-out outcome and timing checks
+
+From the SAM folder, run `julia --threads=4 model16_sensitivity/run_prediction_checks.jl` and then `Rscript model16_sensitivity/check_prediction_timing.R`. The first script saves `prediction_checks_cross_outcome.csv` and `prediction_checks_model_weeks.csv`; the second uses the cleared weekly series bundled for the paper figures and saves `prediction_checks_timing.csv`.
+
+The four separation amplitudes are fixed without targeting recipient separation. At each common cost, the Supplement-on benchmark targets neither recipient DiD; the Supplement-off benchmark chooses a recipient wedge to match job finding and predicts separation. Both use the same shared parameters within a setting. The timing script aligns event day 7 with the first simulated shock week and reproduces the paper's RDD point estimates on the observed weekly series before applying the same linear fits to simulated rates. The timing exercise is a comparison with untargeted features of the same series, not independent data.
