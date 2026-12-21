@@ -1,0 +1,17 @@
+Command: C:\PROGRA~1\R\R-45~1.2\bin\x64\Rterm.exe --no-echo --no-restore --vanilla --file=december_referee_review/work/challenge/check_from_release.R --args C:/Users/OEM/Documents/GitHub/TVHENZ/e61 Projects/COVID Aust NZ/initial_RDD december_referee_review/work/challenge 
+JFR cells 48 DiD -1.705821 DDD descriptive -1.597177 
+  Post excluding JK-month -1.719183 
+  Calendar RD cases full/donut28not/short = 1 pre/post 10 13 jump -1.689949 
+  Calendar RD cases full/donut28not/short = 2 pre/post 10 11 jump -1.483274 
+  Calendar RD cases full/donut28not/short = 3 pre/post 4 4 jump -1.023373 
+SR cells 48 DiD 3.722804 DDD descriptive 4.079469 
+  Post excluding JK-month 2.60089 
+  Calendar RD cases full/donut28not/short = 1 pre/post 10 13 jump 5.063609 
+  Calendar RD cases full/donut28not/short = 2 pre/post 10 11 jump 7.131449 
+  Calendar RD cases full/donut28not/short = 3 pre/post 4 4 jump 0.3447901 
+regional VIC_July_JFR.csv 2020-06-23 estimate in pp 0.05670987 
+regional VIC_July_JFR.csv 2020-06-25 estimate in pp 0.06049706 
+regional VIC_July_JFR.csv 2020-07-21 estimate in pp 0.375705 
+regional nonVIC_July_JFR.csv 2020-06-23 estimate in pp -0.3531018 
+regional nonVIC_July_JFR.csv 2020-06-25 estimate in pp -0.1674089 
+regional nonVIC_July_JFR.csv 2020-07-21 estimate in pp 0.2586193 

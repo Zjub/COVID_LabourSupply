@@ -1,0 +1,172 @@
+
+RD version 2.2 JFR 
+      left    right
+h 17.93920 17.93920
+b 31.42767 31.42767
+[1] 3 2
+      left    right
+h 15.33616 15.33616
+b 31.42767 31.42767
+[1] 2 2
+
+RD version 2.2 SR 
+      left    right
+h 23.14849 23.14849
+b 38.13096 38.13096
+[1] 3 3
+      left    right
+h 19.78957 19.78957
+b 38.13096 38.13096
+[1] 3 3
+    outcome                                           spec    estimate
+     <char>                                         <char>       <num>
+ 1:     JFR                                 2020 recipient -1.70582085
+ 2:     JFR                2020 recipient weekly-gap HAC 0 -1.70582085
+ 3:     JFR                2020 recipient weekly-gap HAC 1 -1.70582085
+ 4:     JFR                2020 recipient weekly-gap HAC 2 -1.70582085
+ 5:     JFR                2020 recipient weekly-gap HAC 3 -1.70582085
+ 6:     JFR                                 2022 recipient -0.22661499
+ 7:     JFR                2022 recipient weekly-gap HAC 0 -0.22661499
+ 8:     JFR                2022 recipient weekly-gap HAC 1 -0.22661499
+ 9:     JFR                2022 recipient weekly-gap HAC 2 -0.22661499
+10:     JFR                2022 recipient weekly-gap HAC 3 -0.22661499
+11:     JFR                              2020 nonrecipient -0.10864389
+12:     JFR             2020 nonrecipient weekly-gap HAC 0 -0.10864389
+13:     JFR             2020 nonrecipient weekly-gap HAC 1 -0.10864389
+14:     JFR             2020 nonrecipient weekly-gap HAC 2 -0.10864389
+15:     JFR             2020 nonrecipient weekly-gap HAC 3 -0.10864389
+16:     JFR                              2022 nonrecipient -0.73261495
+17:     JFR             2022 nonrecipient weekly-gap HAC 0 -0.73261495
+18:     JFR             2022 nonrecipient weekly-gap HAC 1 -0.73261495
+19:     JFR             2022 nonrecipient weekly-gap HAC 2 -0.73261495
+20:     JFR             2022 nonrecipient weekly-gap HAC 3 -0.73261495
+21:     JFR        recipient minus nonrecipient weekly gap -1.59717696
+22:     JFR                         JobKeeper rest of post -1.71918325
+23:     JFR               JobKeeper differential increment  0.03741471
+24:     JFR                   midpoint placebo in pre only  0.06063053
+25:     JFR                            pre slope pp / week -0.02074458
+26:     JFR                                   RD RBC mserd  0.49211860
+27:     JFR                                   RD RBC cerrd  0.85180054
+28:     JFR RD calendar separate linear: drop 0 window Inf -1.68994899
+29:     JFR  RD calendar separate linear: drop 0 window 42 -1.03309354
+30:     JFR  RD calendar separate linear: drop 0 window 28 -1.02337350
+31:     JFR RD calendar separate linear: drop 2 window Inf -1.48327376
+32:     JFR  RD calendar separate linear: drop 2 window 42 -0.53652890
+33:     JFR  RD calendar separate linear: drop 2 window 28  0.97442455
+34:     JFR                   weekly-gap ending 2020-06-23 -1.59149796
+35:     JFR                   weekly-gap ending 2020-06-30 -1.70582085
+36:     JFR                   weekly-gap ending 2020-07-16 -1.92737942
+37:      SR                                 2020 recipient  3.72280358
+38:      SR                2020 recipient weekly-gap HAC 0  3.72280358
+39:      SR                2020 recipient weekly-gap HAC 1  3.72280358
+40:      SR                2020 recipient weekly-gap HAC 2  3.72280358
+41:      SR                2020 recipient weekly-gap HAC 3  3.72280358
+42:      SR                                 2022 recipient -0.75667878
+43:      SR                2022 recipient weekly-gap HAC 0 -0.75667878
+44:      SR                2022 recipient weekly-gap HAC 1 -0.75667878
+45:      SR                2022 recipient weekly-gap HAC 2 -0.75667878
+46:      SR                2022 recipient weekly-gap HAC 3 -0.75667878
+47:      SR                              2020 nonrecipient -0.35666574
+48:      SR             2020 nonrecipient weekly-gap HAC 0 -0.35666574
+49:      SR             2020 nonrecipient weekly-gap HAC 1 -0.35666574
+50:      SR             2020 nonrecipient weekly-gap HAC 2 -0.35666574
+51:      SR             2020 nonrecipient weekly-gap HAC 3 -0.35666574
+52:      SR                              2022 nonrecipient  0.06876939
+53:      SR             2022 nonrecipient weekly-gap HAC 0  0.06876939
+54:      SR             2022 nonrecipient weekly-gap HAC 1  0.06876939
+55:      SR             2022 nonrecipient weekly-gap HAC 2  0.06876939
+56:      SR             2022 nonrecipient weekly-gap HAC 3  0.06876939
+57:      SR        recipient minus nonrecipient weekly gap  4.07946932
+58:      SR                         JobKeeper rest of post  2.60089017
+59:      SR               JobKeeper differential increment  3.14135755
+60:      SR                   midpoint placebo in pre only  0.42064941
+61:      SR                            pre slope pp / week  0.09605484
+62:      SR                                   RD RBC mserd -0.94574692
+63:      SR                                   RD RBC cerrd -1.11309914
+64:      SR RD calendar separate linear: drop 0 window Inf  5.06360943
+65:      SR  RD calendar separate linear: drop 0 window 42  3.46812682
+66:      SR  RD calendar separate linear: drop 0 window 28  0.34479009
+67:      SR RD calendar separate linear: drop 2 window Inf  7.13144867
+68:      SR  RD calendar separate linear: drop 2 window 42 10.21327314
+69:      SR  RD calendar separate linear: drop 2 window 28  5.88808378
+70:      SR                   weekly-gap ending 2020-06-23  3.88079992
+71:      SR                   weekly-gap ending 2020-06-30  3.72280358
+72:      SR                   weekly-gap ending 2020-07-16  3.49576159
+    outcome                                           spec    estimate
+     <char>                                         <char>       <num>
+            se     n total_variance_share           lo         hi
+         <num> <int>                <num>        <num>      <num>
+ 1: 0.81870451    48         0.2935736598  -3.08143270 -0.3302090
+ 2: 0.32789848    24                   NA  -2.26886987 -1.1427718
+ 3: 0.29634061    24                   NA  -2.21468046 -1.1969612
+ 4: 0.24363896    24                   NA  -2.12418413 -1.2874576
+ 5: 0.23987373    24                   NA  -2.11771868 -1.2939230
+ 6: 0.80524192    48         0.0484123586  -1.57960661  1.1263766
+ 7: 0.46116406    24                   NA  -1.01850027  0.5652703
+ 8: 0.46401302    24                   NA  -1.02339233  0.5701623
+ 9: 0.44542377    24                   NA  -0.99147191  0.5382419
+10: 0.45545820    24                   NA  -1.00870249  0.5554725
+11: 1.32176820    48         0.0152316458  -2.32951844  2.1122307
+12: 0.24647830    24                   NA  -0.53188271  0.3145949
+13: 0.26052573    24                   NA  -0.55600418  0.3387164
+14: 0.26592611    24                   NA  -0.56527742  0.3479896
+15: 0.27793036    24                   NA  -0.58589044  0.3686027
+16: 1.04909856    48         0.0108577550  -2.49534180  1.0301119
+17: 0.16746379    24                   NA  -1.02017446 -0.4450554
+18: 0.17898965    24                   NA  -1.03996602 -0.4252639
+19: 0.18166316    24                   NA  -1.04455683 -0.4206731
+20: 0.18129891    24                   NA  -1.04393135 -0.4212985
+21: 0.51517530    24                   NA           NA         NA
+22: 0.88927603    48                   NA           NA         NA
+23: 1.07954015    48                   NA           NA         NA
+24: 0.58416550    10                   NA           NA         NA
+25: 0.10149395    10                   NA           NA         NA
+26: 1.74249356     5                   NA  -2.54946748  4.2809817
+27: 1.75754552     4                   NA  -2.21945288  4.6699990
+28: 0.61595324    23                   NA           NA         NA
+29: 0.86697930    12                   NA           NA         NA
+30: 1.39478750     8                   NA           NA         NA
+31: 0.72511050    21                   NA           NA         NA
+32: 1.46335997    10                   NA           NA         NA
+33: 4.74105688     6                   NA           NA         NA
+34: 0.29568898    23                   NA           NA         NA
+35: 0.31527953    24                   NA           NA         NA
+36: 0.40935027    27                   NA           NA         NA
+37: 1.40440729    48         0.2478688886   1.36307634  6.0825308
+38: 0.51594981    24                   NA   2.83684327  4.6087639
+39: 0.66144630    24                   NA   2.58700478  4.8586024
+40: 0.72977630    24                   NA   2.46967231  4.9759348
+41: 0.75002515    24                   NA   2.43490212  5.0107050
+42: 0.55149348    48         0.0493699362  -1.68331466  0.1699571
+43: 0.26635875    24                   NA  -1.21405521 -0.2993024
+44: 0.18784319    24                   NA  -1.07923266 -0.4341249
+45: 0.19461107    24                   NA  -1.09085409 -0.4225035
+46: 0.16097316    24                   NA  -1.03309294 -0.4802646
+47: 1.00206266    48         0.0022395683  -2.04036146  1.3270300
+48: 0.09783349    24                   NA  -0.52465998 -0.1886715
+49: 0.08835622    24                   NA  -0.50838612 -0.2049454
+50: 0.08303216    24                   NA  -0.49924395 -0.2140875
+51: 0.06349895    24                   NA  -0.46570260 -0.2476289
+52: 0.57220449    48         0.0008868376  -0.89266574  1.0302045
+53: 0.08996103    24                   NA  -0.08570668  0.2232455
+54: 0.08035145    24                   NA  -0.06920564  0.2067444
+55: 0.06265842    24                   NA  -0.03882416  0.1763629
+56: 0.05517541    24                   NA  -0.02597474  0.1635135
+57: 0.61862452    24                   NA           NA         NA
+58: 0.99988859    48                   NA           NA         NA
+59: 1.21381871    48                   NA           NA         NA
+60: 0.24725681    10                   NA           NA         NA
+61: 0.03700726    10                   NA           NA         NA
+62: 6.73907851     6                   NA -15.64380915 10.7728932
+63: 6.95552181     6                   NA -16.05482870 11.2103158
+64: 1.04650831    23                   NA           NA         NA
+65: 1.93511736    12                   NA           NA         NA
+66: 1.30637625     8                   NA           NA         NA
+67: 0.70060764    21                   NA           NA         NA
+68: 1.05567380    10                   NA           NA         NA
+69: 0.47765803     6                   NA           NA         NA
+70: 0.59262407    23                   NA           NA         NA
+71: 0.60019180    24                   NA           NA         NA
+72: 0.57115392    27                   NA           NA         NA
+            se     n total_variance_share           lo         hi
+         <num> <int>                <num>        <num>      <num>

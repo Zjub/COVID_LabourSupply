@@ -1,0 +1,11 @@
+record_type,spec_id,estimand_id,design,outcome,treatment,sample,estimator,n_obs,n_clusters,published_estimate,published_se,source_cell,estimate,std_error,p_value,ci_low,ci_high,method,seed,state,validity,row_role,artifact,notes
+RES,E1,job_finding,DiD,Job finding,Announcement,Selected recipient comparison,OLS,48,, -1.71,0.82,Table 3 p. 17,-1.70582,0.81870,,,,IID cells,,done,clean,rebuttal,work/logs/empirical_review.log,pp
+RES,E1,separation,DiD,Separation,Announcement,Selected recipient comparison,OLS,48,,3.72,1.40,Table 4 p. 18,3.72280,1.404,,,,IID cells,,done,clean,rebuttal,work/logs/empirical_review.log,pp
+RES,E2,separation,DiD,Separation,Announcement,Selected recipient comparison,OLS,,,2.60,,Table 11,2.601,,,,,Separate April phase,,done,clean,rebuttal,work/logs/empirical_review.log,pp
+RES,E3,job_finding,RDD in time,Job finding,Announcement,Selected recipient comparison,Two linear fits,,,-1.69,,p. 30,-1.68995,,,,,Weekly gaps,,done,clean,rebuttal,work/logs/empirical_review.log,pp
+RES,E3,separation,RDD in time,Separation,Announcement,Selected recipient comparison,Two linear fits,,,5.06,,p. 30,5.06361,,,,,Weekly gaps,,done,clean,rebuttal,work/logs/empirical_review.log,pp
+RES,M1,threshold,Model,Work cost,No Supplement,Reference scenario,Inversion,,,19.7,,Table 12,19.652832,,,,,Central point target,,done,clean,rebuttal,work/logs/model_threshold_audit.log,Percent wage not probability points
+RES,M2,held_out,Model,Separation,Supplement on,10 percent common cost and 0.15 amplitude,Simulation,,,4.58,,Table A8,4.58109,,,,,Held-out,,done,clean,rebuttal,work/logs/model_predictions.log,pp
+RES,M3,timing,Model,Separation,Supplement on,10 percent common cost and 0.15 amplitude,Simulated post slope,,,0.00,,Table A9,0,,,,,Post slope,,done,clean,rebuttal,work/logs/model_timing.log,pp per week
+RES,M4,equivalence,Model,Transition paths,Equal-sized shifters,Reference settings,Path comparison,,,,,p. 43,,,,,,Equivalence,,done,clean,rebuttal,work/logs/model_equivalence.log,Maximum discrepancy at machine precision
+RES,B1,predetermined,DiD,Transitions,Announcement,Predefined cohorts,Not estimated,,,,,Table 5,,,,,,,,BLOCKED,invalid,rebuttal,analysis/code-and-data/source-coverage.csv,Secure environment and pending results

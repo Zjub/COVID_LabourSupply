@@ -1,0 +1,2950 @@
+
+=== PDF page 1 ===
+Work
+in
+progress
+Do not
+cite
+Labour Market Effects of the COVID Supplement
+Erin Clarke∗, Matt Nolan†, Ali Vergili‡
+December 19, 2026
+PRELIMINARY AND INCOMPLETE. PLEASE DO NOT CIRCULATE.
+Abstract
+We study job finding and separation around the announcement of Aus-
+tralia’s 2020 JobSeeker Coronavirus Supplement, which nearly doubled the
+base unemployment benefit. Using linked administrative data, we compare
+Australian JobSeeker recipients with matched New Zealand citizens living in
+Australia who were ineligible for JobSeeker.
+In the selected study sample,
+weekly job finding fell by 1.71 percentage points relative to the comparison
+group, similar to the 1.69-point discontinuity estimated at the announcement.
+Separation rose by 3.72 points, but the estimate falls to 2.60 points when we
+allow for a separate differential shift in the first month of JobKeeper. Esti-
+mates for matched non-recipients are small and imprecise. In the reference
+search-and-matching calibration, even if pandemic work costs rose by 20 per-
+cent of wages for both groups, explaining the job-finding decline without the
+Supplement requires a further increase for Australian recipients relative to
+their New Zealand counterparts equivalent to 19.7 percent of wages. Overall,
+the evidence is more supportive of a Supplement-related decline in job finding
+than of a well-determined effect on separation.
+∗e61 Institute, e-mail: erin.clarke@e61.in
+†e61 Institute, Corresponding author – e-mail: matt.nolan@e61.in
+‡University of Technology Sydney, e-mail: aliyasin.vergili@uts.edu.au
+1
+
+=== PDF page 2 ===
+Work
+in
+progress
+Do not
+cite
+1
+Introduction
+The COVID-19 pandemic triggered unprecedented economic disruption globally,
+prompting governments to implement exceptional fiscal responses to support house-
+holds and businesses. A key element of these responses was the expansion of unem-
+ployment insurance benefits, which raised important questions about the trade-offs
+between providing income support and maintaining labour market incentives. While
+enhanced benefits cushioned income shocks during a period of severe health risk and
+economic uncertainty, they may have also influenced labour supply decisions in ways
+that merit careful empirical investigation.
+This paper examines Australia’s temporary expansion of unemployment benefits
+during COVID-19. The JobSeeker Coronavirus Supplement increased the standard
+payment by AU$550 per fortnight. We use differences in access to JobSeeker among
+Australian and New Zealand citizens living in Australia to study how weekly em-
+ployment transitions changed around the announcement.
+In the matched sample, the weekly job-finding rate of Australian JobSeeker re-
+cipients fell by 1.71 percentage points relative to the New Zealand comparison group.
+The separation rate rose by 3.72 percentage points relative to that group. Allowing
+the groups to move differently in the first month of JobKeeper reduces the esti-
+mated separation gap to 2.60 points. The relative decline in job finding is similar
+in the baseline and announcement-date specifications, while the magnitude of the
+separation increase is more sensitive to the specification.
+Our research contributes to a substantial literature on the labour market effects
+of unemployment insurance generosity. The theoretical foundations of job search
+models (McCall, 1970; Mortensen, 1970; Diamond, 1982; Pissarides, 2000) estab-
+lish that higher unemployment benefits may increase reservation wages and reduce
+search intensity, potentially lengthening unemployment durations. Empirical work
+has generally confirmed these predictions, with most studies finding elasticities of un-
+employment duration with respect to benefit levels ranging from 0.3 to 0.6 (Schmieder
+and Von Wachter, 2016). These effects operate through two main channels: reduced
+2
+
+=== PDF page 3 ===
+Work
+in
+progress
+Do not
+cite
+job-finding rates as workers search less intensively or become more selective (Mari-
+nescu and Skandalis, 2021), and potentially increased separation rates as the value
+of unemployment rises relative to employment (Hayward et al., 2025).
+However, the applicability of these findings to severe economic downturns – par-
+ticularly those accompanied by public health emergencies – remains an open ques-
+tion. Several studies of the COVID-19 period in the United States found limited
+disincentive effects from expanded benefits (Marinescu et al., 2021), though others
+documented non-trivial responses (Ganong et al., 2024). In the Australian context,
+this appeared to be confirmed by public data at the time, as the rate of job finding
+during 2020 was similar to previous years, suggesting increased benefits did not influ-
+ence labour supply behaviour (Borland, 2020). The unique nature of the pandemic,
+with its combination of severe health risks and mandated economic shutdowns, may
+have fundamentally altered the relationship between benefit generosity and labour
+supply decisions in ways that warrant careful investigation.
+Australia’s flat-rate unemployment benefit creates variation in replacement rates
+across recipients.
+The Supplement nearly doubled the base payment.
+The New
+Zealand citizens in our comparison sample were ineligible for JobSeeker while living
+in the same country as Australian recipients.
+We match Australian JobSeeker recipients with New Zealand citizens on observed
+characteristics and compare their outcomes using difference-in-differences. We also
+examine Australian non-recipients and their matched New Zealand counterparts, and
+explore whether job-finding patterns differ between Victoria and the rest of Australia
+around the return of mutual obligations.
+The paper contributes evidence on both entry into payroll employment and exit
+from it during a large temporary benefit expansion. The separation margin is par-
+ticularly relevant because policy can change the value of remaining in work as well
+as the incentive to find a job.
+A causal interpretation requires that the matched groups would have experienced
+similar changes in the absence of the policy. Matching addresses observable differ-
+3
+
+=== PDF page 4 ===
+Work
+in
+progress
+Do not
+cite
+ences. Differential exposure to pandemic disruptions and selection into the study
+cohort remain important for interpreting the estimates.
+We use a three-group search-and-matching model to examine how a shared pan-
+demic environment, a change in benefit generosity and a possible differential response
+can produce the observed gaps. The model’s decomposition depends on how benefit
+incentives and pandemic conditions enter the transition equations.
+The analysis speaks to how temporary income support can interact with employ-
+ment transitions during disruption. We focus on the transitions of the matched study
+population.
+The remainder of this paper is organised as follows. Section 2 provides insti-
+tutional background. Sections 3 and 4 describe the data and design. Sections 5
+and 6 present the empirical results and robustness checks. Section 7 interprets the
+transition estimates using the model, and Section 8 concludes.
+2
+Institutional Setting
+This section outlines the institutional setting relevant to our analysis. We begin
+with a brief overview of Australia’s benefit system in Section 2.1. Section 2.2 then
+provides a detailed account of changes to the primary unemployment benefit during
+the COVID-19 pandemic, alongside other key COVID policy responses discussed in
+Section 2.3. Finally, Section 2.4 explains why the design of Australia’s benefit system
+makes New Zealanders a strong control group for our analysis.
+2.1
+Australia’s Benefit System
+For individuals who experience temporary job loss, Australia has a three-tier income
+support system: a primary payment (i.e. the JobSeeker Payment), a second tier
+of means tested family payments (i.e. Family Tax Benefit A), and a third tier of
+4
+
+=== PDF page 5 ===
+Work
+in
+progress
+Do not
+cite
+supplements (i.e. Energy Supplement, Commonwealth Rent Assistance).1
+As shown in Clarke and Nolan (2023), in Australia approximately a third of
+unemployed individuals receive the JobSeeker payment and nearly half receive some
+form of income support. As these payments are means and asset tested, exclusions
+are usually based on the individual being deemed to have suﬀicient assets or a partner
+with suﬀicient earnings to support the household.
+During COVID both the payment rate and these exclusion criteria were adjusted
+due to the nature of the crisis. We describe this in greater detail below.
+2.2
+Changes to Income Support during 2020
+In response to the economic challenges presented by the COVID-19 pandemic, the
+Australian government implemented several temporary income support measures
+in 2020. These measures aimed to support individuals and businesses affected by
+widespread economic disruptions, particularly those who experienced job losses or
+reduced work hours. Together, these programs formed a comprehensive social pro-
+tection response, offering immediate financial relief in an effort to reduce the broader
+economic impact of the pandemic on both individuals and businesses in Australia.
+The main income support programs introduced or adjusted were the JobSeeker Pay-
+ment, Coronavirus Supplement, JobKeeper Payment, Economic Support Payment
+and Early Release of Superannuation. Each is detailed below.
+2.2.1
+JobSeeker Payment
+The JobSeeker Payment (known as NewStart up until the 20th of March 2020) is
+Australia’s main unemployment benefit. It provides financial support to individuals
+aged 22 to age pension age who are actively seeking employment or unable to work
+due to illness or disability. To access the payment, you must meet certain eligibility
+criteria, including an Income Test, Asset Tests, partnership status, parenthood status
+1For more permanent incapacity, the Disability Support Pension and Workers Compensation
+systems provide a higher level of financial assistance to reflect the lost opportunity to work.
+5
+
+=== PDF page 6 ===
+Work
+in
+progress
+Do not
+cite
+and Mutual Obligations requirements.
+Prior to the pandemic, the base fortnightly rate for a single adult without depen-
+dents was AUD$565.70. However, in anticipation of increased unemployment due to
+COVID-19, the JobSeeker Payment was expanded by including a temporary Coro-
+navirus Supplement, significantly increasing recipients’ total income. At the same
+time, Mutual Obligations requirements and the Assets Tests were lifted, the income
+test became less stringent, and some administrative changes were made such that
+more people could access the payment more easily while easing the administrative
+burden on Services Australia 2.
+2.2.2
+The Coronavirus Supplement
+The Coronavirus Supplement was introduced as a temporary addition to existing
+welfare payments, including the JobSeeker Payment, to mitigate the income shocks
+caused by the pandemic 3.
+The Supplement was announced on 22 March 2020.
+From 27 April to 24 September 2020, eligible recipients received an additional AUD
+550 per fortnight, nearly doubling the base JobSeeker payment. As the pandemic’s
+economic effects persisted, the supplement was extended but gradually reduced: from
+September 25, 2020, to December 31, 2020, it provided AUD 250 per fortnight; from
+January 1, 2021, to March 31, 2021, it further decreased to AUD 150 per fortnight
+before being phased out altogether. The full timeline of the Coronavirus Supplement
+is outlined in Table 1 below.
+2The administrative changes included: Claimants were no longer required to verify their identity
+in-person; Partnered claimants were no longer required to have their partner confirm the relation-
+ship; Claimants of Rent Assistance not required to complete a Rent Certificate or provide a formal
+tenancy agreement; Claimants were not required to show their bank account balances; Claimants
+were not required to provide an Employment Separation Certificate; amongst others
+3Other income support recipients eligible for the Coronavirus supplement included recipients of:
+Youth Allowance student, Youth Allowance job seeker, Parenting Payment Partnered, Parenting
+Payment Single, Sickness Allowance, Austudy, ABSTUDY living allowance, Widow Allowance,
+Partner Allowance, Farm Household Allowance, Special Benefit, Veterans’ student payments
+6
+
+=== PDF page 7 ===
+Work
+in
+progress
+Do not
+cite
+Date
+Coronavirus supplement changes and related an-
+nouncements
+22-Mar-2020
+Announcement of $550 per fortnight Coronavirus Sup-
+plement
+27-Apr-2020
+Coronavirus Supplement Begins
+22-Jun-2020
+Major lockdowns and first mention of an extension of
+Coronavirus Supplement
+21-Jul-2020
+Announcement: Coronavirus Supplement first extension
+at reduced rate of $250 per fortnight during extension
+period oﬀicially announced
+25-Sep-2020
+First extension of Coronavirus Supplement in effect
+10-Nov-2020
+Announcement: Coronavirus Supplement second exten-
+sion at a reduced rate of $150 per fortnight
+01-Jan-2021
+Second extension of Coronavirus Supplement in effect
+31-Mar-2021
+Coronavirus Supplement ends
+Table 1: Timeline of Coronavirus Supplement
+2.3
+Other relevant government support
+2.3.1
+JobKeeper program
+The JobKeeper Payment was a wage subsidy designed to support businesses directly
+impacted by COVID-19 restrictions. It’s main goals were to: Support business and
+job survival while health restrictions were in place; Preserve employer-employee re-
+lationships to protect valuable organisational and intangible capital, and; Provide
+income support to businesses and workers. Between March 30, 2020, and September
+27, 2020, eligible employers received AUD 1,500 per fortnight per retained employee.
+After this period, payments became dependent on the number of hours worked by
+employees. From September 28, 2020, full-time employees received AUD 1,200 per
+fortnight, while part-time employees (20 hours or fewer per week) received AUD
+750. In January 2021, these rates were reduced again until the program concluded
+in March 2021.
+7
+
+=== PDF page 8 ===
+Work
+in
+progress
+Do not
+cite
+2.3.2
+Economic Support Payment
+The Economic Support Payment provided additional lump-sum payments to Aus-
+tralians already receiving certain government benefits, including the Age Pension,
+JobSeeker Payment, and Disability Support Pension. These payments were designed
+to offer additional financial assistance to more vulnerable households. Eligible indi-
+viduals received two rounds of AUD 750 payments in April and July 2020, followed
+by a third AUD 250 payment in December 2020 and a fourth in early 2021. Impor-
+tantly, from the second round of the payment, income support recipients who were
+receiving the Coronavirus Supplement were not eligible for the ESP.
+2.3.3
+Early Release of Superannuation
+In addition to direct payments, the Australian government implemented the Early
+Release of Superannuation scheme, which allowed individuals facing financial hard-
+ship due to COVID-19 to access their retirement savings early. The scheme permitted
+eligible individuals to withdraw up to $10,000 from their superannuation accounts
+by June 30, 2020, and an additional $10,000 between July 1 and December 31, 2020.
+While this program provided immediate liquidity for those in need, it had potential
+long-term implications for retirement savings, as early withdrawals could diminish
+the compounding growth of individuals’ superannuation balances.
+2.4
+New Zealanders in Australia
+The identification in this micronote depends on the use of New Zealanders as a
+control group.
+The relationship between Australia and New Zealand is unique.
+In the 1900
+Commonwealth of Australia Act, New Zealand was included as one of the States
+(Commonwealth of Australia, 1900), and due to this in the Australian Constitution
+New Zealanders are also given special protections.
+In Australia, New Zealanders are given a special visa on arrival (Special Cate-
+gory Visa - subclass 444) and are free to work permanently in Australia. The visa
+8
+
+=== PDF page 9 ===
+Work
+in
+progress
+Do not
+cite
+is cancelled and renewed as New Zealanders leave and return from Australia. New
+Zealanders also have access to Medicare and the Family Tax Benefit. However, New
+Zealanders are not eligible for transfer payments (either the JobSeeker payment
+or payments for services like the National Disability Insurance Scheme). Time lim-
+ited eligibility is given after 10 years, with a New Zealander able to receive up to
+six months of JobSeeker payments. Prior to 2001, New Zealanders were effectively
+treated as Australian citizens with full access to these payments.
+During COVID some support systems could be received by New Zealanders even
+though other non-citizens were ineligible - namely full Medicare access, Early Release
+of Superannuation, the JobKeeper program, and one-off payments associated with
+the Family Tax Benefit.
+In normal economic times a New Zealander who leaves or loses their job would be
+able to travel back to New Zealand and receive the New Zealand JobSeeker payment
+after a stand-down period. However, during COVID it was extremely diﬀicult to
+move to New Zealand - with both the New Zealand and Australian borders shut,
+limited flights, and compulsory quarantine periods in facilities that had a backlog of
+bookings.
+For our analysis we focus on New Zealanders who stayed in Australia over 2020
+who had been in the country for less than 10 years, and were still on the Subclass
+444 Special Category visa by March 2021.
+Although roughly 250,000 people hold these visas in Australia (Department of
+Home Affairs, 2021), our analysis concentrates only on those who (i) were ineligible
+for benefit payments and (ii) experienced a spell of unemployment in 2020. This
+yields a sample of about 80,000 New Zealanders – 23,000 who are matched with
+Australian JSP recipients and 57,000 who are not.
+9
+
+=== PDF page 10 ===
+Work
+in
+progress
+Do not
+cite
+3
+Data
+3.1
+Data Sources
+Our analysis draws on administrative microdata from several Australian government
+sources, integrated through the Australian Bureau of Statistics (ABS) Multi-Agency
+Data Integration Project (MADIP) and Business Longitudinal Analysis Data Envi-
+ronment (BLADE).4 The core of our dataset comes from Single Touch Payroll (STP)
+records, which provide weekly employment and wage information for individuals em-
+ployed by STP-participating enterprises throughout 2020.
+We link these records
+with:
+• Home Affairs Visa data to identify New Zealand citizens on Special Category
+visas (subclass 444)
+• Department of Social Services’ Data Over Multiple Individual Occurrences
+(DOMINO) to identify JobSeeker Payment recipients
+• Australian Taxation Oﬀice (ATO) Personal Income Tax records for demo-
+graphic information, family status, and occupational data
+• Business tax return information (BLADE) to identify industry classifications
+3.2
+Sample Construction
+From this integrated dataset, we identify two primary groups:
+1. Treatment group: Australian citizens who received the JobSeeker Payment
+at any point during 2020
+2. Control group: New Zealand citizens on Special Category visas (subclass
+444) who had been in Australia for less than 10 years (to ensure ineligibility
+for JSP) and remained in Australia throughout 2020
+4In 2023 the Australian Statistician announced that the Multi-Agency Data Integration Project
+(MADIP) would be renamed the Person Level Integrated Data Asset (PLIDA). Earlier documents
+and projects therefore still refer to the resource as “MADIP.”
+10
+
+=== PDF page 11 ===
+Work
+in
+progress
+Do not
+cite
+To focus our analysis on individuals with comparable labour market attachment,
+we restrict our sample to those who experienced at least four consecutive weeks out
+of work during 2020. We further exclude individuals who transitioned to businesses
+that only appeared in the STP data after June 2020 to avoid compositional changes
+in our sample due to the progressive adoption of STP reporting.
+The qualifying spell and JobSeeker receipt may occur after the announcement.
+As a result, inclusion and group assignment can depend on labour-market outcomes
+during the pandemic. In particular, a separation after the announcement can gener-
+ate the spell that qualifies a worker for the sample. The estimates describe transitions
+within the resulting matched sample and may reflect changes in who enters it. The
+separation outcome records exits from observed payroll employment and does not
+identify whether a worker or an employer initiated the exit.
+Our initial dataset includes 3,252,076 Australians and 80,005 New Zealanders
+who experienced time out of work during 2020. After implementing our matching
+procedure (described in Section 4), our final analytical sample consists of 22,873
+Australian JSP recipients matched with 22,859 comparable New Zealand citizens
+(See Table 2).
+Table 2: Sample Composition: Australians and New Zealanders
+Matched
+(JSP)
+Matched
+(non-JSP)
+Matched
+(total)
+Initial
+individuals
+Australians
+22,873
+57,132
+80,005
+3,252,076
+New Zealanders
+22,859
+57,146
+80,005
+80,005
+Source: Authors’ calculations using ABS PLIDA and BLADE data. The initial sample includes
+Australians and New Zealanders who experienced time out of work during 2020.
+3.3
+Outcome Measures
+We focus on two primary labour market outcomes to assess the impact of the Coro-
+navirus Supplement:
+11
+
+=== PDF page 12 ===
+Work
+in
+progress
+Do not
+cite
+3.3.1
+Job-Finding Rate
+The job-finding rate (JFR) captures the probability that an individual who is out of
+work in a given week finds employment in the following week. Formally, for week t:
+JFRt = Enew
+t
+Ut−1
+,
+(1)
+where:
+• Enew
+t
+is the number of individuals who are employed in week t but were not
+employed in week t−1;
+• Ut−1 is the number of individuals not employed in week t−1.
+For our analysis, we classify individuals as out of work if they have no employment
+income recorded in the STP data for at least four consecutive weeks. This approach
+allows us to focus on more substantive labour market transitions rather than short-
+term fluctuations in employment status.
+3.3.2
+Separation Rate
+The separation rate (SR) measures the probability that an employed individual exits
+employment in a given week. For our sample of individuals who experience at least
+one spell out of work during 2020, the separation rate for week t is defined as:
+SRt = U new
+t
+Et−1
+,
+(2)
+where:
+• U new
+t
+is the number of individuals who are unemployed in week t but were
+employed in week t−1;
+• Et−1 is the number of individuals employed in week t−1.
+It is important to note that our separation rate differs from standard aggregate
+12
+
+=== PDF page 13 ===
+Work
+in
+progress
+Do not
+cite
+measures as we restrict our analysis to individuals who experience unemployment
+at some point during 2020, excluding those continuously employed throughout the
+year. While this approach yields higher absolute separation rates than population-
+wide measures, it provides a more relevant comparison for our research question by
+focusing on individuals with potentially fragile labour market attachment.
+4
+Empirical Methodology
+We compare Australian JobSeeker recipients with matched New Zealand citizens on
+Special Category Visas who lived in Australia and were ineligible for JobSeeker. The
+Coronavirus Supplement, announced on 22 March 2020, increased the JobSeeker
+payment by AU$550 per fortnight during its initial phase.
+The comparison exploits variation in access to the Supplement within Australia
+during a common national policy episode. Workers may nevertheless have experi-
+enced the pandemic differently through their employment arrangements, household
+circumstances or local labour markets.
+We match on observable characteristics including location, age, industry, occu-
+pation, partnership status and income. The main specification compares changes in
+job finding and separation. We also examine changes around the announcement date
+using a difference-in-discontinuities specification.
+4.1
+Matching Procedure
+Despite our natural experiment setting, New Zealanders and Australians may dif-
+fer on observable characteristics that could influence labour market outcomes. To
+address this potential confounding, we implement a nearest-neighbour propensity
+score matching procedure to create comparable treatment and control groups. We
+match individuals based on characteristics relevant to both JSP eligibility and labour
+market outcomes, including:
+• Geographic location (Statistical Area Level 4 and State)
+13
+
+=== PDF page 14 ===
+Work
+in
+progress
+Do not
+cite
+• Age (in 10-year bins)
+• Industry (1-digit ANZSIC code)
+• Occupation (1- and 2-digit ANZSCO codes)
+• Partnership status
+• Income ventile
+• Partner’s income ventile (where applicable)
+The matching model employs a probit specification to estimate the propensity of
+being a New Zealand citizen based on these observable characteristics. Specifically,
+we estimate:
+P(NZi = 1|Xi) = Φ(β0 + β1Locationi + β2Agei + β3Industryi + β4Occupationi
++β5Partnershipi + β6Incomei + β7PartnerIncomei)
+(3)
+where Φ is the cumulative distribution function of the standard normal distri-
+bution, and NZi is an indicator for New Zealand citizenship. We then match each
+New Zealander with the most similar Australian based on propensity scores using
+a 1:1 nearest-neighbour approach without replacement. This procedure yields our
+matched sample used in the DiD analysis in Section 4.2.
+We evaluate the quality of matches through balance tests across all covariates, as
+illustrated in Figures in Appendix Section A.1, which demonstrate that our matched
+samples are generally well-balanced on key characteristics including age, industry,
+occupation, and geographic distribution. However, due to the large disparity in sam-
+ple sizes between New Zealanders (80,005) and Australians (3,252,076) in our initial
+dataset and our use of one-to-one matching, our final analytical sample is more rep-
+resentative of the New Zealand population in Australia than the broader Australian
+population. This results in certain regions being over-represented in our matched
+sample compared to the overall Australian population – for instance, Queensland
+and Western Australia have higher representation while New South Wales, South
+14
+
+=== PDF page 15 ===
+Work
+in
+progress
+Do not
+cite
+Australia, Tasmania, and the ACT have lower representation (as shown in Figure
+A.10). While this approach prioritises internal validity for our causal estimates over
+representativeness, it ensures our comparison groups are similar on observable char-
+acteristics that might influence labour market outcomes.
+4.2
+Difference-in-Differences
+Our primary empirical approach employs a difference-in-differences (DiD) framework
+to estimate the causal effect of the Coronavirus Supplement on labour market out-
+comes. Let Ygt represent the outcome of interest (job-finding rate or separation rate)
+for group g ∈AUS, NZ at time t ∈Pre, Post. The DiD specification is given by:
+Ygt = α + β1Dg + β2Tt + β3(Dg × Tt) + εgt
+(4)
+where:
+• Dg is an indicator equal to 1 for Australians and 0 for New Zealanders
+• Tt is an indicator equal to 1 for the post-announcement period and 0 for the
+pre-announcement period
+• β3 captures the DiD estimate of interest – the differential change in outcomes
+for Australians relative to New Zealanders following the policy announcement
+• εgt is the error term
+The coeﬀicient β3 identifies the causal effect of the Coronavirus Supplement under
+the parallel trends assumption, which posits that in the absence of the policy inter-
+vention, the change in outcomes over time would have been the same for Australians
+and New Zealanders.
+We define the treatment date as 22 March 2020, when the Coronavirus Supple-
+ment was announced, rather than its implementation date (27 April 2020). This
+choice reflects the forward-looking nature of job search decisions, whereby individu-
+als adjust their behaviour based on expected future benefit levels as soon as policy
+15
+
+=== PDF page 16 ===
+Work
+in
+progress
+Do not
+cite
+changes are announced.
+The parallel-trends assumption requires that the matched groups would have
+experienced similar changes in the absence of the Supplement. Figures 1 and 2 show
+the pre-announcement paths. These paths inform the plausibility of the assumption,
+which also concerns how the groups would have responded to the pandemic without
+the policy.
+In order to assume that any differential change in outcomes between the two
+groups following the policy announcement can be attributed to the policy itself, we
+also need to assume that no other concurrent shocks differentially affected the two
+groups.
+Matching helps account for observable differences. The announcement coincided
+with the onset of restrictions and heightened health concerns. An untreated com-
+parison among non-recipients helps assess differential movements, and Section 7 il-
+lustrates how such movements can affect the interpretation.
+5
+Empirical Results
+This section presents the results of our analysis. We begin by outlining the main
+findings on the effect of the Supplement on job-finding rates and separation rates in
+Sections 5.1 and 5.2, respectively. Next, in Section 5.4 we describe our approach to
+disentangling the labour supply effects of relaxed mutual obligations requirements
+from those of the Supplement. Finally, we present heterogeneity analyses in section
+5.5 to assess whether certain groups were more or less responsive to the Supplement.
+5.1
+Job Finding Rate
+Table 3 below presents the regression results for the difference-in-difference analysis,
+using Equation 4 with job-finding rates as the outcome variable.
+The intercept
+captures the average job-finding rate for New Zealanders in Australia prior to the
+March policy announcement. The coeﬀicient on Australian indicates the baseline
+16
+
+=== PDF page 17 ===
+Work
+in
+progress
+Do not
+cite
+difference, showing that Australians had a lower job-finding rate than New Zealanders
+before the announcement. The Post period coeﬀicient estimates the change in job-
+finding rates for New Zealanders following the announcement, while the combined
+effect of Post period and the interaction term Aus × Post reflects how much lower
+the job-finding rate for Australians was.
+The interaction estimate is −1.71 percentage points.
+This is the change for
+recipients relative to the matched comparison group. Recipients’ own rate fell by
+3.50 points, from 8.68 to 5.18 percent.
+Table 3 reports IID standard errors for
+the weekly observations, so its inference depends on the treatment of serial and
+contemporaneous dependence.
+Table 3: Effect of COVID Supplement on Job-Finding Rate
+Variable
+Estimate
+Std. Error
+t value
+p-value
+Intercept
+0.1002∗∗∗
+0.0044
+22.67
+< 2.2 × 10−16
+Australian
+−0.0134∗∗
+0.0063
+−2.14
+0.0380
+Post period
+−0.0179∗∗∗
+0.0058
+−3.09
+0.0035
+Aus × Post
+−0.0171∗∗
+0.0082
+−2.08
+0.0430
+Observations
+48
+RMSE
+0.0134
+Adj. R2
+0.619
+Notes: Significance levels: ∗∗∗0.01, ∗∗0.05, ∗0.1. Standard errors are IID.
+Figure 1 below provides a graphical representation of these findings, illustrating
+the weekly job-finding rates for New Zealanders (light blue solid line) and Australians
+(teal solid line) in the months surrounding the policy announcement. The dotted
+lines indicate each group’s average job-finding rate during the pre-announcement
+period, while the dashed lines represent the post-announcement averages.
+New Zealand citizens generally had higher job-finding rates before the announce-
+ment. The gap widened after the announcement and persisted over the study window.
+17
+
+=== PDF page 18 ===
+Work
+in
+progress
+Do not
+cite
+Figure 1: Job-finding rates*
+5.2
+Separation Rate
+Table 4 represents the results from the same difference-in-differences specification
+(Equation 4), this time with separation rates as the outcome variable. The intercept
+captures the average separation rate for New Zealanders in Australia prior to the
+announcement, while the Australian coeﬀicient reflects the baseline difference for
+Australians.
+The Post period term estimates the change in separation rates for
+New Zealanders following the announcement, and the interaction term Aus × Post
+captures the additional change experienced by Australians.
+Table 4: Effect of COVID Supplement on Separation Rate
+Variable
+Estimate
+Std. Error
+t value
+p-value
+Intercept
+0.0480∗∗∗
+0.0076
+6.33
+1.09 × 10−7
+Australian
+0.0004
+0.0107
+0.04
+0.9705
+Post period
+0.0070
+0.0099
+0.70
+0.4852
+Aus × Post
+0.0372∗∗
+0.0140
+2.65
+0.0111
+Observations
+48
+RMSE
+0.0230
+Adj. R2
+0.369
+Notes: Significance levels: ∗∗∗0.01, ∗∗0.05, ∗0.1. Standard errors are IID.
+18
+
+=== PDF page 19 ===
+Work
+in
+progress
+Do not
+cite
+The relative increase in the separation rate is 3.72 percentage points. The re-
+cipient rate rose by 4.42 points, from 4.84 to 9.26 percent. In Section 6, allowing
+a separate shift in the first JobKeeper month reduces the relative increase to 2.60
+points.
+Figure 2: Separation rates*
+Figure 2 shows similar pre-announcement separation levels. After the announce-
+ment, separation rates rose in both groups and the increase was larger and more
+sustained among recipients.
+5.3
+Sensitivity to defining cohorts before the announcement
+The estimates above describe weekly transitions in a sample selected on a spell out
+of work during 2020. Australian recipient status in that sample also uses JobSeeker
+receipt at any time during the year. For sensitivity we estimate a complementary
+comparison in which cohort membership and exposure are defined before follow-up.
+For job finding, the risk set comprises workers already out of work at baseline. For
+separation, it comprises workers employed at baseline, including those who remain
+employed throughout follow-up. Appendix A.4 describes the construction of these
+cohorts and the estimator.
+For each transition, the broad comparison uses citizenship and visa status as a
+measure of potential policy access. The more exposed job-finding comparison uses
+19
+
+=== PDF page 20 ===
+Work
+in
+progress
+Do not
+cite
+actual pre-announcement receipt among Australians, matched to New Zealand cit-
+izens who were also out of work. The corresponding separation comparison uses a
+predetermined profile of likely access if employment ends. Receipt after separation
+enters neither the cohort definition nor the exposure classification. Each row com-
+pares the Australian–New Zealand gap in cumulative transition probabilities across
+pre-policy and announcement cohorts with identical follow-up lengths.
+Table 5: Planned sensitivity checks using predetermined cohorts
+Pre-policy gap
+DiD (pp) and 95% interval
+Baseline cohort
+at 8 weeks (pp)
+4 weeks
+8 weeks
+Panel A. Employment entry
+Out of work at baseline
+XXX
+XXX
+XXX
+Pre-announcement JobSeeker recipients
+and matched NZ workers
+XXX
+XXX
+XXX
+Panel B. Sustained payroll exit
+Employed at baseline
+XXX
+XXX
+XXX
+Consistently employed before baseline
+XXX
+XXX
+XXX
+Predetermined high-exposure employed
+cohort
+XXX
+XXX
+XXX
+Notes: XXX denotes a pending result. Each gap is the Australian rate minus the corresponding
+matched NZ rate. The DiD subtracts the pre-policy gap from the announcement-cohort gap at the
+same horizon. Panels A and B describe distinct baseline risk sets.
+[Report the direction, magnitude and uncertainty of each cohort contrast. For job
+finding, discuss the result for Australians already receiving JobSeeker. For separa-
+tion, discuss whether the gap is present among initially employed workers, including
+in the higher-exposure comparison if feasible. Explain how differences in exposure,
+baseline rates and sample construction affect comparison with the headline weekly
+estimates.]
+20
+
+=== PDF page 21 ===
+Work
+in
+progress
+Do not
+cite
+5.4
+Disentangling Benefit Rates from Mutual Obligations
+The phased return of mutual obligations provides a comparison between Victoria and
+the rest of Australia. Prior research finds that these requirements can affect time on
+income support (Borland and Tseng, 2007; Breunig et al., 2003).
+Following the announcement of the Coronavirus Supplement extension on July
+21, 2020 (at a reduced rate of $250 per fortnight), mutual obligation requirements
+were reimposed in all states except Victoria, which remained under lockdown due to
+a COVID-19 outbreak. We compare Victoria with the rest of Australia around the
+mid-year policy changes. Victoria also experienced a distinct lockdown and labour-
+market trajectory. We estimate the following specifications separately for the two
+regions.
+Y V IC
+gt
+= αV IC + βV IC
+1
+Dg + βV IC
+2
+Tt + βV IC
+3
+(Dg × Tt) + εV IC
+gt
+(5)
+Y oth
+gt
+= αoth + βoth
+1 Dg + βoth
+2 Tt + βoth
+3 (Dg × Tt) + εoth
+gt
+(6)
+A difference between the estimates could reflect mutual obligations or other regional
+differences during this period.
+Table 6 shows small, imprecise estimates in both regions. The 21 July extension
+announcement and the 25 June lockdown timing cited for this exercise are distinct
+events. Pending verification of the regression cutoff, we interpret the estimates as
+descriptive comparisons around the mid-year policy changes.
+The estimated post-period change for NZ workers is close to zero in Victoria and
+is 1.72 percentage points in the rest of Australia. The within-region Australian–NZ
+interaction estimates are small relative to their standard errors.
+The two regressions leave uncertainty about the difference between regions and
+about the role of mutual obligations.
+21
+
+=== PDF page 22 ===
+Work
+in
+progress
+Do not
+cite
+Figure 3: Job-Finding Rates*
+Table 6: Impact of July Announcements on Job Finding Rate
+Victoria
+Non-Victoria
+Intercept
+0.0928∗∗∗
+0.0797∗∗∗
+(0.0049)
+(0.0037)
+Australian
+−0.0361∗∗∗
+−0.0307∗∗∗
+(0.0069)
+(0.0052)
+Post period
+−0.0045
+0.0172∗∗∗
+(0.0061)
+(0.0047)
+Aus × Post
+0.0006
+−0.0017
+(0.0087)
+(0.0066)
+Observations
+70
+70
+RMSE
+0.0171
+0.0130
+Adj. R2
+0.505
+0.637
+Notes: Significance levels:
+∗∗∗0.001, ∗∗0.01, ∗0.05.
+Standard errors in parentheses are IID.
+5.5
+Heterogeneity
+To deepen our understanding of the labour market response to the Coronavirus
+Supplement, we examine heterogeneous effects across various demographic and geo-
+graphic dimensions. This analysis helps identify which subgroups were most respon-
+22
+
+=== PDF page 23 ===
+Work
+in
+progress
+Do not
+cite
+sive to the benefit increase, providing insights into the distributional impacts of the
+policy and the mechanisms driving our main findings.
+5.5.1
+Family Structure and Dependency Status
+Figure 4: Job-finding rates by dependent status
+Figure 5: Job-finding rates by marital status
+Table 7 presents estimates of the effect of the Coronavirus Supplement on job-
+finding rates by family status. The interaction coeﬀicient (Aus × Post), which cap-
+tures the differential effect of the Supplement on Australians relative to New Zealan-
+ders, shows statistically significant negative effects across all groups.
+The point
+estimates are remarkably consistent, ranging from -1.6 to -2.3 percentage points,
+suggesting that the disincentive effects of higher benefits were broadly similar across
+family structures.
+23
+
+=== PDF page 24 ===
+Work
+in
+progress
+Do not
+cite
+Notably, individuals with dependents exhibit a somewhat larger response com-
+pared to those without dependents. This pattern is consistent with Figure 4, which
+shows a more pronounced divergence in job-finding rates for individuals with depen-
+dents following the policy announcement. This heightened sensitivity may reflect the
+greater relative value of benefit income for households with dependents, especially
+during a period of heightened health concerns when the risks of workplace exposure
+may have been particularly salient for parents.
+No substantial differences emerge between couples and singles, as also depicted
+in Figure 5, suggesting that partnership status per se did not significantly moderate
+the labour supply response to the benefit increase.
+5.5.2
+Age and Income
+Figure 6: Job-finding rates by age groups
+Table 8 reveals important heterogeneity in the response to the Coronavirus Sup-
+plement across age groups and income levels. The effect is statistically significant
+24
+
+=== PDF page 25 ===
+Work
+in
+progress
+Do not
+cite
+Table 7: Effect of COVID Supplement on Job Finding Rates: Family status
+Couples
+Singles
+with Dependent
+no Dependent
+Constant
+0.1168∗∗∗
+0.0969∗∗∗
+0.1193∗∗∗
+0.0964∗∗∗
+(0.0055)
+(0.0043)
+(0.0054)
+(0.0043)
+Australian
+-0.0137∗
+-0.0127∗∗
+-0.0119
+-0.0132∗∗
+(0.0078)
+(0.0061)
+(0.0077)
+(0.0061)
+Post
+-0.0216∗∗∗
+-0.0172∗∗∗
+-0.0230∗∗∗
+-0.0169∗∗∗
+(0.0072)
+(0.0056)
+(0.0071)
+(0.0056)
+Aus × Post
+-0.0182∗
+-0.0174∗∗
+-0.0233∗∗
+-0.0163∗∗
+(0.0102)
+(0.0079)
+(0.0101)
+(0.0080)
+R2
+0.58970
+0.64946
+0.64235
+0.63668
+Observations
+48
+48
+48
+48
+Table 8: Effect of COVID Supplement on Job Finding Rates: Age and Household
+Income Analysis
+Young
+Mid age
+Older
+Low inc
+Mid inc
+High inc
+Constant
+0.0974∗∗∗
+0.1066∗∗∗
+0.0976∗∗∗
+0.1145∗∗∗
+0.1270∗∗∗
+0.1311∗∗∗
+(0.0044)
+(0.0049)
+(0.0054)
+(0.0048)
+(0.0069)
+(0.0091)
+Australian
+-0.0115∗
+-0.0161∗∗
+-0.0121
+-0.0218∗∗∗
+0.0153
+0.0355∗∗∗
+(0.0062)
+(0.0069)
+(0.0076)
+(0.0068)
+(0.0098)
+(0.0129)
+Post
+-0.0171∗∗∗-0.0207∗∗∗
+-0.0137∗
+-0.0176∗∗∗-0.0271∗∗∗
+-0.0252∗∗
+(0.0057)
+(0.0064)
+(0.0070)
+(0.0063)
+(0.0091)
+(0.0120)
+Aus × Post
+-0.0170∗∗
+-0.0171∗
+-0.0202∗∗
+-0.0237∗∗
+-0.0425∗∗∗-0.0604∗∗∗
+(0.0081)
+(0.0091)
+(0.0100)
+(0.0089)
+(0.0128)
+(0.0169)
+R2
+0.624
+0.644
+0.535
+0.727
+0.615
+0.559
+Obs.
+48
+48
+48
+48
+48
+48
+25
+
+=== PDF page 26 ===
+Work
+in
+progress
+Do not
+cite
+Figure 7: Job-finding rates by income groups
+across all age categories, with point estimates suggesting a slightly larger effect for
+older workers (-2 percentage point) compared to young (-1.7 percentage point) and
+middle-aged workers (-1.7 percentage point).
+This is consistent with findings by
+Michelacci and Ruffo (2015), who argue that younger workers are less responsive
+to unemployment benefits than older workers because they are motivated to find
+jobs to accumulate valuable human capital regardless of benefit levels. However, we
+note that as Figure 6 pre-trends are slightly different between age groups for the
+older sample, suggesting some caution in interpreting these results. The somewhat
+stronger response among older workers may also reflect the unique health consider-
+ations during the pandemic, which posed greater risks to older individuals.
+The estimated job-finding DiDs are −2.37, −4.25 and −6.04 percentage points for
+the low-, middle- and high-household-income groups, respectively. Figure 7 shows
+considerable pre-announcement volatility in the high-income group. These compar-
+isons may reflect differences in pre-trends and exposure to the pandemic.
+26
+
+=== PDF page 27 ===
+Work
+in
+progress
+Do not
+cite
+Several mechanisms may explain the observed responses across income groups,
+particularly the robust effect for low-income workers. Low-income households typi-
+cally have limited savings and restricted access to credit, making them more reliant
+on immediate employment income or government support.
+When unemployment
+benefits increased substantially through the Coronavirus Supplement, this group
+faced a more meaningful change in their relative returns to employment versus un-
+employment. Additionally, low-income workers were more likely to be employed in
+service occupations with limited remote work options, creating a starker choice be-
+tween in-person work with health risks or unemployment with enhanced benefits.
+The temporarily relaxed asset tests associated with the Supplement may have also
+expanded eligibility among this group, who might otherwise have been disqualified
+even with modest assets. These factors collectively contribute to the clearer, more
+pronounced response observed in the low-income group.
+5.5.3
+Geographic Variation
+Table 9: Effect of COVID Supplement on Job Finding Rates: Regional Analysis
+Urban
+Rural
+NSW
+VIC
+QLD
+Other
+Constant
+0.1007∗∗∗
+0.0997∗∗∗
+0.0981∗∗∗
+0.1104∗∗∗0.0931∗∗∗0.1029∗∗∗
+(0.0044)
+(0.0052)
+(0.0051)
+(0.0051)
+(0.0046)
+(0.0048)
+Australian
+-0.0119∗
+-0.0163∗∗
+-0.0066
+-0.0041
+-0.0170∗∗
+-0.0178∗∗
+(0.0063)
+(0.0074)
+(0.0072)
+(0.0072)
+(0.0065)
+(0.0067)
+Post
+-0.0171∗∗∗-0.0191∗∗∗-0.0187∗∗∗-0.0190∗∗∗-0.0127∗∗-0.0180∗∗∗
+(0.0058)
+(0.0068)
+(0.0066)
+(0.0066)
+(0.0060)
+(0.0062)
+Aus × Post -0.0201∗∗
+-0.0116
+-0.0226∗∗
+-0.0293∗∗∗
+-0.0140
+-0.0154∗
+(0.0082)
+(0.0096)
+(0.0094)
+(0.0094)
+(0.0085)
+(0.0088)
+R2
+0.657
+0.541
+0.595
+0.651
+0.578
+0.630
+Obs.
+48
+48
+48
+48
+48
+48
+Notes: NSW includes ACT; QLD includes NT; Other includes SA, TAS, and WA.
+Table 9 examines geographic heterogeneity in the response to the Coronavirus
+Supplement. We find a statistically significant negative effect in urban areas, while
+27
+
+=== PDF page 28 ===
+Work
+in
+progress
+Do not
+cite
+Figure 8: Job-finding rates by residence
+the effect in rural areas is smaller and not statistically significant. This urban-rural
+divide, also apparent in Figure 8, may reflect differences in labour market conditions,
+with urban areas experiencing more severe disruptions due to lockdown measures and
+concentration of service industries particularly affected by the pandemic.
+Looking at state-level variation, we observe the largest effects in Victoria (-2.9
+percentage points) and New South Wales (-2.3 percentage points), Australia’s most
+populous states containing the major cities of Melbourne and Sydney, respectively.
+These regions implemented some of the strictest lockdown measures during the pan-
+demic, particularly Victoria, which experienced a severe second wave of COVID-19
+infections. The effect is smaller and not statistically significant in Queensland, while
+other states and territories show an intermediate effect.
+Regional differences may reflect differences in lockdowns, industry exposure and
+local job opportunities.
+5.5.4
+Implications of Heterogeneous Effects
+The subgroup estimates are descriptive. Their interpretation depends on how the
+matched groups would have evolved within each subgroup in the absence of the
+policy.
+28
+
+=== PDF page 29 ===
+Work
+in
+progress
+Do not
+cite
+Figure 9: Job-finding rates by state groups
+6
+Robustness Checks
+We examine the timing of the main results, placebo comparisons, sensitivity to the
+first month of JobKeeper, and migration-related changes in the composition of the
+comparison sample.
+6.1
+Regression Discontinuity Approaches
+To complement our DiD analysis, we implement a regression discontinuity design
+(RDD) that focuses on the sharp change in policy at the announcement date. A
+standard RDD approach models the outcome as:
+Ygt = α + τDt + β1(Xt) + β2(Xt × Dt) + εgt
+(7)
+where Dt is an indicator for the post-policy period, Xt represents time relative to
+the policy announcement, and we allow for differential linear trends before and after
+29
+
+=== PDF page 30 ===
+Work
+in
+progress
+Do not
+cite
+the announcement by including the interaction term (Xt × Dt). The Supplement
+announcement coincided with other changes, including rising COVID-19 uncertainty
+and restrictions. We estimate a difference in discontinuities that allows for a common
+break at the announcement.
+Attribution to the Supplement requires that other
+events did not create a differential break between the matched groups. We therefore
+extend our analysis to a regression discontinuity difference-in-differences (RD-DiD)
+framework, which estimates the difference in discontinuities between Australians and
+New Zealanders at the policy announcement date:
+Ygt =α + β1Dg + β2Dt + β3(Xt) + β4(Xt × Dt)+
+(8)
+β5(Dg × Dt) + β6(Dg × Xt) + β7(Dg × Xt × Dt) + εgt
+(9)
+We estimate the jump β5 from separate linear fits to the weekly Australian recipient–
+NZ gap on either side of the 22 March announcement, using the analysis window
+from 16 January to 23 June 2020. The full-window estimates are −1.69 percentage
+points for job finding and +5.06 points for separation (Figures 10 and 11, Panels A).
+Omitting the first two post-announcement weeks yields −1.48 and +7.13 points, re-
+spectively (Panels B). The latter estimates extrapolate the post-announcement trend
+back to the cutoff, and the separation estimate is more sensitive to this omission.
+The baseline DiD instead compares the average pre- and post-announcement
+gaps: −1.71 percentage points for job finding and +3.72 for separation (Tables 3
+and 4). The estimated job-finding jump is close to the DiD, whereas the separation
+jump is larger and the fitted post-announcement gap narrows over time. The two
+approaches therefore agree on direction, but need not give the same magnitude: the
+RD-DiD estimates a break at the announcement relative to fitted trends, while the
+baseline DiD averages across the post-period. The timing exercise cannot rule out
+other events that affected the matched groups differently at the cutoff.
+30
+
+=== PDF page 31 ===
+Work
+in
+progress
+Do not
+cite
+(a) Full RDD specification
+(b) Excluding fortnight post-announcement
+Figure 10: RDD Estimates of Job-Finding Rates around the First Announcement
+(a) Full RDD specification
+(b) Excluding fortnight post-announcement
+Figure 11: RDD Estimates of Separation Rates around the First Announcement
+6.2
+Placebo Tests
+We use two placebo comparisons to assess seasonal patterns and differential move-
+ments by nationality.
+6.2.1
+2022 Placebo
+We repeat the comparison for the corresponding calendar period in 2022. Figure 12
+shows similar job-finding movements, and the estimates in Table 10, Panel A, are
+small relative to the reported standard errors.
+31
+
+=== PDF page 32 ===
+Work
+in
+progress
+Do not
+cite
+Table 10: Placebo Regression Results
+Panel A: 2022 Analysis
+Job Finding Rate
+Separation Rate
+Intercept
+0.0989∗∗∗
+0.0645∗∗∗
+(0.0045)
+(0.0031)
+Australian
+−0.0124∗
+0.0171∗∗∗
+(0.0064)
+(0.0044)
+Post period
+0.0059
+−0.0023
+(0.0057)
+(0.0039)
+Aus × Post
+−0.0023
+−0.0076
+(0.0081)
+(0.0055)
+Observations
+48
+48
+RMSE
+0.0129
+0.0117
+Adj. R2
+0.191
+0.341
+Panel B: Not eligible for JobSeeker Payment
+Job Finding Rate
+Separation Rate
+Intercept
+0.0948∗∗∗
+0.0480∗∗∗
+(0.0071)
+(0.0054)
+Australian
+0.0033
+0.0025
+(0.0101)
+(0.0077)
+Post period
+−0.0138
+0.0060
+(0.0095)
+(0.0071)
+Aus × Post
+−0.0011
+−0.0036
+(0.0132)
+(0.0100)
+Observations
+48
+48
+RMSE
+0.0216
+0.0164
+Adj. R2
+0.039
+−0.048
+Notes: Significance levels:
+∗∗∗0.001, ∗∗0.01, ∗0.05, · 0.1. Standard
+errors in parentheses are IID.
+32
+
+=== PDF page 33 ===
+Work
+in
+progress
+Do not
+cite
+(a) Job-Finding Rate
+(b) Separation Rate
+Figure 12: Placebo Test Using 2022 Data
+6.2.2
+Non-JSP Recipients
+The second placebo compares Australian non-recipients with their matched New
+Zealand counterparts. The interaction estimates are −0.11 percentage points for job
+finding and −0.36 points for separation (Table 10, Panel B). Figure 13 shows the
+weekly paths. The estimates are imprecise, so the exercise provides limited evidence
+about the magnitude of differential pandemic responses.
+(a) Job-Finding Rate
+(b) Separation Rate
+Figure 13: Placebo Test Using non-JSP Recipients
+33
+
+=== PDF page 34 ===
+Work
+in
+progress
+Do not
+cite
+6.3
+Accounting for JobKeeper
+A key challenge in isolating the causal effect of the Coronavirus Supplement is dis-
+entangling its impact from other concurrent policy interventions. Most notably, the
+JobKeeper wage subsidy program was introduced shortly after the Supplement an-
+nouncement (on March 30, 2020) and may have influenced observed separation rates.
+While both Australians and New Zealanders had access to JobKeeper, its interac-
+tion with the Coronavirus Supplement for Australians may have produced compound
+effects on labour market decisions.
+To address this potential confounding, we augment our baseline specification by
+including a dummy variable (JKmonth) for the first month of the JobKeeper program,
+when its labour market effects were most pronounced (Bradshaw et al., 2023). We
+also include an interaction between this variable and Australian citizenship to capture
+differential responses to JobKeeper between the two groups. The augmented model
+is:
+Ygt = α + β1Dg + β2Tt + β3JKmonth + β4(Dg × Tt) + β5(Dg × JKmonth) + εgt (10)
+Table 11 reports the separation regression. The first-month indicator allows an
+additional calendar shift, and its interaction with Australian citizenship allows that
+shift to differ between groups.
+Allowing a separate nationality-specific shift in the first month of JobKeeper
+reduces the recipient separation DiD from 3.72 to 2.60 percentage points.
+The adjusted estimate remains positive. Since the first-month indicator can pick
+up other changes in the same weeks, we interpret the difference across specifications
+as sensitivity to the early pandemic period.
+This analysis demonstrates the importance of accounting for policy interaction
+effects when evaluating labour market responses during the pandemic, particularly
+34
+
+=== PDF page 35 ===
+Work
+in
+progress
+Do not
+cite
+Table 11: Impact of Coronavirus Supplement on Separation Rates Controlling for
+JobKeeper
+Variable
+Estimate
+Std. Error
+t value
+p-value
+Intercept
+0.0480∗∗∗
+0.0049
+9.87
+1.64 × 10−12
+Australian
+0.0004
+0.0069
+0.06
+0.9541
+Post period
+−0.0039
+0.0071
+−0.56
+0.5808
+JK month
+0.0306∗∗∗
+0.0086
+3.56
+0.0009
+Aus × Post
+0.0260∗∗
+0.0100
+2.60
+0.0128
+Aus × JK
+0.0314∗∗
+0.0121
+2.59
+0.0132
+Observations
+48
+Notes: Dependent variable is the weekly separation rate. Significance levels: ∗∗∗0.001, ∗∗0.01, ∗
+0.05. Standard errors are IID. ”Post period” indicates observations after the Coronavirus Supple-
+ment announcement. ”JK month” indicates the first month of JobKeeper program implementation.
+when multiple interventions were implemented in close succession. Our findings sug-
+gest that while the Coronavirus Supplement had significant effects on separation
+decisions, these effects were somewhat attenuated when controlling for complemen-
+tary policy measures.
+6.4
+Addressing Selection Concerns
+A potential threat to our identification strategy is selection bias related to New
+Zealanders’ migration decisions during the pandemic. If New Zealanders with par-
+ticular labour market characteristics disproportionately left Australia during our
+study period, this could create compositional changes in our control group that bias
+our estimates. To address this concern, we examine the distribution of arrival dates
+for New Zealanders in our sample and analyse aggregate departure patterns during
+2020.
+Figure 14a displays the distribution of arrival dates for New Zealanders in our
+sample, showing a relatively stable pattern of arrivals prior to the pandemic with no
+evidence of sudden compositional shifts. More importantly, Figure 14b presents data
+35
+
+=== PDF page 36 ===
+Work
+in
+progress
+Do not
+cite
+on aggregate departures of New Zealanders to New Zealand during our study period.
+We observe that departures remained at very low levels throughout 2020, with only
+minimal outflows even after the policy announcement. This pattern is unsurprising
+given the severe travel restrictions, limited flights, and mandatory quarantine re-
+quirements that made returning to New Zealand exceptionally diﬀicult during this
+period.
+(a)
+Arrival
+date
+distribution
+of
+New
+Zealanders
+(b) Departures to New Zealand∗
+Figure 14: Migration patterns of New Zealanders in Australia
+The minimal outmigration during our study period strongly suggests that selec-
+tion bias due to differential migration patterns is unlikely to substantially affect our
+estimates. This, combined with our matched sample approach and placebo tests,
+provides further confidence in the robustness of our findings.
+These exercises provide evidence on timing, seasonal patterns, and sensitivity to
+early pandemic conditions. The migration check addresses departures from Australia.
+Selection through the qualifying employment spell and JobSeeker receipt window
+remains a separate concern.
+36
+
+=== PDF page 37 ===
+Work
+in
+progress
+Do not
+cite
+7
+Can differential pandemic responses explain the
+estimated gaps?
+The recipient difference-in-differences estimates are −1.71 percentage points for job
+finding and 3.72 points for separation. They compare changes for Australian Job-
+Seeker recipients with changes for matched New Zealand citizens living in Australia.
+A benefit interpretation requires that, with the Supplement held at zero and the
+pre-existing JobSeeker payment kept in place, the matched groups would have ex-
+perienced the same change in each transition rate. In particular, facing the same
+pandemic does not ensure that the groups would have responded in the same way.
+We use a weekly search-and-matching model to ask how much of each gap could
+arise with the Supplement off, how large a difference in pandemic response would
+be required to reproduce the gap, and what that difference would imply for the
+non-recipient comparison.
+7.1
+What the model tests
+Let ∆yg(b, C) denote the post-minus-pre change in a weekly transition rate for group
+g. The argument b switches the Supplement on or off and C denotes the pandemic
+environment. In the model, we decompose the change in recipients’ outcomes rel-
+ative to the comparison group into two components. The first is the effect of the
+Supplement on recipients under pandemic conditions. The second is the gap that
+would have arisen even without the Supplement, with the pre-existing JobSeeker
+payment kept in place.
+∆yR(1, C) −∆yN(0, C)
+|
+{z
+}
+recipient DiD
+= ∆yR(1, C) −∆yR(0, C)
+|
+{z
+}
+benefit effect during COVID
++ ∆yR(0, C) −∆yN(0, C)
+|
+{z
+}
+gap with Supplement off
+. (11)
+The New Zealand comparison group’s transition does not depend on the Supple-
+ment in the model because the contact rate has no feedback from recipient behaviour.
+37
+
+=== PDF page 38 ===
+Work
+in
+progress
+Do not
+cite
+The first term can depend on pandemic conditions. The second term is the threat to
+the policy interpretation. A no-Supplement gap equal to the empirical DiD would
+account for that estimate in full. We examine this benchmark separately for each
+outcome and ask whether one specification can account for both outcomes together.
+There are three representative groups, all in resident in Australia. Group R repre-
+sents Australian JobSeeker recipients, group A represents Australian non-recipients,
+and group N represents the New Zealand citizens in the two matched samples. One
+structural group N generates the changes for both NZ samples. Panel-specific con-
+stant offsets allow their observed pre-period levels to differ. Workers share wages,
+preferences and transition technologies. Recipients have a baseline benefit equal to
+0.28 of the model wage. The policy experiment raises it to 0.56 during the Supple-
+ment episode. The other two groups receive neither payment in the model.
+The pandemic can shift job contacts and the background separation hazard for
+everyone. It can also raise the common cost of working, denoted dC. We consider an
+additional work-cost shift dN shared across the two NZ comparisons or an additional
+shift dR specific to recipients. These enter the employment payoff as w −dC −dg,
+with dA = 0 and the applicable group-specific shift varied one at a time. A positive
+cost lowers the payoff to work. It can represent differences in perceived exposure, risk
+aversion, family support or caring responsibilities in response to the same health risk.
+The model expresses these influences in units of the weekly wage. The transition data
+provide no separate mapping from this composite cost to risk preferences or health
+risk.
+A common work-cost increase can affect recipients differently because their base-
+line benefit changes the surplus of employment. In the model, that surplus affects
+acceptance and match continuation.
+Search effort also responds to the expected
+value of finding work. For example, a common increase in work cost can move re-
+cipients into a range where separation is more sensitive to a further loss of surplus.
+Appendix A.5 sets out the transition equations and calibration.
+Workers out of employment choose how intensively to search. They receive offers
+38
+
+=== PDF page 39 ===
+Work
+in
+progress
+Do not
+cite
+at a rate that depends on their effort and labour-market conditions, and the proba-
+bility of accepting an offer depends on the payoff from working relative to remaining
+out of work. Existing jobs can end through a background separation shock or when
+the surplus from continuing the match is low. This structure links job finding and
+separation to a common set of payoffs. We can therefore ask whether a work-cost
+change large enough to explain one transition gap also produces movements in the
+other outcome and in the non-recipient comparison that are consistent with the data.
+7.2
+Tipping points with the Supplement switched off
+We impose common work-cost increases from zero to 30 percent of the weekly wage.
+At each value we refit matching conditions and background separation to pre-period
+and untreated moments, keeping the two recipient post-period DiDs out of this fit.
+Then we vary the extra recipient cost or the extra NZ cost and ask when the predicted
+no-Supplement gaps reach the empirical DiDs. The non-recipient comparison helps
+discipline an NZ-specific response shared across its two matched samples. It offers
+less direct leverage against a response specific to recipients. The reference separa-
+tion amplitude comes from the full fit, which uses the recipient separation moment.
+We therefore repeat the exercise with a lower amplitude and document additional
+sensitivity checks in Appendix A.5.
+Table 12: Work-cost shifts required to reproduce the recipient gaps
+DiD with shared shocks only (pp) Additional recipient cost (% of wage)
+Common cost (% of wage) Finding
+Separation Finding Separation Separation (JK)
+0
++0.28
+0.00
+32.7
+27.9
+25.2
+10
++0.13
++0.26
+26.1
+17.9
+15.2
+20
+−0.07
++1.25
+19.7
+8.0
+5.2
+25
+−0.21
++2.49
+16.5
+3.1
+0.3
+30
+−0.39
++4.70
+13.4
+−1.8
+−4.5
+Reference separation specification.
+The targets are −1.71 pp for job finding and +3.72 pp for
+separation. The last column uses the +2.60 pp separation estimate from the first-month JobKeeper
+sensitivity. Each column targets one outcome.
+39
+
+=== PDF page 40 ===
+Work
+in
+progress
+Do not
+cite
+Figure 15: Common pandemic work costs and the recipient DiD with the Supplement
+switched off
+The left panel uses a common work-cost increase with zero additional group-specific cost. Dotted
+horizontal lines mark the observed recipient DiDs. The right panel shows the additional recipient
+work cost required to match each outcome separately. Negative values indicate lower work cost
+for recipients relative to the other groups.
+The reference and lower separation amplitudes are
+approximately 0.379 and 0.150.
+40
+
+=== PDF page 41 ===
+Work
+in
+progress
+Do not
+cite
+Figure 15 and Table 12 show that the separation result is more sensitive to the
+shared work cost. A common cost of 20 percent of wages produces a separation gap
+of 1.25 points and requires an additional recipient cost of about 8 percent of wages
+to match the observed gap. At 30 percent, the reference specification generates a
+separation gap of 4.70 points from the shared shocks alone. With the lower separation
+amplitude, the same common cost generates 1.86 points. The untreated moments fit
+closely across this range, leaving the size of the common work cost and its implications
+for separation weakly disciplined by the available evidence.
+Job finding is harder to reproduce through shared shocks. At the 30 percent
+common-cost grid point, the predicted gap is −0.39 points in the reference, compared
+with −1.71 in the data. At a 20 percent common cost, matching the job-finding gap
+requires a further recipient-specific cost of 19.7 percent of wages, and this predicts a
+separation gap of 13.46 points. One shift need not match both transitions at a given
+separation amplitude. As a feasibility check, with zero common work cost and the
+separation amplitude allowed to adjust, an additional recipient cost of 34.6 percent
+of wages reproduces both headline point estimates. This construction uses the sep-
+aration target to choose the amplitude. The non-recipient contrast is unchanged by
+a recipient-only shift.
+When we instead vary a differential shared across both NZ comparisons, matching
+the job-finding point estimate on the reference grid requires a negative NZ offset
+larger than the common increase. At a common cost of 30 percent of wages, a NZ
+offset of about −38.8 percent produces the observed job-finding gap and a separation
+gap of 4.81 points. It also predicts a non-recipient job-finding gap of −1.76 points,
+which lies inside the descriptive interval based on the reported IID standard error.
+Restricting the evaluated grid to a nonnegative total NZ work cost gives a most
+negative job-finding DiD of −1.49 points in the reference.
+The placebo and the
+assumption that work became more costly for both groups therefore provide different
+forms of discipline.
+41
+
+=== PDF page 42 ===
+Work
+in
+progress
+Do not
+cite
+7.3
+How plausible are work-cost shifts of this size?
+Australia’s early pandemic provides a different risk environment from places with sus-
+tained, widespread community transmission. Most infections in Australia’s March–
+April 2020 wave were acquired overseas, while the later June–September wave, domi-
+nated by community transmission, was concentrated in Victoria (Australian Institute
+of Health and Welfare, 2021). Low realised transmission can coexist with substantial
+perceived risk. In the April 2020 ANUpoll, 39.5 percent of respondents described
+infection over the next six months as likely or very likely (Biddle et al., 2020). That
+response concerns infection from any source. The object relevant to the model is
+the additional cost of being in work relative to non-employment. Other burdens
+could contribute to that comparison. In late May, for example, 22 percent of Aus-
+tralian parents reported reducing or changing their working hours to care for children
+(Australian Bureau of Statistics, 2020).
+Australian evidence on labour supply places some discipline on an interpretation
+based on infection fears alone. Agarwal and Bishop (2022) compare Victorians with
+and without underlying medical conditions during the 2020 second wave. The esti-
+mated difference in the decline in participation is about one-third of a percentage
+point and is statistically indistinguishable from zero. They also find no discernible
+employment or hours response around the age threshold for vaccine eligibility during
+the 2021 Delta outbreak. These comparisons measure different outcomes and popu-
+lations from our matched sample. They provide limited support for a large pervasive
+labour-supply response to health risk, while leaving room for effects in particular
+jobs or households.
+Overseas studies give a sense of scale using different measures.
+In US wage
+data, Cramer et al. (2024) estimate premiums of about US$0.41 per hour for high-
+contact occupations and US$0.50 for high-contact essential workers. The first pre-
+mium is roughly 1.6 percent of the paper’s 2019 mean hourly wage for high-contact
+jobs (US$25.77). These are wage differences among observed workers. In the UK,
+Braakmann et al. (2022) find that workers left higher-mortality occupations in 2020,
+particularly when clinically vulnerable, with little evidence of a wage adjustment.
+42
+
+=== PDF page 43 ===
+Work
+in
+progress
+Do not
+cite
+Stated job choices can imply larger amounts. In an experiment on US meatpacking
+jobs, Luckstead et al. (2022) estimate that an eight percentage point increase in the
+stated exposure risk, one step in their design, would require about US$1.77 more
+per hour. That is about 8.5 percent of the respondents’ mean hourly wage. This
+comparison uses a hypothetical job in a high-exposure industry during a period of
+high US transmission.
+Taken together, these benchmarks make a sustained work-cost increase of 20–
+30 percent of wages for the entire matched sample a demanding explanation based
+on infection risk alone. The upper end of our grid shows what a large composite
+disruption could generate under the model.
+The overseas comparisons price job
+or occupation exposure, whereas explaining the DiD may require a difference in
+valuation between matched groups facing the same local conditions. The Australian
+evidence supplies neither a wage-equivalent estimate for the common work cost nor
+a bound on that differential. The smaller additional separation threshold at higher
+common costs is therefore informative about how the mechanisms interact. It does
+not establish that those common costs prevailed.
+7.4
+Implications for the empirical interpretation
+The job-finding estimate is harder to explain through a common work-cost increase in
+the cases we examine. A recipient-specific response remains a viable explanation that
+the placebo cannot directly test. In fact, the model’s linear payoff structure makes
+an increase in benefits observationally equivalent in the weekly transition paths to
+an equally sized additional recipient cost of working with the same timing. This
+identifies a limit of what transition data can say about the mechanism. The size and
+plausibility of such a recipient-specific response require evidence beyond these rates.
+The separation estimate admits a wider range of explanations even with no group-
+specific cost. Its interpretation depends on both the common work cost and the
+sensitivity of match continuation to surplus. The JobKeeper timing sensitivity and
+selection into the matched cohort provide additional reasons to qualify the policy
+43
+
+=== PDF page 44 ===
+Work
+in
+progress
+Do not
+cite
+interpretation. These exercises apply to the weekly transitions in the selected study
+population. They provide a sensitivity analysis for the two empirical DiDs and their
+attribution to the Supplement.
+8
+Conclusion
+This paper examines changes in employment transitions around the announcement of
+Australia’s Coronavirus Supplement. The weekly job-finding rate of Australian Job-
+Seeker recipients fell relative to that of matched New Zealand citizens. The estimated
+decline is similar in the baseline difference-in-differences and the announcement-date
+difference in discontinuities, at 1.71 and 1.69 percentage points, respectively. The
+relative increase in separation is more sensitive to specification: the difference-in-
+differences estimate falls from 3.72 to 2.60 percentage points when we allow for a
+separate differential shift in the first month of JobKeeper. The non-recipient placebo
+estimates are small and imprecise. These estimates apply to a selected population
+in which the qualifying non-employment spell and JobSeeker receipt may occur after
+the announcement.
+The search-and-matching model quantifies the differential pandemic response
+needed to account for the job-finding estimate without the Supplement. In the refer-
+ence calibration, even when the pandemic raises the cost of working for both groups
+by 20 percent of wages, matching the job-finding estimate requires the cost for Aus-
+tralian recipients to rise by a further 19.7 percent of wages relative to their matched
+New Zealand counterparts.
+This is a difference in the work-cost shock between
+matched groups living in Australia, not its overall level. The required differential
+is large even relative to the wage-equivalent benchmarks for overall differences in
+occupational exposure reviewed in Section 7.3. We therefore consider a differential
+of this magnitude unlikely to arise from infection risk alone in early 2020. Those
+benchmarks are not direct estimates or bounds for the matched groups, and the
+transition data cannot rule out a composite recipient-specific shock that mimics the
+benefit response.
+44
+
+=== PDF page 45 ===
+Work
+in
+progress
+Do not
+cite
+The separation evidence is less conclusive.
+Shared pandemic work costs can
+reproduce the average separation gap under some assumptions about match con-
+tinuation, and the model does not reproduce its observed peak and subsequent de-
+cline.
+Taken together, the empirical and model results are more supportive of a
+Supplement-related reduction in job finding than of a comparably well-determined
+effect on separation. A fuller policy assessment would require evidence on income
+protection and on the nature and consequences of employment exits.
+45
+
+=== PDF page 46 ===
+Work
+in
+progress
+Do not
+cite
+References
+Nalini
+Agarwal
+and
+James
+Bishop.
+COVID-19
+health
+risks
+and
+labour
+supply.
+Reserve
+Bank
+of
+Australia
+Bulletin,
+March
+2022.
+URL
+https://www.rba.gov.au/publications/bulletin/2022/mar/
+covid-19-health-risks-and-labour-supply.html.
+Australian
+Bureau
+of
+Statistics.
+Measuring
+the
+impacts
+of
+COVID-
+19,
+mar–may
+2020,
+2020.
+URL
+https://www.abs.gov.au/articles/
+measuring-impacts-covid-19-mar-may-2020.
+Australian
+Institute
+of
+Health
+and
+Welfare.
+The
+first
+year
+of
+COVID-
+19
+in
+australia:
+Direct
+and
+indirect
+health
+effects.
+Technical
+Re-
+port
+PHE
+287,
+Australian
+Institute
+of
+Health
+and
+Welfare,
+Canberra,
+2021.
+URL
+https://www.aihw.gov.au/reports/burden-of-disease/
+the-first-year-of-covid-19-in-australia/summary.
+Nicholas
+Biddle,
+Ben
+Edwards,
+Matthew
+Gray,
+and
+Kate
+Sollis.
+Hard-
+ship,
+distress,
+and resilience:
+The initial impacts of COVID-19 in aus-
+tralia.
+Technical report, ANU Centre for Social Research and Methods,
+May 2020.
+URL https://polis.cass.anu.edu.au/files/docs/2025/6/The_
+initial_impacts_of_COVID-19_in_Australia_2020_4.pdf.
+Jeff Borland. Labour market snapshot #71: Would a rise in jobseeker affect incen-
+tives for paid work?, November 2020.
+Jeff Borland and Yi-Ping Tseng.
+Does a Minimum Job Search Requirement Re-
+duce Time on Unemployment Payments? Evidence from the Jobseeker Diary in
+Australia. ILR Review, 60(3):357–378, April 2007.
+Nils Braakmann, Barbara Eberth, and John Wildman. Worker adjustment to unex-
+pected occupational risk: Evidence from COVID-19.
+European Economic Re-
+view, 150:104325, 2022.
+doi: 10.1016/j.euroecorev.2022.104325.
+URL https:
+//doi.org/10.1016/j.euroecorev.2022.104325.
+46
+
+=== PDF page 47 ===
+Work
+in
+progress
+Do not
+cite
+Natasha Bradshaw, Nathan Deutscher, and Lachlan Vass. The employment effects
+of JobKeeper receipt. Technical Report 2023-04, Australian Treasury, December
+2023.
+Robert Breunig, Deborah A. Cobb-Clark, Yvonne Dunlop, and Marion Terrill. Assist-
+ing the Long-Term Unemployed: Results from a Randomised Trial. The Economic
+Record, 79(244):84–102, March 2003.
+Erin Clarke and Matt Nolan. Income Support Gaps: When JobSeekers don’t seek
+jobs. 2023(6), 2023.
+Commonwealth of Australia. Constitution act, 1900. s 6.
+Robert J. Cramer, Elissa Philip Gentry, and W. Kip Viscusi. Market versus policy
+responses to novel occupational risks. Journal of Empirical Legal Studies, 21(4):
+716–756, 2024. doi: 10.1111/jels.12394. URL https://doi.org/10.1111/jels.
+12394.
+Department of Home Affairs. Freedom of Information Request: FA 21/11/01225,
+Document Released.
+Technical report, Australian Government, Department of
+Home Affairs, 2021. Accessed: 2024-06-15.
+Peter A. Diamond. Aggregate Demand Management in Search Equilibrium. The
+Journal of Political Economy, 90(5):881–894, 1982.
+Peter Ganong, Fiona Greig, Pascal Noel, Daniel M. Sullivan, and Joseph Vavra.
+Spending and job-finding impacts of expanded unemployment benefits: Evidence
+from administrative micro data. American Economic Review, 114(9):2898–2939,
+2024.
+Zachary Hayward, Matt Nolan, and Petr Sedláček.
+Voluntary Unemployment.
+(20068), 2025. URL https://cepr.org/publications/dp20068. CEPR Discus-
+sion Paper No. 20068.
+47
+
+=== PDF page 48 ===
+Work
+in
+progress
+Do not
+cite
+Jeff Luckstead, Rodolfo M. Nayga, Jr., and Heather Snell. US workers’ willingness to
+accept meatpacking jobs amid the COVID-19 pandemic. Journal of the Agricul-
+tural and Applied Economics Association, 1(1):47–60, 2022. doi: 10.1002/jaa2.8.
+URL https://doi.org/10.1002/jaa2.8.
+Ioana Marinescu and Daphné Skandalis. Unemployment Insurance and Job Search
+Behavior. Quarterly Journal of Economics, 136:887–931, 2021.
+Ioana Marinescu, Daphné Skandalis, and Daniel Zhao.
+The impact of the Fed-
+eral Pandemic Unemployment Compensation on job search and vacancy creation.
+Journal of Public Economics, 200:104471, 2021.
+John J. McCall. Economics of Information and Job Search. The Quarterly Journal
+of Economics, 84(1):113–126, 1970.
+Claudio Michelacci and Hernán Ruffo. Optimal life cycle unemployment insurance.
+American Economic Review, 105(2):816–859, 2015.
+Kurt Mitman and Stanislav Rabinovich. Whether, when and how to extend un-
+employment benefits: Theory and application to COVID-19.
+Journal of Pub-
+lic Economics, 200:104447, 2021.
+doi:
+10.1016/j.jpubeco.2021.104447.
+URL
+https://doi.org/10.1016/j.jpubeco.2021.104447.
+Dale T. Mortensen. Job Search, the Duration of Unemployment, and the Phillips
+Curve. The American Economic Review, 60(5):847–862, 1970.
+Dale T. Mortensen and Christopher A. Pissarides. Job creation and job destruction
+in the theory of unemployment. The Review of Economic Studies, 61(3):397–415,
+1994. doi: 10.2307/2297896. URL https://www.jstor.org/stable/2297896.
+Christopher A. Pissarides. Equilibrium Unemployment Theory. MIT Press, Cam-
+bridge, MA, 2nd edition edition, 2000. ISBN 9780262161879.
+Johannes F Schmieder and Till Von Wachter. The effects of unemployment insurance
+benefits: New evidence and interpretation. Annual Review of Economics, 8(1):
+547–581, 2016.
+48
+
+=== PDF page 49 ===
+Work
+in
+progress
+Do not
+cite
+Robert Shimer. Search intensity. Mimeo, 2004.
+49
+
+=== PDF page 50 ===
+Work
+in
+progress
+Do not
+cite
+A
+Appendix
+A.1
+Balance Statistics
+Figure A1: Age Distribution
+(a) JSP dataset*
+(b) Total matched*
+Figure A2: Age Distribution by sample*
+50
+
+=== PDF page 51 ===
+Work
+in
+progress
+Do not
+cite
+Figure A3: Industry Distribution
+(a) JSP dataset*
+(b) Total matched*
+A.2
+Additional checks using cleared weekly aggregates
+Timing around the first JobKeeper month.
+For each outcome, we subtract
+the mean pre-announcement Australian recipient–NZ gap from each weekly gap.
+Figure A11 and Table A1 use the weeks dated 2–30 April to define the first JobKeeper
+month, as in the main-text separation sensitivity. The relative decline in job finding
+is similar during this interval and afterwards; the separation gap is substantially
+larger during the interval and then narrows. These are descriptive changes for the
+selected sample, not separate estimates of a JobKeeper effect.
+Table A1: Changes in recipient–NZ gaps by post-announcement phase
+Weekly observations
+Weeks
+Job finding (pp)
+Separation (pp)
+First post-announcement week
+1
+−1.27
++1.64
+2–30 April
+5
+−1.68
++5.74
+7 May–25 June
+8
+−1.78
++2.72
+51
+
+=== PDF page 52 ===
+Work
+in
+progress
+Do not
+cite
+Figure A4: Industry Distribution by sample*
+Weekly window, influence and weighting.
+Table A2 keeps the 16 January
+start and 22 March announcement cutoff fixed. We vary the end date, omit each
+week in turn in the baseline window, and reweight the group-by-week cells using the
+observed risk-set stocks (out of work for job finding, in work for separation). The last
+exercise changes the weights on weeks and is not the same estimand. Both signs are
+stable across these variants. As a descriptive inference check, we fit the baseline to the
+weekly Australian–NZ gap and compute Newey–West standard errors at lags one and
+two, without prewhitening and with a finite-sample adjustment. This allows short-
+run dependence in the gap but cannot resolve uncertainty from differential shocks
+around a single policy date.
+Regional comparisons and cutoff verification.
+The regional job-finding table
+in Section 5.4 is reproduced by assigning weeks dated after 25 June to the post
+period.
+It does not use the 21 July Supplement extension announcement as its
+52
+
+=== PDF page 53 ===
+Work
+in
+progress
+Do not
+cite
+̲
+Figure A5: Occupation Distribution
+(a) JSP dataset*
+(b) Total matched*
+Table A2: Sensitivity of the weekly recipient DiDs
+Specification
+Job finding (pp)
+Separation (pp)
+End 23 June
+−1.59
++3.88
+End 30 June (baseline)
+−1.71
++3.72
+End 16 July
+−1.93
++3.50
+Leave-one-week-out range, baseline
+[−1.85, −1.56]
+[3.45, 3.88]
+Risk-set weighted, baseline
+−1.63
++4.06
+Weekly-gap HAC standard error, lag 1
+0.30
+0.66
+Weekly-gap HAC standard error, lag 2
+0.24
+0.73
+cutoff. Table A3 shows both splits for recipient and non-recipient samples, for job
+finding and separation. Both use the same 2 April–26 November window. The similar
+recipient estimates within each outcome across the two regions do not isolate mutual
+obligations: lockdowns and other regional conditions changed, and the April baseline
+is already after the initial Supplement announcement.
+The September Supplement reduction.
+On 21 July, the government announced
+that the Supplement would continue from 25 September to 31 December at a lower
+53
+
+=== PDF page 54 ===
+Work
+in
+progress
+Do not
+cite
+Figure A6: Occupation Distribution by sample*
+Table A3: Mid-year changes in Australian–NZ gaps by region (pp)
+Split after 25 June
+Split after 21 July
+Outcome
+Australian sample
+Victoria
+Other states
+Victoria
+Other states
+Job finding
+Recipients
++0.06
+−0.17
++0.38
++0.26
+Job finding
+Non-recipients
+−1.02
+−1.01
+−1.23
+−1.07
+Separation
+Recipients
+−1.92
+−2.30
+−1.90
+−2.25
+Separation
+Non-recipients
+−0.06
++0.30
+−0.13
++0.22
+rate of AUD 250 per fortnight, down from AUD 550.5 For forward-looking work-
+ers, the relevant change is in the expected value of future payments, not simply the
+change in the fortnightly rate. The announcement increased expected support for
+someone who had expected the Supplement to expire in September, but could have
+reduced it for someone who had expected a comparable extension at the original
+rate. It also resolved some uncertainty about the rate and duration of the extension.
+We do not observe those prior expectations, and some behavioural adjustment may
+5Australian Government, JobKeeper payment and income support extended, 21 July 2020.
+54
+
+=== PDF page 55 ===
+Work
+in
+progress
+Do not
+cite
+Figure A7: Region Distribution
+(a) JSP dataset*
+(b) Total matched*
+have occurred before the September implementation date.
+We use the later cleared weekly series to compare the eight observations dated in
+August and September before the 25 September reduction with the nine observations
+through 26 November after it. Each cell in Table A4 is the mean Australian–NZ gap
+in the indicated window. We use the recipient and non-recipient panels as labelled
+in the later extracts; the exercise does not require that these panels contain exactly
+the same workers as the March extracts.
+Table A4: Australian–NZ gaps before and after the September reduction (pp)
+Outcome
+Australian panel
+Before
+After
+Change
+Job finding
+Recipients
+−3.15
+−2.78
++0.38
+Job finding
+Non-recipients
+−0.93
+−1.13
+−0.20
+Separation
+Recipients
++2.02
++0.87
+−1.15
+Separation
+Non-recipients
+−0.01
++0.16
++0.17
+The recipient job-finding shortfall narrows modestly between the two windows,
+while the non-recipient shortfall widens slightly. Figure A12 shows no clear break
+55
+
+=== PDF page 56 ===
+Work
+in
+progress
+Do not
+cite
+Figure A8: Region Distribution by sample*
+in recipient job finding at implementation. The recipient separation gap narrows
+more, but much of the decline is already under way before the reduction. Both win-
+dows follow the July announcement, so the comparison does not capture the initial
+revision in expected support. Together with concurrent changes in JobKeeper and
+labour-market conditions, this makes the September comparison harder to interpret
+than the response around the initial Supplement announcement. We report it for
+completeness, not as a second estimate of the causal effect of benefits.
+A symmetric 2022 placebo.
+We repeat the 2022 placebo specification from Ta-
+ble 10 for the non-recipient panel. We use the same 24 weeks per panel (weekly dates
+after 16 January and before 1 July), the same event-time split (post if event time
+is positive), and IID standard errors for comparability with the main placebo table.
+Table A5 reports both panels in percentage points.
+The added non-recipient estimates are imprecise and do not reproduce the pattern
+56
+
+=== PDF page 57 ===
+Work
+in
+progress
+Do not
+cite
+Figure A9: Prior Income Distribution
+(a) JSP dataset*
+(b) Total matched*
+Figure A10: Spouse Income Distribution
+(a) JSP dataset*
+(b) Total matched*
+of lower job finding and higher separation seen among recipients in March 2020.
+In particular, the non-recipient job-finding placebo is negative, and its uncertainty
+leaves room for meaningful changes. The exercise offers limited reassurance against
+a recurring calendar break; it cannot rule out differential responses to the pandemic
+in 2020 or establish parallel trends.
+57
+
+=== PDF page 58 ===
+Work
+in
+progress
+Do not
+cite
+Figure A11: Weekly recipient gaps relative to their pre-announcement means
+Figure A12: Weekly Australian–NZ gaps around the September Supplement reduc-
+tion
+58
+
+=== PDF page 59 ===
+Work
+in
+progress
+Do not
+cite
+Table A5: 2022 placebo estimates in both matched panels
+Australian panel
+Job finding (pp)
+Separation (pp)
+Recipients
+−0.23
+−0.76
+(0.81)
+(0.55)
+Non-recipients
+−0.73
++0.07
+(1.05)
+(0.57)
+A.3
+Additional balance diagnostics
+Figure A13 shows two margins from the cleared balance release. In the recipient
+comparison, 21.1 percent of Australians and 31.4 percent of matched New Zealan-
+ders are recorded as reporting a spouse. The analogous shares in the full matched
+sample are 34.9 and 36.2 percent. The recipient comparison is 58.8 percent male for
+Australians and 55.3 percent for New Zealanders. The published marginal counts
+show that balance in the full matched sample need not carry over to the recipi-
+ent comparison. The counts do not identify how reweighting by partnership would
+change either transition estimate.
+59
+
+=== PDF page 60 ===
+Work
+in
+progress
+Do not
+cite
+Figure A13: Partnership and sex composition in the cleared matched samples
+60
+
+=== PDF page 61 ===
+Work
+in
+progress
+Do not
+cite
+A.4
+Planned empirical checks using predetermined cohorts
+Source population and index dates.
+Begin with the linked payroll, visa and
+payment records. Use the last fully observed payroll week before the 22 March 2020
+announcement to establish the announcement cohort. Use identically defined cohorts
+at earlier index weeks whose follow-up, including any weeks used to confirm a sus-
+tained exit, ends before the announcement. Align calendar weeks using comparable
+earlier years where the data permit. Document the exact dates and any differences
+in reporting coverage. Determine citizenship, visa and residency status, employment
+history and matching covariates using records available by each index date. Apply
+a common rule for coverage using employer reporting history before the index date
+and retain entrants into observable payroll employment under a consistent outcome
+definition. Document how changes in employer coverage, migration and other cen-
+soring are handled. Membership in the broader source population does not depend
+on a subsequent spell, claim, exit or continued employment.
+Employment-entry exercises.
+1. Broad out-of-work cohort. Select workers with observed prior payroll attach-
+ment who are out of work at the index date using only prior payroll records.
+Apply the four-week absence condition using weeks through the index date
+and document any look-back limit. Compare Australian citizens with matched
+NZ citizens irrespective of later JobSeeker receipt. Measure first re-entry into
+observed payroll employment by weeks 4 and 8. Retain those with no observed
+entry through the horizon. Report same-employer returns and new-employer
+61
+
+=== PDF page 62 ===
+Work
+in
+progress
+Do not
+cite
+entries separately where employer identifiers allow.
+2. Pre-existing payment recipients. Restrict Australian workers in the preceding
+cohort to those receiving JobSeeker, or the applicable predecessor payment for
+earlier index dates, as of baseline. Match them to NZ workers who were out
+of work at the same index date, using prior payroll attachment, time since last
+employment, prior earnings and the other predetermined covariates. Apply the
+same baseline receipt and outcome definitions across comparable cohorts. A
+comparison formed by predicted receipt is optional if actual pre-index receipt
+is observable.
+Separation exercises.
+1. Broad employed cohort. Select workers on payroll at baseline and follow the
+entire cohort, including those who remain employed and those who exit with-
+out claiming. Define a sustained exit as the first start of a run of at least four
+consecutive weeks with no observed payroll income, dated to the first week of
+that run. Allow the required confirmation time beyond the outcome horizon in
+both periods. Report the cumulative incidence by weeks 4 and 8. Check alter-
+native spell rules and distinguish temporary interruptions and same-employer
+returns where feasible.
+2. Consistently employed cohort. Repeat the comparison among workers with con-
+tinuous observed payroll employment over a predetermined pre-index window,
+such as eight weeks. Apply the same window to every cohort and document
+the treatment of pay cycles.
+62
+
+=== PDF page 63 ===
+Work
+in
+progress
+Do not
+cite
+3. Higher expected exposure upon job loss. Within the employed cohort, define
+likely exposure using eligibility rules and covariates observed at baseline or
+a score estimated on pre-pandemic Australian job-loss and claiming histories.
+Historical exits and claims may inform training. No exit or claim in the eval-
+uation follow-up enters the score or the sample definition. Apply comparable
+covariate support or the same score threshold to NZ workers when forming
+the matched sample. Document the variables, threshold, overlap and predic-
+tive performance in pre-pandemic data. This comparison measures the conse-
+quences of potential access in a group more likely to qualify or claim if work
+ends. If the required predictors are unavailable or overlap is poor, report that
+limitation and retain the broad employed comparison.
+Matching and specification.
+Within each risk set and comparison, match or
+reweight using pre-index covariates such as age, region, prior industry, earnings,
+household circumstances and payroll attachment. Use a common covariate target
+across index dates within each comparison, report balance and common support,
+and disclose any changes in weights or unmatched observations. Each baseline worker
+contributes a binary outcome Yich for a first transition within h weeks of index date
+c. Define Ai = 1 for Australian citizens and Pc = 1 for the announcement cohort.
+Estimate the weighted cohort DiD separately by outcome, exposure definition and
+horizon:
+Yich = αch + γhAi + τh(Ai × Pc) + εich,
+(A1)
+63
+
+=== PDF page 64 ===
+Work
+in
+progress
+Do not
+cite
+where αch are index-cohort fixed effects.
+Use explicit weights for the earlier co-
+horts and report how estimates vary when earlier index dates are considered sepa-
+rately. Report cohort-specific levels, the estimated pre-policy gap, τh in percentage
+points with an interval, sample sizes and at-risk denominators. When individuals
+or matched comparisons overlap, account for dependence across estimates. Assess
+sensitivity to common calendar shocks and dependence across nearby index dates.
+Inference based on variation across workers alone cannot capture uncertainty from
+a single national policy date. Show earlier gap paths or placebo comparisons where
+the data support them.
+The estimand is the change in the matched gap in cumulative transitions. The
+employed-cohort contrast concerns access if employment ends.
+The unemployed
+pre-existing-recipient contrast concerns exposure among incumbent beneficiaries. A
+causal interpretation requires comparable counterfactual changes across the groups
+within each design, including exposure to concurrent policies. We will compare the
+cohort results with the weekly estimates as sensitivity evidence, taking account of
+the different populations and outcome horizons.
+64
+
+=== PDF page 65 ===
+Work
+in
+progress
+Do not
+cite
+A.5
+Model equations, calibration and verification
+Relationship to the search-and-matching literature.
+The worker search prob-
+lem is closest to Mitman and Rabinovich (2021). In their pandemic application, work-
+ers choose costly search as benefits and search eﬀiciency change following a shock to
+the pre-pandemic steady state. The shared mechanism is that the return to search
+depends on both the opportunities generated by an additional unit of effort and the
+expected gain from moving into employment. Their application uses that mecha-
+nism to study the design of unemployment benefits. We adapt it to the Australian
+eligibility comparison by specifying three worker groups and allowing the pandemic
+to change the flow payoff from working. This work-cost shift operates through the
+value of employment and is distinct from the shared change in job contacts per unit
+of search.
+The distinction between receiving and accepting offers follows McCall (1970), and
+the choice of search effort is related to Shimer (2004). The contact-rate equation
+draws on Pissarides (2000). Conditional on the pandemic environment, job contacts
+per unit of effort are held fixed in the benefit experiment. We also draw on the
+surplus logic of match destruction in Mortensen and Pissarides (1994) and the role
+of the outside option in voluntary unemployment in Hayward et al. (2025).
+We
+represent match continuation through a reduced-form probability that varies with
+workers’ flow surplus. A separate background hazard captures other separations.
+This specification makes the two transition margins respond to a common set of
+payoffs while allowing for the mix of voluntary and involuntary exits in the payroll
+data.
+65
+
+=== PDF page 66 ===
+Work
+in
+progress
+Do not
+cite
+Ganong et al. (2024) provide the closest precedent for using a calibrated search
+model alongside reduced-form evidence on temporary pandemic supplements. They
+use spending and job-finding evidence, with separate treatment of recalls and new
+hires, to interpret the response to benefit changes. Our empirical inputs are the
+two matched comparisons and the job-finding and separation rates. The model asks
+how large a work-cost shift would have to be to reproduce the recipient gaps with
+the Supplement switched off, and whether the same shift is consistent with both
+transition margins and the non-recipient comparison. The placebo is informative
+about shocks that also affect that comparison. A shift specific to recipients leaves
+the placebo unchanged in the model. Evidence on job applications and target wages
+distinguishes search effort from selectivity (Marinescu and Skandalis, 2021). Our
+transition data leave those margins unresolved, so the tipping points are conditional
+on how the model links employment payoffs to acceptance and search.
+Weekly transitions and solution.
+The pre-period work costs are zero. During
+the pandemic episode the total work cost for group g is dgt = dC + dg. With wage w,
+benefit bgt, and common value of non-employment apart from benefits ℓ, define the
+flow surplus xgt = w −dgt −(bgt + ℓ). From vacancy free entry, θt = (βµtJ/cv)1/α,
+where J = (y −w)/[1 −β(1 −δf)] is the firm’s match value, y is productivity, and
+cv and δf are the vacancy cost and firm termination hazard. The contact rate per
+unit of search is qt = µtθ1−α
+t
+. The firm match value is fixed in the worker policy
+experiments.
+Let Λ denote the logistic function. Offer acceptance is a(x) = Λ((x −¯xa)/σa),
+66
+
+=== PDF page 67 ===
+Work
+in
+progress
+Do not
+cite
+job finding at search effort s is fgt(s) = [1 −exp(−qts)]a(xgt), and search cost is
+k(s) = κs1+η/(1 + η). The separation probability has two components:
+pgt = 1 −(1 −λt)
+h
+1 −p0 −p1Λ((¯xp −xgt)/σp)
+i
+.
+(A2)
+The shared background hazard λt is distinct from the common work cost dC. The
+latter changes xgt and can affect acceptance, search and separation. Probabilities
+are bounded in the implementation.
+Let Wgt and Ugt denote the values of employment and non-employment, and let
+u be linear flow utility with a small positive numerical floor. Workers solve
+Wgt = u(w −dgt) + β[(1 −pgt)Wg,t+1 + pgtUg,t+1],
+(A3)
+Ugt = u(bgt + ℓ) + max
+s≥0 {−k(s) + β[fgt(s)Wg,t+1 + (1 −fgt(s))Ug,t+1]} .
+(A4)
+The implementation caps search effort at 50. The initial environment is a pre-period
+steady state. When the pandemic episode begins, agents face the new conditions for
+25 weeks and anticipate a return to the pre-period environment. The model is solved
+backward through the episode and its transition rates are averaged over those weeks.
+The shorter-episode sensitivity uses 18 weeks.
+Calibration and measurement.
+The full fit uses the regression coeﬀicients from
+Tables 3, 4 and 10, Panel B. For each outcome, each empirical NZ panel has a fixed
+offset equal to its observed pre-period intercept minus the inverse-variance weighted
+mean of the two intercepts. The model fits their pooled level and imposes the same
+67
+
+=== PDF page 68 ===
+Work
+in
+progress
+Do not
+cite
+NZ post-period change in both panels. The criterion is the sum of squared residuals
+in units of each coeﬀicient’s reported standard error. The criterion uses marginal IID
+variances and is treated as descriptive. The offsets and common post-period changes
+restrict the number of independently varying fitted moments.
+Table A6 reports the reference inputs.
+In the full-fit sensitivity with the NZ
+wedge estimated, its value is −0.0423 in model payoff units (about −7.7 percent
+of the wage). The estimate summarises the differential response within this speci-
+fication. In the no-Supplement profiles, we hold out both recipient DiDs and refit
+µpre, µpost, λpost and p0 conditional on the imposed costs and separation amplitude.
+The reference amplitude uses the policy-on full fit, where the recipient separation
+estimate is a target. The profile therefore retains information from that estimate
+through the reference amplitude. The lower-amplitude and other sensitivity runs
+test this dependence.
+Table A6: Reference Model 16 inputs and full-fit parameters
+Input
+Value
+Role
+Weekly discount factor β
+0.961/52
+Fixed
+Productivity y, vacancy cost cv
+1, 1
+Normalisations
+Wage w, non-benefit flow ℓ
+0.55, 0.055
+Fixed
+Matching elasticity α, firm hazard δf
+0.42, 0.01
+Fixed
+Recipient benefits bpre/w, bpost/w
+0.28, 0.56
+Policy experiment
+Search scale κ, curvature η
+1, 7
+Normalisation and fixed input
+Acceptance threshold and dispersion
+0.15, 0.35
+Fixed
+Separation threshold and dispersion
+0.10, 0.04
+Fixed
+Matching shifters µpre, µpost
+0.05413, 0.05022
+Full fit
+Background pandemic hazard λpost
+0.00666
+Full fit
+Separation base and amplitude p0, p1
+0.04796, 0.37914
+Full fit
+Common and differential work costs
+0
+Reference full-fit restrictions
+68
+
+=== PDF page 69 ===
+Work
+in
+progress
+Do not
+cite
+Fit and numerical verification.
+Table A7 shows the policy-on calibration. The
+two NZ post changes in the data differ modestly within each outcome, while the model
+predicts the same change by construction. The fits reproduce the broad patterns,
+including the much larger recipient separation gap. The policy-on recipient DiDs are
+fitted outcomes. Matching them offers limited independent evidence for the benefit
+mechanism.
+Table A7: Empirical moments and policy-on model fit
+Moment
+Data
+Zero NZ differential
+Estimated NZ differential
+Recipient pre job finding (%)
+8.68
+8.13
+8.12
+Recipient post job finding (%)
+5.18
+5.12
+4.89
+Recipient pre separation (%)
+4.84
+4.89
+4.89
+Recipient post separation (%)
+9.26
+9.27
+9.25
+Recipient job-finding DiD (pp)
+−1.71
+−1.38
+−1.58
+Recipient separation DiD (pp)
++3.72
++3.75
++3.73
+Non-recipient job-finding DiD (pp)
+−0.11
+0.00
+−0.33
+Non-recipient separation DiD (pp)
+−0.36
+0.00
+0.00
+NZ job-finding change, recipient panel (pp)
+−1.79
+−1.63
+−1.66
+NZ job-finding change, non-recipient panel (pp)
+−1.38
+−1.63
+−1.66
+NZ separation change, recipient panel (pp)
++0.70
++0.63
++0.63
+NZ separation change, non-recipient panel (pp)
++0.60
++0.63
++0.63
+Diagonal-weighted objective
+1.281
+1.156
+Before normalising κ, the Jacobian of the standardised moment residuals has a nu-
+merically null direction involving the search-cost scale and the two matching shifters.
+Fixing κ = 1 removes this redundancy at the fitted solution. The normalised Jaco-
+bian has rank five in the zero-differential calibration and six in the free-differential
+calibration, with condition numbers of about 63 and 122 in the transformed pa-
+rameter coordinates. These are local diagnostics. Three starting values reproduce
+each full-fit objective to within 2 × 10−8. Switching off all shocks returns the tran-
+69
+
+=== PDF page 70 ===
+Work
+in
+progress
+Do not
+cite
+sition rates to their pre-period steady-state values to within 5 × 10−16. The policy-
+equivalence exercise reproduces the fitted paths after replacing the Supplement with
+a recipient work cost of equal size and timing. Over the relevant range the linear
+payoff structure preserves the continuation-value difference when both state payoffs
+are shifted by the same amount relative to the policy-on case.
+Profile construction and robustness.
+The common-work-cost grid runs from 0
+to 30 percent of wages in five-point steps. At each grid point a group-specific cost is
+varied over ±60 percent of wages, with finer searches around crossings. The original
+NZ calibration bounds correspond to approximately ±27.3 percent. The wider grid
+tests the transition equations beyond those bounds. We report the crossing closest
+to zero for each target on the scanned range. When there is no exact joint match, the
+closest grid match minimises the Euclidean distance between predicted and observed
+DiDs scaled by their marginal standard errors. The distance and pointwise placebo
+bands provide descriptive comparisons given the short sample and the unavailable
+joint covariance.
+Figure A14 displays the reference profiles at zero common work cost. Alternative
+runs vary the separation amplitude (0.15 and 0.70), the separation dispersion (0.03
+and 0.06), omit the acceptance margin, and shorten the shock. At zero common work
+cost the recipient-specific thresholds across those variants range from about 31 to 47
+percent of wages for job finding and 22 to 36 percent for separation. In the original
+zero-common-cost profiles, 67 of 854 grid fits approach a nuisance-parameter bound.
+All grid fits meet the optimiser’s convergence criterion. Convergence and local rank
+70
+
+=== PDF page 71 ===
+Work
+in
+progress
+Do not
+cite
+describe the numerical fit. The common work-cost grid demonstrates that shared
+inputs can still substitute for one another when fitting untreated transitions.
+Figure A14: Differential work-cost profiles at zero common work cost
+The two recipient post-period DiDs are held out of the refit and the Supplement is switched off.
+The bands describe uncertainty in the placebo coeﬀicients using their marginal IID standard errors.
+Vertical dotted lines in the NZ panels mark the bounds used in the original calibration.
+Cross-outcome predictions without fitting recipient post-period DiDs.
+We refit the four shared parameters on pre-period and untreated moments, with
+the Supplement off and no group-specific work-cost shift. We fix the separation am-
+plitude at each of 0.15, 0.30, 0.50 and 0.70, rather than selecting it using the recipient
+separation estimate. At common work costs of 0, 10, 20 and 30 percent of wages,
+71
+
+=== PDF page 72 ===
+Work
+in
+progress
+Do not
+cite
+we then compare two exercises at the same fitted parameters. First, we turn on
+the modelled Supplement (28 percent of wages) without a group-specific work-cost
+shock and predict both recipient DiDs. Second, we turn off the Supplement and
+choose an additional recipient cost to match the job-finding DiD, leaving separation
+as a prediction. All 16 calibrations converge. The ranges in Table A8 span the four
+amplitudes at each common cost; they are not confidence intervals.
+Table A8: Recipient DiDs from held-out model exercises
+Supplement on, no differential cost
+Supplement off, match job finding
+Common cost
+Job finding
+Separation
+Extra recipient cost
+Separation
+(% of wage)
+(pp)
+(pp)
+(% of wage)
+(pp)
+0
+[−1.47, −1.27]
+[1.48, 6.92]
+[30.77, 34.88]
+[3.34, 9.75]
+10
+[−2.11, −1.64]
+[4.58, 21.38]
+[23.90, 28.92]
+[4.99, 13.98]
+20
+[−2.77, −2.10]
+[9.49, 44.30]
+[17.11, 23.05]
+[7.01, 19.58]
+30
+[−3.45, −2.63]
+[12.97, 60.63]
+[10.52, 17.38]
+[9.16, 26.70]
+Observed
+−1.71
++3.72
+—
++3.72
+At a 10 percent common cost and the lowest amplitude, the Supplement-on case
+predicts −1.64 pp for job finding and +4.58 pp for separation, close in magnitude to
+the empirical point estimates. That is not a unique explanation: with zero common
+cost and the same amplitude, a recipient work-cost shift of about 34.9 percent of
+wages matches job finding and predicts a separation gap of +3.34 pp. At common
+costs of 20 or 30 percent, both exercises overshoot the observed separation point
+estimate at every amplitude on the grid. In particular, overlaying the full Supplement
+on such a large common cost generates very large separation responses under the
+higher amplitudes.
+The training objective is similar across the grid (about 1.09
+to 1.13), so the untreated moments do not resolve these differences. These results
+72
+
+=== PDF page 73 ===
+Work
+in
+progress
+Do not
+cite
+restrict some combinations of assumptions but do not select the Supplement over a
+recipient-specific shock.
+Timing of the predicted transition gaps.
+Without refitting, we align the first
+model shock week with the first post-announcement observation (26 March), and
+apply the same unweighted separate linear fits at 22 March and the same 16 January–
+23 June window as in Section 6.
+We also repeat the comparison after omitting
+the first two post-announcement observations. Table A9 shows the data and, for
+illustration, both scenarios at a 10 percent common cost and a 0.15 amplitude.
+All gaps are Australian recipients minus matched NZ comparators. The early and
+subsequent averages are expressed relative to the mean pre-announcement gap in the
+same window. This compares untargeted features of the same data, not predictions
+in an independent sample.
+Table A9: Timing of observed and simulated recipient transition gaps
+Estimated jump (pp)
+Change from pre-period gap (pp)
+Post slope
+Full
+Omit 2 weeks
+First 2 weeks
+Later weeks
+(pp/week)
+Job finding
+Observed
+−1.69
+−1.48
+−2.00
+−1.52
++0.03
+Supplement on
+−1.86
+−1.87
+−1.84
+−1.78
++0.01
+Supplement off
+−1.94
+−1.95
+−1.91
+−1.86
++0.01
+Separation
+Observed
++5.06
++7.13
++3.47
++3.96
+−0.25
+Supplement on
++4.58
++4.58
++4.58
++4.58
+0.00
+Supplement off
++4.99
++4.99
++4.99
++4.99
+0.00
+Both illustrative paths get the direction and approximate size of the initial job-
+finding decline, but recover only about 0.05 pp from the first fortnight to the remain-
+73
+
+=== PDF page 74 ===
+Work
+in
+progress
+Do not
+cite
+ing weeks, compared with 0.48 pp in the data. The separation timing is a clearer
+miss across all settings: the model’s separation gap is flat within the episode because
+its separation rule depends on current flow surplus and the background hazard, both
+constant within the episode. In the data, separation rises after the first fortnight
+and then falls; the fitted post slope is −0.25 pp per week in the full window and
+−0.48 after dropping the first two weeks. The estimated jump rises by 2.07 pp with
+that omission, whereas the model jump is unchanged. This limits the model’s use for
+explaining separation dynamics, including shifts around JobKeeper that it does not
+separately model. We interpret the exercise as a check on the magnitude and timing
+of the modelled gaps, not as evidence that the transition paths can distinguish a
+benefit increase from an equal recipient work-cost shift with the same timing.
+74

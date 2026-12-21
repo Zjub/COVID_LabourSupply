@@ -1,0 +1,10 @@
+id,family,hypothesis,spec,artifact,seed,state,validity,row_role,variant_of,patch,moments,variant_class,stacked_from,causal_timing,perturbation_group,notes
+E1,headline,Match headline DiDs,Equal-weight weekly cells,work/logs/empirical_review.log,NA,done,clean,rebuttal,,,,,,,,"Original sample and IID fits"
+E2,robustness,Check date and phase sensitivity,End dates and JobKeeper phase,work/logs/empirical_review.log,NA,done,clean,rebuttal,,,work/results/empirical_moments.json,,,,,"Date trimming and phase split"
+E3,rdd,Check time-break fits,Published and 28-day windows,work/logs/empirical_review.log,NA,done,clean,rebuttal,,,work/results/empirical_moments.json,,,,,"Secondary window has four weeks per side"
+E4,placebo,Check contemporaneous and future contrasts,Original cell fit and paired time series,work/logs/empirical_review.log,NA,done,clean,rebuttal,,,work/results/empirical_moments.json,,,,,"Not assignment-level inference"
+M1,model,Reproduce reference threshold,Solver point-target inversion,work/logs/model_threshold_audit.log,NA,done,clean,rebuttal,,,,,,,,"Same parameters within each recipient cost profile"
+M2,model,Compare predicted untargeted separation,Fixed amplitude grid,work/logs/model_predictions.log,NA,done,clean,rebuttal,,,,,,,,"Recipient DiDs excluded from nuisance fit"
+M3,model,Compare time pattern,Fixed model weekly paths,work/logs/model_timing.log,NA,done,clean,rebuttal,,,,,,,,"Same data as calibration but untargeted moments"
+M4,model,Check benefit-cost substitution,Author equivalence check,work/logs/model_equivalence.log,NA,done,clean,rebuttal,,,,,,,,"Equal timing and payoffs"
+B1,construction,Check predetermined cohort,Secure worker-level risk sets,analysis/code-and-data/source-coverage.csv,NA,BLOCKED,invalid,rebuttal,,,,,,,,"Linked microdata and pending cohort estimates outside available scope"

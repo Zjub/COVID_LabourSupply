@@ -1,0 +1,10 @@
+# External evidence used in the review
+
+- [Hausman and Rapson, Regression Discontinuity in Time](https://www.annualreviews.org/content/journals/10.1146/annurev-resource-121517-033306): calendar-time designs do not inherit conventional continuity-based RD guarantees, and checks should address window choice and temporal dependence.
+- [Eggers, Tuñón and Dafoe, Placebo Tests for Causal Inference](https://onlinelibrary.wiley.com/doi/10.1111/ajps.12818): a placebo's informative content depends on what violation would transmit to the placebo comparison; proximity of its point estimate to zero is not equivalent to a demonstration that confounding is negligible.
+- [Rambachan and Roth, A More Credible Approach to Parallel Trends](https://academic.oup.com/restud/article-abstract/90/5/2555/7039335): useful for a transparent sensitivity analysis to deviations from parallel trends, with the shape and magnitude of permitted deviations disclosed. Even such a sensitivity analysis cannot itself fix a follow-up-defined cohort.
+- [Agarwal and Bishop, RBA Bulletin](https://www.rba.gov.au/publications/bulletin/2022/mar/covid-19-health-risks-and-labour-supply.html): evidence on Australian health concern and participation/employment margins in later 2020 and 2021.
+- [Cramer, Gentry and Viscusi, Market Versus Policy Responses to Novel Occupational Risks](https://onlinelibrary.wiley.com/doi/10.1111/jels.12394): evidence on US occupational-contact-related equilibrium pay premiums. The authors discuss attenuation when highly risk-sensitive people leave work.
+- [Luckstead, Nayga and Snell, meatpacking job-choice experiment](https://onlinelibrary.wiley.com/doi/full/10.1002/jaa2.8): experimental stated wage trade-offs at specified infection-risk levels, not a ceiling on the differential wage-equivalent cost for either matched Australian group.
+
+The external occupational-risk evidence bears on the plausibility of an infection-only narrative. None supplies a bound for the composite recipient–NZ work-cost difference, or an estimate of the common component. No literature search is represented as an exhaustive novelty review.

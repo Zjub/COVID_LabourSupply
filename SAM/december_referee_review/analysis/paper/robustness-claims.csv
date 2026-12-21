@@ -1,0 +1,6 @@
+claim,reference,classification,evidence
+"Job-finding timing result is close to baseline","PDF pp. 17 and 30; Table A2","SUPPORTED","The respective full-window point estimates agree closely; not independent designs."
+"Separation magnitude is more sensitive to horizon and timing","PDF pp. 19 and 30; Table A2","SUPPORTED","Sensitivity is especially visible in the JobKeeper phase and time-discontinuity specifications; the signs survive."
+"Similar responses across family or geography","Tables 7 and 9 p. 25 and p. 27","QUALIFIED","Comparing point estimates and individual stars does not establish equality or differences."
+"Robust low-income mechanism","Table 8 p. 25; prose p. 27","QUALIFIED","Larger absolute point estimates appear in higher income cells; no direct gradient test or policy-mechanism identification."
+"The matched non-recipient comparison rules out recipient-specific pandemic shocks","PDF p. 43","UNRESOLVED","The paper explicitly does not make this claim; coverage of a hypothetical shared shock only."

@@ -1,0 +1,272 @@
+[
+  {
+    "outcome": "JFR",
+    "spec": "2020 recipient",
+    "mean": 7.8131,
+    "sd": 2.2655,
+    "min": 3.8902,
+    "max": 13.7922,
+    "n": 48
+  },
+  {
+    "outcome": "JFR",
+    "spec": "2022 recipient",
+    "mean": 9.5743,
+    "sd": 1.5013,
+    "min": 7.2168,
+    "max": 13.5722,
+    "n": 48
+  },
+  {
+    "outcome": "JFR",
+    "spec": "2020 nonrecipient",
+    "mean": 8.8068,
+    "sd": 2.303,
+    "min": 5.5553,
+    "max": 15.2793,
+    "n": 48
+  },
+  {
+    "outcome": "JFR",
+    "spec": "2022 nonrecipient",
+    "mean": 10.937,
+    "sd": 1.7184,
+    "min": 8.3258,
+    "max": 14.7065,
+    "n": 48
+  },
+  {
+    "outcome": "JFR",
+    "spec": "recipient minus nonrecipient weekly gap",
+    "mean": -2.6039,
+    "sd": 1.4587,
+    "min": -5.8018,
+    "max": 0.1028,
+    "n": 24
+  },
+  {
+    "outcome": "JFR",
+    "spec": "midpoint placebo in pre only",
+    "mean": -1.3373,
+    "sd": 0.8714,
+    "min": -2.6562,
+    "max": -0.0195,
+    "n": 10
+  },
+  {
+    "outcome": "JFR",
+    "spec": "RD calendar separate linear: drop 0 window Inf",
+    "mean": -2.2369,
+    "sd": 1.0595,
+    "min": -4.0644,
+    "max": -0.0195,
+    "n": 23
+  },
+  {
+    "outcome": "JFR",
+    "spec": "RD calendar separate linear: drop 0 window 42",
+    "mean": -2.0784,
+    "sd": 1.1928,
+    "min": -4.0644,
+    "max": -0.0195,
+    "n": 12
+  },
+  {
+    "outcome": "JFR",
+    "spec": "RD calendar separate linear: drop 0 window 28",
+    "mean": -2.3506,
+    "sd": 1.0777,
+    "min": -4.0644,
+    "max": -0.7916,
+    "n": 8
+  },
+  {
+    "outcome": "JFR",
+    "spec": "RD calendar separate linear: drop 2 window Inf",
+    "mean": -2.1322,
+    "sd": 1.0244,
+    "min": -3.5743,
+    "max": -0.0195,
+    "n": 21
+  },
+  {
+    "outcome": "JFR",
+    "spec": "RD calendar separate linear: drop 2 window 42",
+    "mean": -1.8268,
+    "sd": 1.095,
+    "min": -3.0874,
+    "max": -0.0195,
+    "n": 10
+  },
+  {
+    "outcome": "JFR",
+    "spec": "RD calendar separate linear: drop 2 window 28",
+    "mean": -2.0221,
+    "sd": 0.9465,
+    "min": -3.0874,
+    "max": -0.7916,
+    "n": 6
+  },
+  {
+    "outcome": "JFR",
+    "spec": "weekly-gap ending 2020-06-23",
+    "mean": -2.2369,
+    "sd": 1.0595,
+    "min": -4.0644,
+    "max": -0.0195,
+    "n": 23
+  },
+  {
+    "outcome": "JFR",
+    "spec": "weekly-gap ending 2020-06-30",
+    "mean": -2.3324,
+    "sd": 1.1369,
+    "min": -4.5294,
+    "max": -0.0195,
+    "n": 24
+  },
+  {
+    "outcome": "JFR",
+    "spec": "weekly-gap ending 2020-07-16",
+    "mean": -2.5509,
+    "sd": 1.3835,
+    "min": -6.8396,
+    "max": -0.0195,
+    "n": 27
+  },
+  {
+    "outcome": "SR",
+    "spec": "2020 recipient",
+    "mean": 6.3178,
+    "sd": 3.0202,
+    "min": 3.5041,
+    "max": 18.0496,
+    "n": 48
+  },
+  {
+    "outcome": "SR",
+    "spec": "2022 recipient",
+    "mean": 6.933,
+    "sd": 1.1478,
+    "min": 4.6803,
+    "max": 9.3248,
+    "n": 48
+  },
+  {
+    "outcome": "SR",
+    "spec": "2020 nonrecipient",
+    "mean": 5.1666,
+    "sd": 1.6717,
+    "min": 3.3559,
+    "max": 10.7223,
+    "n": 48
+  },
+  {
+    "outcome": "SR",
+    "spec": "2022 nonrecipient",
+    "mean": 6.1487,
+    "sd": 0.9305,
+    "min": 4.6818,
+    "max": 8.2691,
+    "n": 48
+  },
+  {
+    "outcome": "SR",
+    "spec": "recipient minus nonrecipient weekly gap",
+    "mean": 2.1725,
+    "sd": 2.5211,
+    "min": -0.9152,
+    "max": 7.7742,
+    "n": 24
+  },
+  {
+    "outcome": "SR",
+    "spec": "midpoint placebo in pre only",
+    "mean": 0.0399,
+    "sd": 0.4301,
+    "min": -0.5059,
+    "max": 0.9218,
+    "n": 10
+  },
+  {
+    "outcome": "SR",
+    "spec": "RD calendar separate linear: drop 0 window Inf",
+    "mean": 2.2334,
+    "sd": 2.4009,
+    "min": -0.5059,
+    "max": 7.2821,
+    "n": 23
+  },
+  {
+    "outcome": "SR",
+    "spec": "RD calendar separate linear: drop 0 window 42",
+    "mean": 2.6579,
+    "sd": 2.9472,
+    "min": -0.5059,
+    "max": 7.2821,
+    "n": 12
+  },
+  {
+    "outcome": "SR",
+    "spec": "RD calendar separate linear: drop 0 window 28",
+    "mean": 2.8263,
+    "sd": 3.2506,
+    "min": -0.5059,
+    "max": 7.2821,
+    "n": 8
+  },
+  {
+    "outcome": "SR",
+    "spec": "RD calendar separate linear: drop 2 window Inf",
+    "mean": 2.1117,
+    "sd": 2.4141,
+    "min": -0.5059,
+    "max": 7.2821,
+    "n": 21
+  },
+  {
+    "outcome": "SR",
+    "spec": "RD calendar separate linear: drop 2 window 42",
+    "mean": 2.4873,
+    "sd": 3.1112,
+    "min": -0.5059,
+    "max": 7.2821,
+    "n": 10
+  },
+  {
+    "outcome": "SR",
+    "spec": "RD calendar separate linear: drop 2 window 28",
+    "mean": 2.5981,
+    "sd": 3.6341,
+    "min": -0.5059,
+    "max": 7.2821,
+    "n": 6
+  },
+  {
+    "outcome": "SR",
+    "spec": "weekly-gap ending 2020-06-23",
+    "mean": 2.2334,
+    "sd": 2.4009,
+    "min": -0.5059,
+    "max": 7.2821,
+    "n": 23
+  },
+  {
+    "outcome": "SR",
+    "spec": "weekly-gap ending 2020-06-30",
+    "mean": 2.2115,
+    "sd": 2.3505,
+    "min": -0.5059,
+    "max": 7.2821,
+    "n": 24
+  },
+  {
+    "outcome": "SR",
+    "spec": "weekly-gap ending 2020-07-16",
+    "mean": 2.2409,
+    "sd": 2.2213,
+    "min": -0.5059,
+    "max": 7.2821,
+    "n": 27
+  }
+]

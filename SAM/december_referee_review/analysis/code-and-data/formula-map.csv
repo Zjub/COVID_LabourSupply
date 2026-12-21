@@ -1,0 +1,9 @@
+printed_ref,implementation,match,discrepancy
+"Data and methods pp. 10–16: cohort and matching","No worker-level construction script tested","no-code","Full-year spell and receipt as documented; timing of matched covariates and full construction require secure outputs"
+"Table 3 p. 17 and Table 4 p. 18: 2x2 DiD","initial_RDD/4_DID_main.R and 5_DID_SR.R; work/scripts/empirical_review.R","identical","Equal-weight country-week cells and Australian by post contrast"
+"Equations 8–9 p. 30 and Figs 10–11 p. 31","figure_refresh/make_figures_new.R; work/scripts/empirical_review.R","identical","Unweighted separate linear fits on gap; cutoff day 3 on weekly running variable"
+"Tables 6 and A3: regional DiD","initial_RDD/7_VIC_JFR.R; figure_refresh/cleared_appendix.R","differs","June split reproduces Table 6, notwithstanding July title"
+"Table 10 and A5: 2022 and non-recipient placebos","initial_RDD/8_2022_JFR.R and 9_2022_SR.R; cleared_appendix.R","identical","IID reported; using paired gaps allows alternative time-dependence assumptions"
+"Table 11: first JobKeeper month","initial_RDD/5_DID_SR.R; work/scripts/empirical_review.R","identical","April phase interacted with country"
+"Tables 7–9: heterogeneity","Cleared vector coordinates for subgroup paths; table-generation inputs not in reviewed packet","no-code","Approximate chart values do not replace independent coefficient and joint-covariance reproduction"
+"Model transition and calibration equations; Tables A6–A9","16_three_agent_toy_model.jl; model16_sensitivity/run_sensitivity.jl, run_prediction_checks.jl, check_prediction_timing.R","identical","No evidence of a load-bearing code discrepancy in audited equations; structural design excludes independent exposure measurements"
